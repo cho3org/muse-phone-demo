@@ -208,7 +208,14 @@
   .cell.stop{box-shadow:inset 0 0 0 2px #c40000,inset 0 -3px 0 rgba(160,110,10,.45),0 2px 3px rgba(0,0,0,.35)}
   .cell .stopmark{position:absolute;top:-1px;right:-1px;font-size:8px;font-weight:900;color:#fff;background:#c40000;border-radius:50%;width:12px;height:12px;line-height:12px;text-align:center;z-index:4}
   .cell.asset{background:linear-gradient(180deg,#ffe3f4,#f7a8d8);border-color:#a03a7a}
-  .cell.finale{background:linear-gradient(180deg,#ffd0a8,#ff5a3c);border:2.5px solid #fff3c4;color:#fff8e6}
+  .cell.finaleWin{background:linear-gradient(180deg,#fff3a0,#ffc400 55%,#2ea86a);border:2.5px solid #fff3c4;color:#4a3000;
+    box-shadow:0 0 12px 2px rgba(255,196,0,.85),inset 0 -3px 0 rgba(20,90,50,.7)}
+  .cell.finaleLose{background:linear-gradient(180deg,#8e7ce8,#4a2a9a 60%,#2a1660);border:2.5px solid #d8ccff;color:#fff;
+    box-shadow:0 0 12px 2px rgba(120,90,255,.7),inset 0 -3px 0 rgba(10,0,40,.8)}
+  .cell.finaleRoulette{background:linear-gradient(160deg,#ffb03a,#f04a7a 55%,#8e44ad);border:2.5px solid #fff3c4;color:#fff;
+    box-shadow:0 0 12px 2px rgba(240,74,122,.8),inset 0 -3px 0 rgba(90,10,60,.7)}
+  #board .cell.finaleWin .clabel{color:#14502a}
+  #board .cell.finaleLose .clabel,#board .cell.finaleRoulette .clabel{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
   .cell.goal{background:linear-gradient(180deg,#fff8d6,#ffd93b 60%,#e8a93b);border:2.5px solid #fff3c4;
     font-size:17px;box-shadow:0 0 12px 2px rgba(255,217,59,.95),inset 0 -3px 0 rgba(138,90,0,.8)}
   .cell.start{background:linear-gradient(180deg,#ffffff,#ffe98a);border:2.5px solid #8a5a00;
@@ -357,6 +364,35 @@
     100%{transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(340deg);opacity:0}}
   body.boomshake #app{animation:screenShake .55s ease}
 
+  /* ---------- frenemy cut-in (finale big-swing squares) ---------- */
+  #cutin{position:fixed;inset:0;z-index:70;display:none;overflow:hidden;pointer-events:none}
+  #cutin.show{display:block}
+  .cutin-band{position:absolute;left:-12vw;right:-12vw;top:50%;transform:translateY(-50%) rotate(-6deg);
+    display:flex;align-items:center;gap:12px;padding:14px 16vw 14px 14vw;
+    border-top:4px solid rgba(255,255,255,.9);border-bottom:4px solid rgba(255,255,255,.9);
+    box-shadow:0 18px 44px rgba(0,0,0,.55);
+    animation:cutinSweep var(--cutdur,1.9s) cubic-bezier(.16,.84,.3,1) forwards}
+  #cutin.win .cutin-band{background:linear-gradient(100deg,#8a5a00,#e8b93b 30%,#2ea86a 85%)}
+  #cutin.lose .cutin-band{background:linear-gradient(100deg,#1c0f4a,#4a2a9a 45%,#7a5ae8)}
+  #cutin.roulette .cutin-band{background:linear-gradient(100deg,#c95a00,#f04a7a 50%,#8e44ad)}
+  @keyframes cutinSweep{
+    0%{transform:translate(-115%,-50%) rotate(-6deg)}
+    22%{transform:translate(0,-50%) rotate(-6deg)}
+    30%{transform:translate(-1.5%,-50%) rotate(-6deg) scale(1.02)}
+    78%{transform:translate(0,-50%) rotate(-6deg)}
+    100%{transform:translate(115%,-50%) rotate(-6deg)}}
+  .cutin-face{width:min(34vw,150px);flex:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5));
+    animation:cutinFace var(--cutdur,1.9s) ease forwards}
+  .cutin-face svg{width:100%;height:auto;display:block}
+  @keyframes cutinFace{0%,18%{transform:scale(.6) rotate(-8deg)}30%{transform:scale(1.1) rotate(2deg)}
+    42%,80%{transform:scale(1)}100%{transform:scale(1.05)}}
+  .cutin-text{min-width:0;color:#fff}
+  .cutin-title{font-size:clamp(24px,7.5vw,40px);font-weight:900;line-height:1.15;letter-spacing:.03em;
+    text-shadow:0 3px 0 rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.5)}
+  .cutin-line{margin-top:7px;background:rgba(255,253,242,.97);border:3px solid rgba(90,55,0,.85);
+    border-radius:16px;padding:9px 13px;font-size:clamp(14px,4.4vw,19px);font-weight:900;color:#4a3000;
+    line-height:1.5;box-shadow:0 8px 20px rgba(0,0,0,.45);max-width:62vw}
+
   /* ---------- job roulette ---------- */
   .jobroulette{position:relative;margin:10px auto 4px;width:min(100%,360px);height:104px;overflow:hidden;
     border-radius:18px;border:3px solid #8a5a00;background:linear-gradient(180deg,#fffdf2,#ffe9ad);
@@ -473,9 +509,9 @@
     <div class="rules">
       <b>遊び方</b><br>
       ・サイコロを振って、選んだ長さの盤面のゴール（老後）を目指す。<b>全てのマスで何か起きる</b>。最初に<b>職業ルーレット</b>を回して職業が決まり、給料日マスは通り過ぎても給料をもらえ、🔀<b>分岐</b>では近道か安全な道を選べる。🛑節目マスは必ず止まる。<br>
-      ・🏠家・🛍️資産・📈株を買えて、🛡️保険にも入れる。💍結婚・👶子どもで家族が増え、ゴールで<b>清算</b>（資産売却・借金返済・子どもボーナス・順位賞金）して<b>総資産が一番多い人</b>の勝ち。お金が足りないと<b>約束手形（借金）</b>になる（自分の番に🧾ボタンで元金だけ途中返済できる）。家は現金で買えて（保有は1つまで）、ゴール清算時に購入額の2倍で売れる。🛍️お土産（資産）は清算時に1.5倍で売れる。📈株価変動マスでは全員の株価が0.5倍／1.5倍／3倍のいずれかになる。お金は1万円単位。⬆️<b>出世マスは全員必ず止まり、ルーレットで出世・そのまま・転職・失業</b>が決まる。<b>ゴール直前の10マスは大幅増減イベント帯</b>で、遺産や詐欺など総資産の1〜2割が動く逆転ゾーン。<br>
+      ・🏠家・🛍️資産・📈株を買えて、🛡️保険にも入れる。💍結婚・👶子どもで家族が増え、ゴールで<b>清算</b>（資産売却・借金返済・子どもボーナス・順位賞金）して<b>総資産が一番多い人</b>の勝ち。お金が足りないと<b>約束手形（借金）</b>になる（自分の番に🧾ボタンで元金だけ途中返済できる）。家は現金で買えて（保有は1つまで）、ゴール清算時に購入額の2倍で売れる。🛍️お土産（資産）は清算時に1.5倍で売れる。📈株価変動マスでは全員の株価が0.5倍／1.5倍／3倍のいずれかになり、株はゴール清算時にその時の株価の1.5倍で売れる（1回に30株まで買える）。お金は1万円単位。⬆️<b>出世マスは全員必ず止まり、ルーレットで出世・そのまま・転職・失業</b>が決まる。<b>ゴール直前の10マスは大変動ゾーン</b>。💰<b>大儲け</b>（総資産+20〜30%）・💸<b>大損失</b>（総資産−15〜20%）・🎡<b>大変動ルーレット</b>（+35%〜−20%、フレネミーの機嫌が良いと良い目が出やすい）が並ぶ逆転ゾーンで、止まらず通り過ぎることもある。止まるとフレネミーがカットインしてくる。<br>
       ・各プレイヤーの隣には<b>金欠フレネミー</b>がついてくる。<b>機嫌は無視したり不機嫌マスを踏んだりすると悪くなる</b>。お金をもらうイベントでは<b>7割くらいの確率で、もらった額の1割前後をたかられる</b>（機嫌がいいと調子に乗って多めにねだる）。職業ごとに給料と特典が違う。<b>払って機嫌を回復</b>するか、<b>無視</b>するか。<br>
-      ・無視し続けると機嫌が底をつき、ほぼ確実に<b>爆発</b>して大金を失う。逆に連続で奢る「奢りコンボ」や🌟フレネミーご機嫌マスで機嫌100にすると<b>👑スーパーフレネミー</b>になり、他プレイヤーに嫌がらせしてくれる（数ターンで解除）。見極めが大事。
+      ・無視し続けると機嫌が底をつき、ほぼ確実に<b>爆発</b>して大金を失う。逆に連続で奢る「奢りコンボ」や🌟フレネミーご機嫌マスで機嫌100にすると<b>👑スーパーフレネミー</b>になり、他プレイヤーの中で資産トップの相手から総資産の10%を奪ってきてくれる（半分は自分のもの。機嫌がイベントで100未満に戻るまで続く）。見極めが大事。
     </div>
   </section>
 
@@ -495,7 +531,7 @@
       <div id="minimap" aria-label="全体マップ"></div>
         <div id="legend">
         <span>💰給料日</span><span>⭐人生🛑</span><span>🏠家</span><span>🛍️資産</span><span>📈株価変動</span><span>🛡️保険</span>
-        <span>💥事故</span><span>⬆️出世🛑</span><span>👶子ども</span><span>🔀分岐</span><span>😊機嫌↑</span><span>😤機嫌↓</span><span>🌟ご機嫌</span><span>🎢大変動</span><span>🏁老後</span>
+        <span>💥事故</span><span>⬆️出世🛑</span><span>👶子ども</span><span>🔀分岐</span><span>😊機嫌↑</span><span>😤機嫌↓</span><span>🌟ご機嫌</span><span>💰大儲け</span><span>💸大損失</span><span>🎡大変動ルーレット</span><span>🏁老後</span>
       </div>
     </div>
     <div id="log"></div>
@@ -522,6 +558,7 @@
 
 <div id="moodpops"></div>
 <div id="boomfx"><div class="boom-inner"><div class="boom-face" id="boomface"></div><div class="boom-title">💥 爆発！</div><div class="boom-line" id="boomline"></div></div></div>
+<div id="cutin"><div class="cutin-band"><div class="cutin-face" id="cutinface"></div><div class="cutin-text"><div class="cutin-title" id="cutintitle"></div><div class="cutin-line" id="cutinline"></div></div></div></div>
 <div id="overlay">
   <div id="modal">
     <div class="ribbon"></div>
@@ -1067,21 +1104,78 @@ function promotedJob(job){
   const next=ladder[job.rank||0];
   return {...job,...next,base:job.base||job.name,rank:(job.rank||0)+1,desc:"昇格した上位職"};
 }
-/* ---------- finale: last 10 squares, big swings (reversal chance) ---------- */
-const FINALE_EVENTS=[
+/* ---------- finale: last 10 squares = big-swing zone ----------
+   Three kinds alternate (win / lose / roulette), never stop cells, so a
+   player can also pass straight through. Amounts are a percentage of
+   total assets with a cap (win) / floor (loss) scaled by board length,
+   so one square cannot decide the game on its own. */
+const FINALE_WIN_EVENTS=[
   {icon:"🏛️",title:"遺産相続！",text:"遠い親戚から遺産が入った。人生の終盤に大きな追い風。",pct:0.30},
-  {icon:"🚀",title:"事業大成功！",text:"長年育てた事業が大当たりした。",pct:0.22},
-  {icon:"🎰",title:"宝くじ高額当選！",text:"買い続けていた宝くじが当たった！",pct:0.25},
-  {icon:"📈",title:"資産が大化け！",text:"昔買った資産が思わぬ高値で売れた。",pct:0.18},
-  {icon:"🌴",title:"退職金の上乗せ！",text:"長年の功績で退職金が上乗せされた。",pct:0.15},
-  {icon:"🤝",title:"フレネミーが借金を返してくれた！",text:"あいつが昔の借金をまとめて返してくれた。珍しいこともある。",pct:0.12,mood:10},
-  {icon:"💸",title:"詐欺被害！",text:"うまい投資話に乗って大金を失った。",pct:-0.10},
-  {icon:"🏥",title:"大病を患った",text:"治療費と入院費で大きな出費になった。",pct:-0.15},
-  {icon:"📉",title:"事業失敗…",text:"事業が傾いて大きな損失が出た。",pct:-0.16},
-  {icon:"🧾",title:"税務調査で追徴課税！",text:"過去の申告漏れが見つかって追徴課税された。",pct:-0.12},
-  {icon:"🪤",title:"保証人トラブル！",text:"保証人になっていた借金の返済が回ってきた。",pct:-0.20},
-  {icon:"🎲",title:"人生最後の大勝負！",text:"人生をかけた大勝負に出た。結果は…",gamble:true},
+  {icon:"🚀",title:"事業大成功！",text:"長年育てた事業が大当たりした。",pct:0.25},
+  {icon:"🎰",title:"宝くじ高額当選！",text:"買い続けていた宝くじが当たった！",pct:0.28},
+  {icon:"💡",title:"特許料が入った！",text:"昔の発明が採用され、特許料がまとめて入った。",pct:0.22},
+  {icon:"📈",title:"資産が大化け！",text:"昔買った資産が思わぬ高値で売れた。",pct:0.20},
+  {icon:"🌴",title:"退職金の上乗せ！",text:"長年の功績で退職金が上乗せされた。",pct:0.20},
 ];
+const FINALE_LOSE_EVENTS=[
+  {icon:"🪤",title:"保証人トラブル！",text:"保証人になっていた借金の返済が回ってきた。",pct:-0.20},
+  {icon:"💸",title:"詐欺被害！",text:"うまい投資話に乗って大金を失った。",pct:-0.18},
+  {icon:"📉",title:"事業失敗…",text:"事業が傾いて大きな損失が出た。",pct:-0.17},
+  {icon:"🧾",title:"税務調査で追徴課税！",text:"過去の申告漏れが見つかって追徴課税された。",pct:-0.15},
+  {icon:"🏥",title:"大病を患った",text:"治療費と入院費で大きな出費になった。",pct:-0.16},
+  {icon:"🔥",title:"自宅が火事に…",text:"火事で家財が燃え、建て直しに大金がかかった。",pct:-0.15},
+];
+/* roulette faces: pct of total assets; mood biases the weights a little */
+const FINALE_ROULETTE=[
+  {icon:"💰",label:"+35%",sub:"大当たり",pct:0.35,weight:1},
+  {icon:"📈",label:"+20%",sub:"当たり",pct:0.20,weight:2},
+  {icon:"🙂",label:"+10%",sub:"小当たり",pct:0.10,weight:3},
+  {icon:"😐",label:"±0",sub:"何もなし",pct:0,weight:2},
+  {icon:"📉",label:"−10%",sub:"はずれ",pct:-0.10,weight:2},
+  {icon:"💸",label:"−20%",sub:"大はずれ",pct:-0.20,weight:1},
+];
+/* last-10 pattern: win and lose alternate, roulette at the key points
+   (win x4 / lose x4 / roulette x2) on every board length */
+const FINALE_PATTERN=["finaleWin","finaleLose","finaleRoulette","finaleLose","finaleWin",
+                      "finaleLose","finaleWin","finaleRoulette","finaleLose","finaleWin"];
+const FINALE_LINES={
+  finaleWin:[
+    "えっ、そんなに儲けたの！？ じゃあ奢ってよ！",
+    "大儲けじゃん！ 山分け、山分け！",
+    "その金、俺の分も入ってるよね？ ね？",
+    "すごいじゃん！ お祝いは豪華に頼むよ",
+    "儲けた分だけ、俺への奢りも増える仕組みだよ",
+  ],
+  finaleLose:[
+    "ざまぁ…じゃなくて、大丈夫？ 元気出して",
+    "うわ、大損じゃん…。今日はねだらないから",
+    "どんまい。俺も金欠だから気持ち分かるよ",
+    "痛いねえ…。でも人生、まだ終わってないよ",
+    "大丈夫、俺はずっと隣にいるから。金は貸せないけど",
+  ],
+  finaleRoulette:[
+    "回せ回せ！ 当たったら山分けね！",
+    "大変動ルーレットだ！ 俺の機嫌も運に影響するよ",
+    "ドキドキするねえ。当たったら奢って、外れたら慰めて",
+    "運命のルーレット！ 良い目、来い来い！",
+    "回す前に言っとくけど、当たったら半分ね",
+  ],
+};
+const FINALE_TITLES={finaleWin:"💰 大儲け！",finaleLose:"💸 大損失…",finaleRoulette:"🎡 大変動ルーレット！"};
+/* cap (win) / floor (loss) for finale amounts, scaled by board length */
+function finaleCap(){return GOAL===40?2000000:GOAL===120?4000000:3000000}
+function finaleFloor(){return GOAL===40?1500000:GOAL===120?3000000:2200000}
+function finaleAmount(p,pct){
+  if(pct>0){
+    const base=Math.max(totalAssets(p),2000000);
+    return Math.min(roundMoney(base*pct),finaleCap());
+  }
+  if(pct<0){
+    const base=Math.max(totalAssets(p),500000);
+    return -Math.min(roundMoney(base*-pct),finaleFloor());
+  }
+  return 0;
+}
 /* ---------- branch (risky shortcut) routes ---------- */
 /* ---------- branch (risky shortcut) routes ---------- */
 const BRANCH_EVENTS={
@@ -1165,11 +1259,12 @@ function buildBoard(){
       }
     }
   }
-  // finale band: the last 10 squares before the goal are big-swing events
-  const finalePool=[...FINALE_EVENTS];
-  for(let i=finalePool.length-1;i>0;i--){const j=Math.floor(rnd01()*(i+1));[finalePool[i],finalePool[j]]=[finalePool[j],finalePool[i]]}
-  const finaleAt=new Map();
-  for(let pos=GOAL-10;pos<GOAL;pos++){typeAt.set(pos,"finale");finaleAt.set(pos,finalePool[pos-(GOAL-10)])}
+  // finale band: the last 10 squares are the big-swing zone (win / lose /
+  // roulette alternating). Never stop cells: passing through is fine.
+  for(let pos=GOAL-10;pos<GOAL;pos++){
+    typeAt.set(pos,FINALE_PATTERN[pos-(GOAL-10)]);
+    stopAt.delete(pos);
+  }
   const cells=[];let smallIdx=0;
   const smallOrder=SMALL_EVENTS.map((_,i)=>i);
   for(let i=smallOrder.length-1;i>0;i--){const j=Math.floor(rnd01()*(i+1));[smallOrder[i],smallOrder[j]]=[smallOrder[j],smallOrder[i]]}
@@ -1177,7 +1272,6 @@ function buildBoard(){
     const type=typeAt.get(i)||"small";
     const cell={pos:i,prog:i,type,id:"m"+i,stop:stopAt.has(i)};
     if(type==="life"){cell.lifeKey=lifeKeyAt.get(i);cell.event=LIFE_EVENTS[cell.lifeKey]}
-    if(type==="finale")cell.event=finaleAt.get(i);
     if(type==="small")cell.event=SMALL_EVENTS[smallOrder[smallIdx++%smallOrder.length]];
     cells.push(cell);
   }
@@ -1320,7 +1414,7 @@ function stockValue(p){return (p.stocks||0)*stockPrice}
 /* settlement multipliers, classic life-game style: house ~2x if bought early */
 function houseSaleValue(p){return p.house?p.house.price*2:0} // cash purchase, sells for exactly 2x at the goal
 function assetSaleValue(p){return roundMoney(p.assets.reduce((a,x)=>a+x.price,0)*1.5*((p.job&&p.job.assetMult)||1))}
-function stockSaleValue(p){return (p.stocks||0)*stockPrice}
+function stockSaleValue(p){return roundMoney((p.stocks||0)*stockPrice*1.5)} // settlement pays 1.5x the final price
 function totalAssets(p){return p.money+assetValue(p)+stockValue(p)-p.loan-(p.debt||0)}
 function assetRanks(){
   const sorted=[...players].sort((a,b)=>totalAssets(b)-totalAssets(a));
@@ -1361,9 +1455,9 @@ function renderPlayers(){
     wrap.querySelectorAll(".moodfill").forEach(el=>{el.style.width=el.dataset.mood+"%"});
   }));
 }
-const CELL_ICON={salary:"💰",expense:"💸",life:"⭐",moodUp:"😊",moodDown:"😤",moodRare:"🌟",goal:"🏁",start:"START",house:"🏠",asset:"🛍️",small:"✨",insurance:"🛡️",stock:"📈",accident:"💥",child:"👶",jobChange:"🔄",fork:"🔀",branch:"⚡",career:"⬆️",finale:"🎢"};
-const CELL_LABEL={salary:"給料日",expense:"出費",life:"人生",moodUp:"機嫌↑",moodDown:"機嫌↓",moodRare:"ご機嫌",goal:"老後",start:"START",house:"家",asset:"資産",small:"",insurance:"保険",stock:"株",accident:"事故",child:"子ども",jobChange:"転職",fork:"分岐",career:"出世",finale:"大変動"};
-const SEG_COLOR={salary:"#8fd97a",expense:"#f09a9a",life:"#f5b921",moodUp:"#f49ac4",moodDown:"#a394e8",moodRare:"#ffc400",goal:"#ffd93b",start:"#ffffff",house:"#7ec8f2",asset:"#f7a8d8",small:"#ffd98a",insurance:"#7ad9a8",stock:"#8ab8f0",accident:"#f09a5a",child:"#f7b8d8",jobChange:"#a8d97a",fork:"#f07d12",career:"#a8d97a",branch:"#f07d12",finale:"#ff5a3c"};
+const CELL_ICON={salary:"💰",expense:"💸",life:"⭐",moodUp:"😊",moodDown:"😤",moodRare:"🌟",goal:"🏁",start:"START",house:"🏠",asset:"🛍️",small:"✨",insurance:"🛡️",stock:"📈",accident:"💥",child:"👶",jobChange:"🔄",fork:"🔀",branch:"⚡",career:"⬆️",finaleWin:"💰",finaleLose:"💸",finaleRoulette:"🎡"};
+const CELL_LABEL={salary:"給料日",expense:"出費",life:"人生",moodUp:"機嫌↑",moodDown:"機嫌↓",moodRare:"ご機嫌",goal:"老後",start:"START",house:"家",asset:"資産",small:"",insurance:"保険",stock:"株",accident:"事故",child:"子ども",jobChange:"転職",fork:"分岐",career:"出世",finaleWin:"大儲け",finaleLose:"大損失",finaleRoulette:"ルーレット"};
+const SEG_COLOR={salary:"#8fd97a",expense:"#f09a9a",life:"#f5b921",moodUp:"#f49ac4",moodDown:"#a394e8",moodRare:"#ffc400",goal:"#ffd93b",start:"#ffffff",house:"#7ec8f2",asset:"#f7a8d8",small:"#ffd98a",insurance:"#7ad9a8",stock:"#8ab8f0",accident:"#f09a5a",child:"#f7b8d8",jobChange:"#a8d97a",fork:"#f07d12",career:"#a8d97a",branch:"#f07d12",finaleWin:"#2ea86a",finaleLose:"#4a2a9a",finaleRoulette:"#f04a7a"};
 function renderBoard(){
   const board=$("#board");board.innerHTML="";
   const cur=players[current];
@@ -1460,9 +1554,9 @@ function changeMood(p,delta,reason){
   p.mood=clamp(p.mood+delta,0,100);
   const actual=p.mood-before;
   if(actual===0)return 0;
-  if(before<100&&p.mood>=100){p.perfectCount=(p.perfectCount||0)+1;p.perfectTurns=3;
+  if(before<100&&p.mood>=100){p.perfectCount=(p.perfectCount||0)+1;
     log(`👑 ${p.name}のフレネミーがスーパーフレネミーになった！ 調子が良くなり、正々堂々と危害を加えるようになったぞ！`);}
-  if(before>=100&&p.mood<100){p.perfectTurns=0;
+  if(before>=100&&p.mood<100){
     log(`✨ ${p.name}のフレネミーのスーパーフレネミーが終わった（機嫌${p.mood}）`);}
   log(`${actual>0?"😊":"😤"} ${p.name}の機嫌${actual>0?"+":""}${actual}（${reason}）→${p.mood}`);
   if(!FAST){
@@ -1656,7 +1750,7 @@ async function startGameInner(){
       name:(setupState[i].name||"").trim()||DEFAULT_NAMES[i],
       cpu:setupState[i].cpu,color:COLORS[i],
       pos:0,money:START_MONEY,mood:MOOD_START,skip:false,finished:false,rank:0,
-      contributed:0,explosions:0,turns:0,ignored:0,paidCount:0,payStreak:0,perfectCount:0,perfectTurns:0,
+      contributed:0,explosions:0,turns:0,ignored:0,paidCount:0,payStreak:0,perfectCount:0,
       assets:[],house:null,loan:0,strategy:null,settlement:null,income:0,explosionLoss:0,begCount:0,
       node:"m0",route:{},job:null,spouse:false,children:0,debt:0,
       insurance:{fire:false,auto:false},stocks:0,stockCost:0,insurancePaid:0,insurancePayout:0,debtRepaid:0,
@@ -1849,25 +1943,23 @@ async function takeTurnInner(myTurn){
   /* house value stays at purchase price; it sells for 2x at settlement */
   if(p.cpu)autoRepayDebt(p);
   render();
-  // perfect state: the golden frenemy harasses a rival at turn start
-  if(p.mood>=100&&(p.perfectTurns||0)>0&&!p.finished){
+  // super frenemy: while mood stays at 100, harasses the richest rival
+  // at turn start, stealing 10% of their total assets (half is yours).
+  // No turn limit and stealing does not lower own mood: it lasts until
+  // an event drops mood below 100.
+  if(p.mood>=100&&!p.finished){
     const targets=players.filter(x=>x!==p&&!x.finished);
     if(targets.length){
       const target=[...targets].sort((a,b)=>totalAssets(b)-totalAssets(a))[0];
-      const steal=rand(4,8)*50000;
-      target.money-=steal;p.money+=Math.round(steal/2);
+      const steal=Math.max(10000,roundMoney(Math.max(totalAssets(target),0)*0.10));
+      const share=roundMoney(steal/2);
+      target.money-=steal;p.money+=share;
       changeMood(target,-12,`${p.name}のスーパーフレネミーの嫌がらせ`);
-      log(`👑 ${p.name}のスーパーフレネミーが${target.name}から${fmt(steal)}奪い、${p.name}に${fmt(Math.round(steal/2))}入った！`);
+      log(`👑 ${p.name}のスーパーフレネミーが${target.name}から総資産の10%（${fmt(steal)}）を奪い、半分の${fmt(share)}が${p.name}のものになった！`);
       render();say(pick(LINES.perfectHarass),"perfect");
       await showModal({icon:"👑",title:"スーパーフレネミーの嫌がらせ！",charKey:"perfect",
-        text:`${p.name}のフレネミーはスーパーフレネミー。調子が良くなり、正々堂々と危害を加えるようになったぞ！ 資産トップの${target.name}のところへ嫌がらせに行き、${target.name}から${fmt(steal)}を奪ってきた。\n奪った半分の${fmt(Math.round(steal/2))}は${p.name}のもの（残りはフレネミーが使った）。${target.name}のフレネミーの機嫌も悪くなった。`,
-        amount:Math.round(steal/2),choices:okChoice});
-      render();
-    }
-    p.perfectTurns--;
-    if(p.perfectTurns<=0&&p.mood>=100){
-      changeMood(p,-30,"スーパーフレネミーが終わった");p.payStreak=0;
-      say("あ、光が消えた。でもまだ機嫌いいよ");
+        text:`${p.name}のフレネミーはスーパーフレネミー。調子が良くなり、正々堂々と危害を加えるようになったぞ！ 他プレイヤーの中で資産トップの${target.name}のところへ嫌がらせに行き、${target.name}の総資産の10%（${fmt(steal)}）を奪ってきた。\n奪った額の半分の${fmt(share)}は${p.name}のもの（残りはフレネミーが使った）。${target.name}のフレネミーの機嫌も悪くなった。`,
+        amount:share,choices:okChoice});
       render();
     }
   }
@@ -1954,6 +2046,146 @@ async function processPendingSalary(p){
   const list=p.pendingSalary||[];p.pendingSalary=[];
   for(const cell of list)await salaryEvent(p);
 }
+/* ---------- finale big-swing zone: cut-in, roulette, events ---------- */
+/* frenemy cut-in: a diagonal band sweeps across the screen with a big
+   face and a taunt line. Duration follows the speed setting. */
+async function frenemyCutIn(p,kind){
+  if(FAST)return;
+  const el=$("#cutin");
+  el.className="";void el.offsetWidth;
+  el.classList.add(kind==="finaleWin"?"win":kind==="finaleLose"?"lose":"roulette");
+  $("#cutinface").innerHTML=charSVG(
+    p.mood>=100?"perfect":kind==="finaleLose"?"normal":"happy");
+  $("#cutintitle").textContent=FINALE_TITLES[kind];
+  const line=pick(FINALE_LINES[kind]);
+  $("#cutinline").textContent="「"+line+"」";
+  el.style.setProperty("--cutdur",(950/SPEED)+"ms");
+  el.classList.add("show");
+  if(navigator.vibrate)navigator.vibrate(kind==="finaleLose"?[60,40,60]:40);
+  say(line,kind==="finaleLose"?undefined:"happy");
+  await sleep(950);
+  el.classList.remove("show");
+}
+/* big-swing roulette: +35% .. -20% of total assets.
+   The frenemy's mood biases the draw a little (good mood, better faces). */
+function finaleRoulette(p){
+  const modalId=claimModal();
+  return new Promise(resolve=>{
+    let resolved=false;
+    function finish(seg){
+      if(resolved||modalId!==activeModalId)return;
+      resolved=true;hideModal(modalId);
+      resolve(seg);
+    }
+    const modal=$("#modal"),overlay=$("#overlay");
+    modal.classList.remove("boom");overlay.classList.remove("boom");
+    $("#mchar").innerHTML=charSVG(moodStage(p.mood));
+    $("#miconwrap").style.display="none";
+    $("#mtitle").textContent=`${p.name}の大変動ルーレット`;
+    const moodHint=p.mood>=65?"機嫌が良いので、良い目が出やすくなっている。"
+      :p.mood<38?"機嫌が悪いので、悪い目が出やすくなっている。"
+      :"機嫌は普通。目も普通に出る。";
+    $("#mtext").textContent=`ゴール直前の大変動ルーレット。総資産の+35%〜−20%が決まる。フレネミーの機嫌は${p.mood}（${moodWord(p.mood)}）。${moodHint}`;
+    $("#mamount").textContent="";$("#mamount").className="amount";
+    $("#mrisk").textContent="";
+    const fr=$("#mfrenemy");fr.style.display="block";
+    const pattern=[];
+    FINALE_ROULETTE.forEach(seg=>{for(let i=0;i<seg.weight*2;i++)pattern.push(seg)});
+    const block=[...pattern];
+    for(let i=block.length-1;i>0;i--){const j=Math.floor(rnd01()*(i+1));[block[i],block[j]]=[block[j],block[i]]}
+    const CELL=92,REPS=7,cells=[];
+    for(let r=0;r<REPS;r++)cells.push(...block);
+    fr.innerHTML=`<div class="jobroulette"><div class="jobstrip">${
+      cells.map(seg=>`<div class="jobcell"><span class="jic">${seg.icon}</span>${seg.label}<small>${seg.sub}</small></div>`).join("")
+    }</div></div><div class="jobresult" id="jobresult">🎡 回して運命を決めよう</div>`;
+    const strip=fr.querySelector(".jobstrip"),resultEl=fr.querySelector("#jobresult");
+    const wrap=$("#mchoices");
+    let spinning=false,done=false;
+    function setChoices(list){
+      wrap.innerHTML="";
+      list.forEach(c=>{
+        const b=document.createElement("button");
+        b.className=c.cls;b.innerHTML=c.label;
+        b.addEventListener("click",c.onClick);
+        wrap.appendChild(b);
+      });
+    }
+    async function spin(){
+      if(spinning||done||resolved||modalId!==activeModalId)return;spinning=true;
+      // mood-biased weighted draw
+      const k=p.mood/100;
+      const weights=FINALE_ROULETTE.map(seg=>seg.weight*
+        (seg.pct>0?0.7+0.6*k:seg.pct<0?1.3-0.6*k:1));
+      let roll=rnd01()*weights.reduce((a,w)=>a+w,0),seg=FINALE_ROULETTE[FINALE_ROULETTE.length-1];
+      for(let i=0;i<FINALE_ROULETTE.length;i++){if(roll<weights[i]){seg=FINALE_ROULETTE[i];break}roll-=weights[i]}
+      const matches=cells.map((c,i)=>c===seg?i:-1).filter(i=>i>=block.length*(REPS-3)&&i<block.length*(REPS-1));
+      const targetIdx=matches[Math.floor(rnd01()*matches.length)];
+      const viewportW=fr.querySelector(".jobroulette").clientWidth||360;
+      const targetX=-(targetIdx*CELL+CELL/2-viewportW/2);
+      resultEl.textContent="🎡 回転中…";
+      setChoices([{label:"🎡 回転中…",cls:"btn-ignore",onClick:()=>{}}]);
+      strip.style.transition="none";strip.style.transform="translateX(0)";
+      void strip.offsetWidth;
+      const dur=FAST?0:1100/SPEED;
+      strip.style.transition=`transform ${dur}ms cubic-bezier(.12,.75,.08,1)`;
+      strip.style.transform=`translateX(${targetX}px)`;
+      await sleep(FAST?0:1100);
+      spinning=false;done=true;
+      if(resolved||modalId!==activeModalId)return;
+      resultEl.innerHTML=`<b>${seg.icon} ${seg.label}（${seg.sub}）</b><br>総資産の${seg.label}が動く！`;
+      say(seg.pct>0?"当たった！ 山分けね！":seg.pct<0?"あちゃー…。慰めに奢って":"±0か。つまんないの",
+          seg.pct>0?"happy":undefined);
+      setChoices([{label:"OK",cls:"btn-ok",onClick:()=>finish(seg)}]);
+      if(p.cpu){await sleep(FAST?0:500);finish(seg)}
+    }
+    setChoices([{label:"🎡 大変動ルーレットを回す",cls:"btn-pay",onClick:spin}]);
+    overlay.classList.add("show");
+    if(p.cpu){(async()=>{await sleep(FAST?0:400);
+      if(modalId===activeModalId&&!resolved&&!spinning&&!done)spin()})()}
+  });
+}
+async function finaleEvent(p,kind){
+  await frenemyCutIn(p,kind);
+  if(kind==="finaleRoulette"){
+    const seg=await finaleRoulette(p);
+    const amount=finaleAmount(p,seg.pct);
+    const capped=amount!==0&&Math.abs(amount)>=(amount>0?finaleCap():finaleFloor());
+    p.money+=amount;if(amount>0)p.income+=amount;
+    log(`${p.name}: 🎡大変動ルーレット ${seg.label} ${amount>=0?"+":"−"}${fmt(Math.abs(amount))}`);
+    render();
+    if(amount<0)screenShake();
+    await showModal({icon:seg.icon,title:`${p.name}: 大変動ルーレット ${seg.label}`,
+      text:amount===0
+        ?"ルーレットは±0。何も起きなかった。フレネミーは「つまんないの」と言っている。"
+        :`ルーレットの目は${seg.label}（${seg.sub}）。総資産の${Math.abs(Math.round(seg.pct*100))}%、${fmt(Math.abs(amount))}が${amount>0?"入った":"消えた"}${capped?(amount>0?"（上限あり）":"（下限あり）"):""}。ゴール直前の大変動ゾーンだ。`,
+      amount:amount||null,charKey:moodStage(p.mood),choices:okChoice});
+    if(amount>0)await maybeBegFromIncome(p,amount,"「当たったね！ 山分け、奢ってよ」");
+    else if(amount<0){changeMood(p,8,"大損失への同情");render()}
+    else{changeMood(p,3,"無事で安心");render()}
+    return;
+  }
+  const ev=pick(kind==="finaleWin"?FINALE_WIN_EVENTS:FINALE_LOSE_EVENTS);
+  const amount=finaleAmount(p,ev.pct);
+  const capped=Math.abs(amount)>=(amount>0?finaleCap():finaleFloor());
+  p.money+=amount;if(amount>0)p.income+=amount;
+  log(`${p.name}: ${kind==="finaleWin"?"💰":"💸"}${ev.title} ${amount>=0?"+":"−"}${fmt(Math.abs(amount))}（総資産の${Math.abs(Math.round(ev.pct*100))}%）`);
+  render();say(pick(amount>0?LINES.goodCell:LINES.badCell),amount>0?"happy":undefined);
+  if(amount<0)screenShake();
+  await showModal({icon:ev.icon,title:`${p.name}: ${ev.title}`,
+    text:ev.text+` 総資産の${Math.abs(Math.round(ev.pct*100))}%、${fmt(Math.abs(amount))}が${amount>0?"入った":"消えた"}${capped?(amount>0?"（上限あり）":"（下限あり）"):""}。ゴール直前の大変動ゾーンだ。`,
+    amount,charKey:moodStage(p.mood),choices:okChoice});
+  if(kind==="finaleWin"){
+    // jealous frenemy: mood down, then a big beg scaled to the win
+    changeMood(p,-8,"大儲けへの嫉妬");render();
+    await begEvent(p,pick([
+      "「大金入ったね！ 俺にも分けてよ、奢ってよ」",
+      "「大儲けしたんだから、今日は豪華に奢ってよ」",
+      "「山分けって言葉、知ってる？ 奢って」",
+    ]),clamp(roundMoney(amount*0.15),50000,200000));
+  }else{
+    changeMood(p,10,"大損失への同情");render();
+  }
+}
 async function resolveCell(p,depth=0){
   if(depth>6)return;
   const cell=cellOf(p);
@@ -2021,22 +2253,8 @@ async function resolveCell(p,depth=0){
     }
     return;
   }
-  if(cell.type==="finale"){
-    const ev=cell.event;
-    const base=Math.max(totalAssets(p),2000000);
-    const pct=ev.gamble?(rnd01()<0.5?0.35:-0.15):ev.pct;
-    const amount=roundMoney(base*pct);
-    p.money+=amount;if(amount>0)p.income+=amount;
-    if(ev.mood)changeMood(p,ev.mood,ev.title);
-    log(`${p.name}: 🎢${ev.title} ${amount>=0?"+":"−"}${fmt(Math.abs(amount))}（総資産の${Math.abs(Math.round(pct*100))}%）`);
-    render();say(pick(amount>0?LINES.goodCell:LINES.badCell),amount>0?"happy":undefined);
-    if(amount<0)screenShake();
-    await showModal({icon:ev.icon,title:`${p.name}: ${ev.title}`,
-      text:ev.text+` 総資産の${Math.abs(Math.round(pct*100))}%、${fmt(Math.abs(amount))}が${amount>0?"入った":"消えた"}。ゴール直前の大変動ゾーンだ。`,
-      amount,charKey:moodStage(p.mood),choices:okChoice});
-    if(amount>0)await maybeBegFromIncome(p,amount,"「大金入ったね！ 俺にも分けてよ、奢ってよ」");
-    else{changeMood(p,8,"大損への同情");render();
-      if(rnd01()<0.3)await begEvent(p,"「大変だね…でも、ちょっとだけ奢って」",rand(3,6)*10000)}
+  if(cell.type==="finaleWin"||cell.type==="finaleLose"||cell.type==="finaleRoulette"){
+    await finaleEvent(p,cell.type);
     return;
   }
   if(cell.type==="fork")return; // route choice already happened while moving
@@ -2351,16 +2569,23 @@ async function stockEvent(p){
   // then the player who landed may buy / sell at the new price
   say(pick(["株かあ。俺は金欠株だよ","株価、上がるといいね。奢りも上がる","投資は自己責任。奢りは友達責任"]));
   const choices=[];
-  for(const n of [1,3,5,10])if(stockPrice*n<=p.money)
+  for(const n of [1,5,10,20,30])if(stockPrice*n<=p.money)
     choices.push({label:`📈 ${n}株買う<br><small>${fmt(stockPrice*n)}</small>`,value:"buy"+n,cls:"btn-buy"});
   if(p.stocks>0)choices.push({label:`💰 全株売る<br><small>${p.stocks}株・${fmt(stockValue(p))}</small>`,value:"sell",cls:"btn-pay"});
   choices.push({label:"📈 何もしない",value:"skip",cls:"btn-ignore"});
   let cpuValue="skip",cpuLabel="📈 今回は様子見することにした";
-  if(!p.noBuy&&p.stockStrategy!=="never"&&p.pos<GOAL*0.9&&stockPrice<=120000&&p.money>1500000&&p.money>=stockPrice*5){cpuValue="buy5";cpuLabel="📈 5株買うことにした"}
-  else if(p.stocks>0&&stockPrice>=240000){cpuValue="sell";cpuLabel="💰 全株売ることにした"}
+  if(!p.noBuy&&p.stockStrategy==="max"&&p.pos<GOAL*0.95){
+    const n=[30,20,10,5,1].find(x=>stockPrice*x<=p.money-500000);
+    if(n){cpuValue="buy"+n;cpuLabel=`📈 ${n}株買うことにした`}
+  }
+  else if(!p.noBuy&&p.stockStrategy!=="never"&&p.pos<GOAL*0.9&&stockPrice<=120000&&p.money>1500000){
+    const n=p.money>5000000?20:p.money>3000000?10:5;
+    if(stockPrice*n<=p.money){cpuValue="buy"+n;cpuLabel=`📈 ${n}株買うことにした`}
+  }
+  else if(p.stocks>0&&stockPrice>=300000){cpuValue="sell";cpuLabel="💰 全株売ることにした"}
   const v=await chooseModal(p,{
     icon:"📈",title:`${p.name}、株をどうする？`,
-    text:`現在の株価は1株 ${fmt(stockPrice)}。保有 ${p.stocks}株（評価額 ${fmt(stockValue(p))}）。株価は誰かが株価変動マスに止まるたび全員分が0.5倍／1.5倍／3倍になる。清算時はその時の株価で売れる。`,
+    text:`現在の株価は1株 ${fmt(stockPrice)}。保有 ${p.stocks}株（評価額 ${fmt(stockValue(p))}）。株価は誰かが株価変動マスに止まるたび全員分が0.5倍／1.5倍／3倍になる。清算時はその時の株価の1.5倍で売れる。`,
     charKey:moodStage(p.mood),choices},cpuValue,cpuLabel);
   if(v==="skip"){log(`${p.name}は株を見送った（株価${fmt(stockPrice)}）`);await sleep(350);return}
   if(v==="sell"){
@@ -2685,7 +2910,7 @@ async function finishPlayer(p){
   const debtRepay=p.debt?roundMoney(p.debt*1.2):0;
   const items=p.assets.map(x=>`${x.icon}${x.name} ${fmt(x.price)}→${fmt(roundMoney(x.price*1.5*((p.job&&p.job.assetMult)||1)))}`);
   if(p.house)items.push(`${p.house.icon}${p.house.name} ${fmt(p.house.price)}→${fmt(houseSale)}`);
-  if(p.stocks)items.push(`📈株${p.stocks}株 ${fmt(stockCost)}→${fmt(stockSale)}`);
+  if(p.stocks)items.push(`📈株${p.stocks}株 ${fmt(stockCost)}→${fmt(stockSale)}（1.5倍）`);
   p.settlement={cashBefore,bonus,rankBonus,childBonus,assetSale,assetCost,houseSale,stockSale,loanRepay,debtRepay,items};
   p.money+=bonus+childBonus+assetSale+houseSale+stockSale-loanRepay-debtRepay;
   p.assets=[];p.house=null;p.loan=0;p.stocks=0;p.stockCost=0;p.debt=0;
@@ -2696,7 +2921,7 @@ async function finishPlayer(p){
   if(childBonus)lines.push(`子ども${p.children}人のボーナス +${fmt(childBonus)}`);
   if(assetSale)lines.push(`お土産売却（1.5倍） +${fmt(assetSale)}（購入額 ${fmt(assetCost)}）`);
   if(houseSale)lines.push(`家売却 +${fmt(houseSale)}（購入額 ${fmt(housePrice)}の2倍）`);
-  if(stockSale)lines.push(`株売却 +${fmt(stockSale)}（購入額 ${fmt(stockCost)}）`);
+  if(stockSale)lines.push(`株売却（1.5倍） +${fmt(stockSale)}（購入額 ${fmt(stockCost)}）`);
   if(debtRepay)lines.push(`約束手形返済（利息2割込み） −${fmt(debtRepay)}`);
   lines.push(`最終総資産 ${fmt(p.money)}`);
   await showModal({icon:"🏁",title:`${p.name}、老後に到達！`,
@@ -2777,7 +3002,7 @@ function showResult(){
         ${srow("子どもボーナス",st.childBonus,"plus")}
         ${srow("お土産売却（1.5倍）",st.assetSale,"plus")}
         ${srow("家売却",st.houseSale,"plus")}
-        ${srow("株売却",st.stockSale,"plus")}
+        ${srow("株売却（1.5倍）",st.stockSale,"plus")}
         ${srow("約束手形返済",st.debtRepay,"minus")}
         ${st.items.length?`<div class="sitems">${st.items.map(escapeHtml).join("<br>")}</div>`:""}
       </details>`:""}
@@ -2814,6 +3039,7 @@ window.__sugoroku={
   debugAsset(){const p=players[current];if(p)return assetEvent(p)},
   debugExplosion(){const p=players[current];if(p)return explosion(p)},
   debugCareer(){const p=players[current];if(p)return careerEvent(p)},
+  debugFinale(kind){const p=players[current];if(p)return finaleEvent(p,kind||"finaleWin")},
   debugInsurance(){const p=players[current];if(p)return insuranceEvent(p)},
   debugDebt(amount=1000000){const p=players[current];if(p){p.debt+=amount;render();updateTurnUI()}},
   repayDebt(){const p=players[current];if(p)return repayDebt(p)},
