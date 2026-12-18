@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123524">
+<title>すいかゲーム</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#fff;background:linear-gradient(165deg,#123524,#1d5c3a 55%,#0f2d3d);overflow:hidden;user-select:none;touch-action:none}
+main{width:min(100%,520px);min-height:100svh;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px}
+h1{margin:0;font-size:clamp(1.7rem,8vw,2.6rem)}
+.lead{margin:-4px 0 0;color:rgba(255,255,255,.8);text-align:center;line-height:1.6}
+.stats{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{padding:8px 4px;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(255,255,255,.09);text-align:center}
+.stat small{display:block;color:rgba(255,255,255,.68)}
+.stat strong{font-size:1.25rem}
+#next{font-size:1.35rem;line-height:1.2}
+#game{width:min(100%,440px);aspect-ratio:11/15;max-height:62svh;border:3px solid rgba(255,255,255,.35);border-top:0;border-radius:0 0 22px 22px;background:linear-gradient(rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:0 18px 40px rgba(0,0,0,.28)}
+#message{min-height:1.6em;margin:0;font-weight:800;text-align:center}
+button{border:0;border-radius:999px;padding:13px 28px;background:#ff5d73;color:#fff;font-size:1rem;font-weight:900;box-shadow:0 12px 28px rgba(255,93,115,.3);cursor:pointer}
+button:active{transform:translateY(1px)}
+.evolution{color:rgba(255,255,255,.75);font-size:.9rem;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<main>
+<h1>🍉 すいかゲーム</h1>
+<p class="lead">タップした場所にフルーツを落とそう。<br>同じフルーツ同士がくっつくと進化するよ。</p>
+<section class="stats">
+<div class="stat"><small>スコア</small><strong id="score">0</strong></div>
+<div class="stat"><small>つぎ</small><strong id="next">🍒</strong></div>
+<div class="stat"><small>ベスト</small><strong id="best">0</strong></div>
+</section>
+<canvas id="game" width="440" height="600" aria-label="すいかゲームの箱"></canvas>
+<p id="message">箱の中をタップして落としてね</p>
+<button id="restart" type="button">最初から</button>
+<div class="evolution">🍒 → 🍓 → 🍇 → 🍊 → 🍎 → 🍐 → 🍑 → 🍍 → 🍈 → 🍉</div>
+</main>
+<script>
+const canvas=document.querySelector('#game');
+const ctx=canvas.getContext('2d');
+const scoreEl=document.querySelector('#score');
+const nextEl=document.querySelector('#next');
+const bestEl=document.querySelector('#best');
+const messageEl=document.querySelector('#message');
+const restartButton=document.querySelector('#restart');
+const W=canvas.width,H=canvas.height,LINE_Y=86,GRAVITY=.42;
+const FRUITS=[
+ {emoji:'🍒',r:17,color:'#ff5d73',score:1},
+ {emoji:'🍓',r:24,color:'#ff7b8a',score:3},
+ {emoji:'🍇',r:32,color:'#9b7bff',score:6},
+ {emoji:'🍊',r:41,color:'#ffa53a',score:10},
+ {emoji:'🍎',r:51,color:'#ff4d4d',score:15},
+ {emoji:'🍐',r:62,color:'#b7d94e',score:21},
+ {emoji:'🍑',r:74,color:'#ffb3a7',score:28},
+ {emoji:'🍍',r:87,color:'#ffd23f',score:36},
+ {emoji:'🍈',r:101,color:'#a8dba8',score:45},
+ {emoji:'🍉',r:116,color:'#2fbf71',score:55}
+];
+let fruits=[],score=0,nextLevel=randomLevel(),canDrop=true,gameOver=false,overFrames=0;
+let best=Number(localStorage.getItem('suika-best')||0);
+bestEl.textContent=best;
+function randomLevel(){return Math.floor(Math.random()*4)}
+function makeFruit(level,x,y){const f=FRUITS[level];return{level,x,y,vx:0,vy:0,r:f.r,age:0,merged:false}}
+function drop(clientX){
+ if(!canDrop||gameOver)return;
+ const rect=canvas.getBoundingClientRect();
+ const x=(clientX-rect.left)/rect.width*W;
+ const level=nextLevel,r=FRUITS[level].r;
+ fruits.push(makeFruit(level,Math.max(r,Math.min(W-r,x)),52));
+ nextLevel=randomLevel();nextEl.textContent=FRUITS[nextLevel].emoji;
+ canDrop=false;setTimeout(()=>canDrop=true,420);
+ navigator.vibrate?.(10);
+}
+canvas.addEventListener('pointerdown',e=>drop(e.clientX));
+function merge(a,b){
+ if(a.level>=FRUITS.length-1){a.merged=b.merged=true;addScore(100);messageEl.textContent='すいか同士が消えた！ +100';return}
+ const level=a.level+1;
+ const merged=makeFruit(level,(a.x+b.x)/2,(a.y+b.y)/2);
+ merged.vx=(a.vx+b.vx)/2;merged.vy=Math.min(a.vy,b.vy)-1;
+ a.merged=b.merged=true;fruits.push(merged);addScore(FRUITS[level].score);
+ messageEl.textContent=level===FRUITS.length-1?'すいかができた！🍉':`${FRUITS[level].emoji} に進化！`;
+ navigator.vibrate?.(25);
+}
+function addScore(points){score+=points;scoreEl.textContent=score;if(score>best){best=score;bestEl.textContent=best;localStorage.setItem('suika-best',String(best))}}
+function physics(){
+ for(const f of fruits){
+  f.age++;f.vy+=GRAVITY;f.x+=f.vx;f.y+=f.vy;f.vx*=.995;
+  if(f.x<f.r){f.x=f.r;f.vx*=-.35}
+  if(f.x>W-f.r){f.x=W-f.r;f.vx*=-.35}
+  if(f.y>H-f.r){f.y=H-f.r;f.vy*=-.18;f.vx*=.92;if(Math.abs(f.vy)<.6)f.vy=0}
+ }
+ for(let pass=0;pass<3;pass++){
+  for(let i=0;i<fruits.length;i++)for(let j=i+1;j<fruits.length;j++){
+   const a=fruits[i],b=fruits[j];if(a.merged||b.merged)continue;
+   let dx=b.x-a.x,dy=b.y-a.y;const min=a.r+b.r;let dist=Math.hypot(dx,dy);
+   if(dist===0){dx=.01;dy=0;dist=.01}
+   if(dist<min){
+    if(a.level===b.level&&a.age>4&&b.age>4){merge(a,b);continue}
+    const nx=dx/dist,ny=dy/dist,overlap=(min-dist)/2;
+    a.x-=nx*overlap;a.y-=ny*overlap;b.x+=nx*overlap;b.y+=ny*overlap;
+    const rvx=b.vx-a.vx,rvy=b.vy-a.vy,rel=rvx*nx+rvy*ny;
+    if(rel<0){const impulse=-rel*.55;a.vx-=impulse*nx;a.vy-=impulse*ny;b.vx+=impulse*nx;b.vy+=impulse*ny}
+   }
+  }
+ }
+ fruits=fruits.filter(f=>!f.merged);
+ const danger=fruits.some(f=>f.age>90&&f.y-f.r<LINE_Y&&Math.abs(f.vy)<1.2);
+ overFrames=danger?overFrames+1:0;
+ if(overFrames>150&&!gameOver){gameOver=true;messageEl.textContent=`ゲームオーバー！ スコア ${score}`;navigator.vibrate?.([90,50,140])}
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ ctx.strokeStyle='rgba(255,93,115,.85)';ctx.lineWidth=3;ctx.setLineDash([10,8]);
+ ctx.beginPath();ctx.moveTo(0,LINE_Y);ctx.lineTo(W,LINE_Y);ctx.stroke();ctx.setLineDash([]);
+ for(const f of fruits){
+  const info=FRUITS[f.level];
+  ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+  ctx.fillStyle=info.color;ctx.globalAlpha=.28;ctx.fill();ctx.globalAlpha=1;
+  ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.stroke();
+  ctx.font=`${f.r*1.35}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(info.emoji,f.x,f.y+2);
+ }
+ if(gameOver){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='900 42px system-ui';ctx.textAlign='center';ctx.fillText('ゲームオーバー',W/2,H/2)}
+}
+function loop(){if(!gameOver)physics();draw();requestAnimationFrame(loop)}
+restartButton.addEventListener('click',()=>{
+ fruits=[];score=0;scoreEl.textContent=0;nextLevel=randomLevel();nextEl.textContent=FRUITS[nextLevel].emoji;
+ canDrop=true;gameOver=false;overFrames=0;messageEl.textContent='箱の中をタップして落としてね';
+});
+nextEl.textContent=FRUITS[nextLevel].emoji;
+loop();
+</script>
+</body>
+</html>
