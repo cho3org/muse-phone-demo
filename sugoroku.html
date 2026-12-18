@@ -261,6 +261,10 @@
   /* compact player chips, tap for detail */
   .pcard{cursor:pointer;padding:4px 8px 5px}
   .pcard .pmoney{font-size:14.5px;display:inline}
+  .pcard .pcash{font-size:11.5px;font-weight:800;color:#7a5200;line-height:1.3;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pcard .pcash b{font-size:12.5px;color:#4a3000;font-variant-numeric:tabular-nums}
+  .pcard .pcash b.neg{color:#b00020}
   .pcard .pdiff{font-size:9.5px;white-space:nowrap;font-weight:900;color:#b00020;margin-left:5px}
   .pcard .pdiff.top{color:#14802a}
   /* player detail overlay */
@@ -529,8 +533,9 @@
     #boardwrap{padding:4px}
     #game{gap:3px}
     .pcard{padding:2px 7px 3px}.pmeta{font-size:10px;line-height:1.35}
+    .pcard .pcash{font-size:10.5px;line-height:1.25}.pcard .pcash b{font-size:11.5px}
     #legend{display:none}
-    #log{min-height:56px;padding:5px 10px}
+    #log{min-height:46px;padding:5px 10px}
     #log div:first-child{font-size:13px}
     #log div{font-size:11px}
     .panel{padding:10px}.setup-hero .char{width:62px}.setup-hero{margin-bottom:4px}
@@ -556,6 +561,142 @@
     #rollbtn{padding:11px 8px;font-size:18px}
     #turnlabel{min-height:15px;font-size:11.5px}
   }
+
+  /* ---------- refined display (A案 上品ミニマル) ---------- */
+  body{background:linear-gradient(180deg,#fbf3da 0%,#f6e7bd 46%,#eed9a4 100%)}
+  body.playing h1{background:none;-webkit-background-clip:initial;background-clip:initial;
+    color:#8a5a00;filter:none;font-size:18px;letter-spacing:.14em;font-weight:900}
+  h1{filter:drop-shadow(0 1px 0 rgba(255,251,232,.9))}
+  .panel{background:linear-gradient(180deg,#fffdf4,#fdf6df);border:1.5px solid #d8b96a;
+    box-shadow:0 6px 18px rgba(122,84,0,.16)}
+  .bubble{background:#fffdf4;border:1.5px solid #d8b96a;box-shadow:0 3px 10px rgba(122,84,0,.12)}
+  .bubble::before{border-right-color:#d8b96a}
+
+  /* player cards: ivory, thin gold frame, clear type hierarchy */
+  #players{gap:7px}
+  .pcard{background:linear-gradient(180deg,#fffef8,#fdf8e7);border:1.5px solid #dcc27e;border-radius:14px;
+    padding:6px 10px 7px 12px;box-shadow:0 3px 10px rgba(122,84,0,.13)}
+  .pcard::before{width:4px;border-radius:14px 0 0 14px}
+  .pcard.turn{border:2px solid #d64545;transform:none;
+    box-shadow:0 0 0 2px rgba(214,69,69,.16),0 5px 14px rgba(122,84,0,.18)}
+  .pname{font-size:13px;color:#4a3000}
+  .ptag{background:#f3e5bd;color:#8a6a1a;border-radius:99px;padding:1px 7px}
+  .ptag.crown{background:#f7e7ae;color:#7a5200;border:1px solid #d8b96a}
+  .pcard .pmoney{font-size:16px;color:#3a2403;letter-spacing:.01em}
+  .pcard .pdiff{background:#fbe3e3;color:#b13a3a;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+  .pcard .pdiff.top{background:#e2f2df;color:#2e7d32}
+  .pcard .pcash{display:flex;align-items:center;gap:6px;font-size:11px;color:#8a6a1a}
+  .pcard .pcash b{font-size:13px}
+  .lifeicons{margin-left:auto;display:inline-flex;gap:5px;align-items:center;font-size:14px;line-height:1;flex:none}
+  .lifeicons .li{filter:grayscale(1);opacity:.22;position:relative}
+  .lifeicons .li.on{filter:none;opacity:1}
+  .lifeicons .li small{font-size:9px;font-weight:900;color:#8a5a00;vertical-align:super;margin-left:1px}
+  .pmeta{color:#9a7a3a;font-weight:700}
+  .moodbar{height:6px;background:#efe3c2;border:none;border-radius:99px}
+  .moodlabel{color:#9a7a3a;font-weight:800}
+  @keyframes flashPlus{0%{background:#e4f4dd}100%{background:linear-gradient(180deg,#fffef8,#fdf8e7)}}
+  @keyframes flashMinus{0%{background:#fbe0e0}100%{background:linear-gradient(180deg,#fffef8,#fdf8e7)}}
+
+  /* frenemy stage: one quiet card, character display unchanged */
+  #stage{background:linear-gradient(180deg,#fffef8,#fdf8e7);border:1.5px solid #dcc27e;border-radius:16px;
+    padding:7px 12px 9px 8px;box-shadow:0 3px 10px rgba(122,84,0,.13);min-height:64px}
+  #stagebubble{background:none;border:none;box-shadow:none;padding:0 0 0 4px}
+  #stagebubble::before,#stagebubble::after{display:none}
+  #stagebubble .who{color:#a07c2a;font-size:10.5px}
+  #stageline{font-size:15px;font-weight:900;color:#3a2403;line-height:1.45}
+  #stagesub{font-size:11px;font-weight:800;color:#9a7a3a;margin-top:1px}
+  #stagesub:empty{display:none}
+  .moodchip{border:1.5px solid #d8b96a;background:#fdf3d2;box-shadow:0 2px 6px rgba(122,84,0,.18)}
+
+  /* board: light frame, sage map, white roads */
+  #boardwrap{background:#f8efd2;border:1.5px solid #d8b96a;border-radius:18px;padding:7px;
+    box-shadow:0 6px 18px rgba(122,84,0,.16)}
+  #boardhead{color:#7a5200;text-shadow:none;font-size:11.5px;padding:1px 3px 6px}
+  #boardscroll{background:#dfe9cf;border-radius:13px;box-shadow:inset 0 1px 6px rgba(90,110,60,.28)}
+  #board .cell{background:linear-gradient(180deg,#ffffff,#fdf6df);border:1.5px solid #d8c58e;border-radius:12px;
+    box-shadow:0 2px 5px rgba(90,70,20,.18),inset 0 -2px 0 rgba(216,185,106,.35)}
+  #board .cell .num{background:#f3e5bd;color:#8a6a1a;border-radius:99px;padding:0 4px;top:2px;left:3px}
+  #board .cell .clabel{color:#9a7a3a}
+  #board .cell.salary{background:linear-gradient(180deg,#f2fbe9,#dff2cd);border-color:#a8cc8e}
+  #board .cell.expense{background:linear-gradient(180deg,#fdf0f0,#f7dcdc);border-color:#dfa8a8}
+  #board .cell.life{background:linear-gradient(180deg,#fff8dc,#f7e29a);border-color:#d8b96a;
+    box-shadow:0 0 10px rgba(232,185,59,.55),0 2px 5px rgba(90,70,20,.18)}
+  #board .cell.moodUp{background:linear-gradient(180deg,#fdf0f6,#f7d7e8);border-color:#e3a8c8}
+  #board .cell.moodDown{background:linear-gradient(180deg,#f1eefc,#ddd4f5);border-color:#b3a4dd}
+  #board .cell.small{background:linear-gradient(180deg,#fffaf0,#f7e8c4)}
+  #board .cell.house{background:linear-gradient(180deg,#eef7fd,#d3e9f7);border-color:#9cc4de}
+  #board .cell.insurance{background:linear-gradient(180deg,#ecfaf1,#cdeed9);border-color:#93c9ab}
+  #board .cell.stock{background:linear-gradient(180deg,#eff4fd,#d7e4f7);border-color:#a4bde0}
+  #board .cell.accident{background:linear-gradient(180deg,#fdf2e8,#f7ddc4);border-color:#dfae82}
+  #board .cell.child{background:linear-gradient(180deg,#fdf0f6,#f7d7e8);border-color:#e3a8c8}
+  #board .cell.jobChange{background:linear-gradient(180deg,#f2fbe9,#e0f0cd);border-color:#a8cc8e}
+  #board .cell.fork{background:linear-gradient(180deg,#fff3d6,#f7cf8a);border:2px solid #e8a93b;
+    box-shadow:0 0 12px rgba(240,160,50,.6),0 2px 5px rgba(90,70,20,.2)}
+  #board .cell.asset{background:linear-gradient(180deg,#fdf0f6,#f7d7e8);border-color:#e3a8c8}
+  #board .cell.stop{box-shadow:inset 0 0 0 2px rgba(196,0,0,.75),0 2px 5px rgba(90,70,20,.18)}
+  .arealabel{color:rgba(90,110,60,.5)}
+  .terrain{opacity:.45}
+  /* route ribbons: vertical, tucked beside each lane */
+  .routelabel{writing-mode:vertical-rl;letter-spacing:.18em;font-size:10.5px;padding:8px 3px;border-radius:8px;
+    border:1.5px solid rgba(255,255,255,.95);box-shadow:0 3px 8px rgba(90,70,20,.28)}
+  #destbanner{background:rgba(255,253,244,.94);color:#a83232;border:1.5px solid #e5b8a8;
+    box-shadow:0 3px 10px rgba(122,84,0,.16);top:38px;left:14px}
+  #destbanner small{color:#9a7a3a}
+  #minimap{border:1.5px solid #d8b96a;background:rgba(255,253,244,.95);top:38px;right:14px;
+    box-shadow:0 3px 10px rgba(122,84,0,.18)}
+  #boardpos{background:rgba(255,253,244,.94);color:#7a5200;border:1.5px solid #dcc27e;left:14px;bottom:14px;
+    box-shadow:0 3px 10px rgba(122,84,0,.15)}
+  #homebtn{background:#fffdf4;border:1.5px solid #d8b96a;color:#8a5a00;right:14px;bottom:14px;
+    box-shadow:0 3px 10px rgba(122,84,0,.2)}
+
+  /* log: single quiet line */
+  #log{background:linear-gradient(180deg,#6b4a1e,#54380f);border:1.5px solid #d8b96a;border-radius:12px;
+    min-height:0;padding:7px 12px;box-shadow:0 3px 10px rgba(122,84,0,.18)}
+  #log div:nth-child(n+2){display:none}
+  #log div:first-child{-webkit-line-clamp:1;font-size:13px}
+  #turnlabel{color:#8a6a1a;text-shadow:none}
+  #dice{background:linear-gradient(180deg,#ffffff,#fdf3d2);border:1.5px solid #d8b96a;
+    box-shadow:0 4px 12px rgba(122,84,0,.2)}
+  #rollbtn{border:1.5px solid #c95a00;box-shadow:0 4px 0 #b34e00,0 8px 18px rgba(201,90,0,.35)}
+  #speedbtn{background:#fffdf4;border:1.5px solid #d8b96a;box-shadow:0 3px 10px rgba(122,84,0,.16)}
+  #detailcard{background:linear-gradient(180deg,#fffef8,#fdf6df);border:1.5px solid #d8b96a}
+  #modal{background:linear-gradient(180deg,#fffef8,#fdf6df);border:2px solid #d8b96a}
+
+  @media (max-height:700px){
+    .pcard{padding:4px 8px 5px 10px}
+    .pcard .pmoney{font-size:14.5px}
+    .lifeicons{font-size:12.5px;gap:4px}
+    #stage{min-height:56px;padding:5px 10px 7px 6px}
+    #stageline{font-size:13.5px}
+    #log{padding:5px 10px}
+  }
+
+  /* refine pass 2: keep diff chip on the total line, taller map */
+  .pcard{padding:5px 9px 6px 11px}
+  .pcard .pmoney{font-size:15px;white-space:nowrap}
+  .pcard .pdiff{font-size:9px;padding:1px 5px;margin-left:4px;white-space:nowrap}
+  .pname .ptag{margin-left:auto}
+  .pmeta{font-size:9.5px}
+  .moodrow{display:flex;align-items:center;gap:6px;margin-top:3px}
+  .moodrow .moodbar{flex:1;margin-top:0}
+  .moodrow .moodlabel{margin-top:0;flex:none}
+  .moodnum{font-size:10px;font-weight:900;color:#8a6a1a;flex:none;font-variant-numeric:tabular-nums}
+  #stage{min-height:58px;padding:5px 12px 7px 8px}
+  @media (max-height:700px){
+    .pcard{padding:4px 8px 5px 10px}
+    .pcard .pmoney{font-size:14px}
+    #stage{min-height:52px}
+    #stageline{font-size:13px}
+    #stagesub{font-size:10.5px}
+  }
+
+  /* refine pass 3: total label small, number large, diff chip same line */
+  .ptotal{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+  .ptotal .tlabel{font-size:10px;font-weight:800;color:#9a7a3a;flex:none}
+  .ptotal .pmoney{font-size:16.5px}
+  .ptotal .pdiff{margin-left:auto;flex:none}
+  .pmeta{font-size:9px;letter-spacing:-.02em}
+  @media (max-height:700px){.ptotal .pmoney{font-size:15px}}
 </style>
 </head>
 <body>
@@ -610,6 +751,7 @@
       <div class="bubble" id="stagebubble">
         <div class="who" id="stagewho">金欠フレネミー</div>
         <div id="stageline">…</div>
+        <div id="stagesub"></div>
       </div>
     </div>
     <div id="boardwrap">
@@ -1281,11 +1423,11 @@ function finaleAmount(p,pct){
 const ROUTES={
   safe:{icon:"✚",name:"安全ルート",color:"#2ea86a",offset:0,
     desc:"本線。給料日・家・人生の節目を通る安定ルート"},
-  money:{icon:"💰",name:"お金ルート",color:"#e8a93b",offset:118,
+  money:{icon:"💰",name:"お金ルート",color:"#e8a93b",offset:152,
     desc:"遠回り。給料・株・お土産のチャンス多め、出費と事故も多め"},
-  frenemy:{icon:"😊",name:"フレネミールート",color:"#f04a7a",offset:-118,
+  frenemy:{icon:"😊",name:"フレネミールート",color:"#f04a7a",offset:-186,
     desc:"近回り。機嫌は上がるが、奢りで金が減る"},
-  life:{icon:"♥",name:"人生ルート",color:"#8e44ad",offset:-62,
+  life:{icon:"♥",name:"人生ルート",color:"#8e44ad",offset:-100,
     desc:"結婚・子ども・出世のチャンスが集中"},
 };
 const ROUTE_KEYS=["money","safe","frenemy","life"];
@@ -1423,27 +1565,39 @@ function rebuildBoard(){
 const WORLD_W=780,CELL_DY=46;
 let WORLD_H=0;
 function mainCoord(pos){
-  return {x:390+Math.sin(pos*0.42)*135+Math.sin(pos*0.13+1.2)*35,
+  /* broad, gentle S-curves: a tight sway would swing the main road
+     across the branch routes inside fork spans */
+  return {x:390+Math.sin(pos*0.16)*120+Math.sin(pos*0.05+1.2)*30,
           y:96+(GOAL-pos)*CELL_DY};
 }
 function areaOf(prog){
-  return prog<GOAL/3?{name:"🌾 田舎エリア",color:"#cdeeb4"}
-    :prog<GOAL*2/3?{name:"🏙️ 都会エリア",color:"#d8dde8"}
-    :{name:"🌅 老後エリア",color:"#e6d4f2"};
+  return prog<GOAL/3?{name:"🌾 田舎エリア",color:"#e3eed3"}
+    :prog<GOAL*2/3?{name:"🏙️ 都会エリア",color:"#e6e9ee"}
+    :{name:"🌅 老後エリア",color:"#eee6f2"};
 }
 function computeLayout(){
   WORLD_H=96+GOAL*CELL_DY+96;
   BOARD.forEach(c=>{const q=mainCoord(c.pos);c.x=q.x;c.y=q.y});
   for(const fork of FORKS){
-    const join=BOARD[FORK_JOIN[FORKS.indexOf(fork)]];
-    const a=BOARD[fork],b=join;
+    const joinPos=FORK_JOIN[FORKS.indexOf(fork)];
+    const a=BOARD[fork],b=BOARD[joinPos];
+    /* Inside a fork span the safe (main) road is flattened onto the
+       straight fork->join line. The usual S-curve sway would swing
+       across the branch routes and pile the roads on top of each other. */
+    for(let pos=fork;pos<=joinPos;pos++){
+      const t=(pos-fork)/(joinPos-fork);
+      const lin=a.x+(b.x-a.x)*t;
+      const w=Math.pow(Math.sin(Math.PI*t),0.4);
+      BOARD[pos].x=lin*w+BOARD[pos].x*(1-w);
+    }
     for(const routeKey of ["money","frenemy","life"]){
       const cells=ROUTE_CELLS[fork][routeKey],off=ROUTES[routeKey].offset;
       cells.forEach((c,idx)=>{
         const t=(idx+1)/(cells.length+1);
-        const base=mainCoord(fork+(FORK_JOIN[FORKS.indexOf(fork)]-fork)*t);
-        c.x=base.x+Math.sin(Math.PI*t)*off;
-        c.y=base.y;
+        /* bulge out quickly (pow<1) so the routes separate right after
+           the fork instead of hugging the main road */
+        c.x=a.x+(b.x-a.x)*t+Math.pow(Math.sin(Math.PI*t),0.4)*off;
+        c.y=a.y+(b.y-a.y)*t;
       });
     }
   }
@@ -1580,18 +1734,21 @@ function renderPlayers(){
     const total=totalAssets(p);
     const delta=total-(prevMoney[i]??total);
     const rank=ranks.get(p);
-    const icons=[p.house?"🏠":"",p.assets.length?`🛍️×${p.assets.length}`:"",
-      p.stocks?`📈×${p.stocks}`:"",p.insurance&&(p.insurance.fire||p.insurance.auto)?"🛡️":"",
-      p.spouse?"💍":"",p.children?`👶×${p.children}`:"",p.debt?"🧾":""].filter(Boolean).join(" ");
+    const icons=[p.assets.length?`🛍️×${p.assets.length}`:"",
+      p.stocks?`📈×${p.stocks}`:"",p.insurance&&(p.insurance.fire||p.insurance.auto)?"🛡️":""].filter(Boolean).join(" ");
+    const lifeIcons=`<span class="lifeicons" title="結婚・子ども・家">`
+      +`<span class="li${p.spouse?" on":""}" title="${p.spouse?"結婚済み":"未婚"}">💍</span>`
+      +`<span class="li${p.children?" on":""}" title="子ども${p.children}人">👶${p.children>1?`<small>×${p.children}</small>`:""}</span>`
+      +`<span class="li${p.house?" on":""}" title="${p.house?p.house.name:"家なし"}">🏠</span></span>`;
     d.innerHTML=`
       <div class="pname"><span class="dot" style="background:${p.color}"></span>${escapeHtml(p.name)}
         <span class="ptag">${p.cpu?"CPU":"人間"}</span>
-        ${rank===1&&players.length>1?'<span class="ptag crown">👑資産1位</span>':`<span class="ptag">資産${rank}位</span>`}
+        ${rank===1&&players.length>1?'<span class="ptag crown">👑1位</span>':`<span class="ptag">${rank}位</span>`}
         ${p.finished?'<span class="ptag">🏁'+p.rank+'着</span>':""}${p.skip?'<span class="ptag">💤休み</span>':""}</div>
-      <div><span class="pmoney${total<0?" neg":""}">総資産 ${fmt(total)}</span><span class="pdiff${rank===1?" top":""}">${rank===1?"👑トップ":"1位と −"+fmtMan(topTotal-total)}</span></div>
+      <div class="ptotal"><span class="tlabel">総資産</span><span class="pmoney${total<0?" neg":""}">${fmt(total)}</span><span class="pdiff${rank===1?" top":""}" title="1位との差">${rank===1?"👑トップ":"1位−"+fmtMan(topTotal-total)}</span></div>
+      <div class="pcash"><span>現金 <b class="${p.money<0?"neg":""}">${fmt(p.money)}</b>${p.debt?`　🧾借金 ${fmt(p.debt)}`:""}</span>${lifeIcons}</div>
       <div class="pmeta">${p.job?`${p.job.icon}${p.job.name} 月給${Math.round(p.job.salary[0]/10000)}〜${Math.round(p.job.salary[1]/10000)}万`:""}｜📍${p.pos}マス${icons?"｜"+icons:""}</div>
-      <div class="moodbar${p.mood<25?" low":""}"><div class="moodfill" data-mood="${p.mood}" style="width:${prevMood[i]??p.mood}%;background:${moodColor(p.mood)}"></div></div>
-      <div class="moodlabel"><span>機嫌 ${moodFace(p.mood)} ${moodWord(p.mood)}</span><span>${p.mood}</span></div>`;
+      <div class="moodrow"><span class="moodlabel">機嫌 ${moodFace(p.mood)}</span><div class="moodbar${p.mood<25?" low":""}"><div class="moodfill" data-mood="${p.mood}" style="width:${prevMood[i]??p.mood}%;background:${moodColor(p.mood)}"></div></div><span class="moodnum">${p.mood}</span></div>`;
     if(delta!==0&&prevMoney.length){
       d.classList.add(delta>0?"flash-plus":"flash-minus");
       const f=document.createElement("span");
@@ -1672,20 +1829,20 @@ function renderBoard(){
     const yTop=mainCoord(b).y-70,yBot=mainCoord(a).y+70;
     svg+=`<rect x="0" y="${yTop}" width="${WORLD_W}" height="${yBot-yTop}" fill="${areaOf(a+0.1).color}"/>`;
   }
-  const river=BOARD.filter((_,i)=>i%2===0).map(c=>`${Math.round(c.x-235)},${Math.round(c.y)}`).join(" ");
-  svg+=`<polyline points="${river}" fill="none" stroke="#7ec8f2" stroke-width="20" stroke-linecap="round" opacity=".55"/>`;
-  const river2=BOARD.filter((_,i)=>i%2===0).map(c=>`${Math.round(c.x+250)},${Math.round(c.y)}`).join(" ");
-  svg+=`<polyline points="${river2}" fill="none" stroke="#a8dcf7" stroke-width="12" stroke-linecap="round" opacity=".4"/>`;
+  const river=BOARD.filter((_,i)=>i%2===0).map(c=>`${Math.round(c.x-215)},${Math.round(c.y)}`).join(" ");
+  svg+=`<polyline points="${river}" fill="none" stroke="#b9d9ea" stroke-width="16" stroke-linecap="round" opacity=".55"/>`;
+  const river2=BOARD.filter((_,i)=>i%2===0).map(c=>`${Math.round(c.x+225)},${Math.round(c.y)}`).join(" ");
+  svg+=`<polyline points="${river2}" fill="none" stroke="#cbe4f2" stroke-width="10" stroke-linecap="round" opacity=".4"/>`;
   for(const fork of FORKS)for(const rk of ["money","frenemy","life"]){
     const pts=pathPoints(routePathCells(fork,rk));
-    svg+=`<polyline points="${pts}" fill="none" stroke="${ROUTES[rk].color}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`;
-    svg+=`<polyline points="${pts}" fill="none" stroke="#fff8dc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
-    svg+=`<polyline points="${pts}" fill="none" stroke="${ROUTES[rk].color}" stroke-width="2" stroke-dasharray="7 7" opacity=".8"/>`;
+    svg+=`<polyline points="${pts}" fill="none" stroke="${ROUTES[rk].color}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
+    svg+=`<polyline points="${pts}" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+    svg+=`<polyline points="${pts}" fill="none" stroke="${ROUTES[rk].color}" stroke-width="1.6" stroke-dasharray="6 7" opacity=".75"/>`;
   }
   const mainPts=pathPoints(BOARD);
-  svg+=`<polyline points="${mainPts}" fill="none" stroke="#8a5a00" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`;
-  svg+=`<polyline points="${mainPts}" fill="none" stroke="#fff8dc" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
-  svg+=`<polyline points="${mainPts}" fill="none" stroke="#c99a2e" stroke-width="2" stroke-dasharray="8 8"/>`;
+  svg+=`<polyline points="${mainPts}" fill="none" stroke="#d8b96a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`;
+  svg+=`<polyline points="${mainPts}" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+  svg+=`<polyline points="${mainPts}" fill="none" stroke="#c9a44a" stroke-width="1.8" stroke-dasharray="7 8" opacity=".8"/>`;
   svg+="</svg>";
   board.innerHTML=svg;
   bands.forEach(([a,b])=>{
@@ -1701,19 +1858,27 @@ function renderBoard(){
     const t=document.createElement("div");t.className="terrain";
     const areaIdx=c.prog<GOAL/3?0:c.prog<GOAL*2/3?1:2;
     t.textContent=terrainByArea[areaIdx][i%terrainByArea[areaIdx].length];
-    t.style.left=clamp(c.x+side*off,26,WORLD_W-26)+"px";
+    /* inside a fork span, keep terrain at the map edges so it never
+       sits on top of a branch route */
+    const inFork=FORKS.some((f,fi)=>i>f&&i<FORK_JOIN[fi]);
+    t.style.left=(inFork?(side<0?34:WORLD_W-34):clamp(c.x+side*off,26,WORLD_W-26))+"px";
     t.style.top=(c.y+((i*37)%41)-20)+"px";
     board.appendChild(t);
   }
+  /* route labels sit at staggered points along each route (and nudged
+     outward) so the four labels never pile up at the same height */
+  const labelAt={money:0.72,safe:0.5,life:0.27,frenemy:0.52};
   for(const fork of FORKS){
     const join=FORK_JOIN[FORKS.indexOf(fork)];
     for(const rk of ROUTE_KEYS){
-      const cells=routePathCells(fork,rk),mid=cells[Math.floor(cells.length/2)];
+      const cells=routePathCells(fork,rk);
+      const mid=cells[Math.round((cells.length-1)*labelAt[rk])];
       const lab=document.createElement("div");lab.className="routelabel";
-      lab.textContent=`${ROUTES[rk].icon}${ROUTES[rk].name.replace("ルート","")} ${routeLength(rk,fork,join)}`;
+      lab.textContent=`${ROUTES[rk].icon}${ROUTES[rk].name.replace("ルート","")} ${routeLength(rk,fork,join)}マス`;
       lab.style.background=ROUTES[rk].color;
-      lab.style.left=(mid.x+(rk==="safe"?64:0))+"px";
-      lab.style.top=(mid.y-30)+"px";
+      const out=rk==="safe"?62:Math.sign(ROUTES[rk].offset)*30;
+      lab.style.left=clamp(mid.x+out,58,WORLD_W-58)+"px";
+      lab.style.top=(mid.y-26)+"px";
       board.appendChild(lab);
     }
   }
@@ -1768,8 +1933,15 @@ function renderBoard(){
     const rankScale=GOAL===40?0.5:GOAL===120?1.5:1;
     const firstPrize=fmt(roundMoney(2800000*rankScale));
     const nextFork=FORKS.find(f=>cur.pos<f);
+    const inFork=FORKS.some((f,fi)=>cur.pos>f&&cur.pos<FORK_JOIN[fi]);
+    const forkNote=inFork?"🔀分岐ルート進行中":nextFork?`🔀分岐まであと${nextFork-cur.pos}マス`:"";
+    const ss=$("#stagesub");
+    if(ss)ss.textContent=cur.finished?"老後に到着したよ"
+      :inFork?"分岐ルートを進んでるよ。合流までもう少し"
+      :nextFork?`分岐まであと${nextFork-cur.pos}マス。どのルート行く？`
+      :`ゴールまであと${Math.max(0,GOAL-cur.pos)}マス`;
     $("#destbanner").innerHTML=cur.finished?`🏁 老後に到着<small>清算済み</small>`
-      :`🏁 目的地 ゴール あと${Math.max(0,GOAL-cur.pos)}マス<small>1着ボーナス${firstPrize}${nextFork?`・🔀分岐まであと${nextFork-cur.pos}マス`:""}</small>`;
+      :`🏁 目的地 あと${Math.max(0,GOAL-cur.pos)}マス<small>1着${firstPrize}${forkNote?"・"+forkNote:""}</small>`;
   }
   focusBoard();
 }
