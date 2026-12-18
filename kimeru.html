@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17142b">
+<meta name="description" content="あみだくじ・順番決め・チーム分け・くじ引き・ルーレットをまとめた、決めるためのアプリです。">
+<title>決めるやつ</title>
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent;}
+html, body { overflow-x: hidden;}
+body {
+margin: 0;
+min-height: 100svh;
+font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+color: #fff;
+background:
+radial-gradient(circle at 15% 8%, rgba(255,107,107,.30), transparent 32%),
+radial-gradient(circle at 90% 92%, rgba(78,205,196,.30), transparent 36%),
+linear-gradient(160deg, #17142b, #2b1b4d 58%, #12324a);
+}
+main {
+width: min(100%, 560px);
+margin: 0 auto;
+padding: max(20px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+display: flex; flex-direction: column; gap: 14px;
+}
+h1 { margin: 0; font-size: 2rem; text-align: center; letter-spacing:.04em;}
+.lead { margin: -8px 0 0; text-align: center; color: rgba(255,255,255,.75); font-size:.92rem;}
+.card {
+padding: 14px;
+border: 1px solid rgba(255,255,255,.18);
+border-radius: 20px;
+background: rgba(255,255,255,.09);
+backdrop-filter: blur(12px);
+}
+.card h2 { margin: 0 0 4px; font-size: 1rem;}
+.hint { margin: 0 0 10px; color: rgba(255,255,255,.7); font-size:.85rem; line-height: 1.6;}
+textarea, input[type="number"] {
+width: 100%;
+border: 1px solid rgba(255,255,255,.25);
+border-radius: 14px;
+padding: 12px;
+background: rgba(0,0,0,.25);
+color: #fff;
+font-size: 16px; /* iOS入力ズーム対策 */
+font-family: inherit;
+line-height: 1.6;
+}
+textarea { resize: vertical; min-height: 96px;}
+.count { margin-top: 6px; font-size:.82rem; color: rgba(255,255,255,.65); text-align: right;}
+nav.tabs {
+display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 5;
+}
+nav.tabs button {
+border: 1px solid rgba(255,255,255,.22);
+border-radius: 14px;
+padding: 12px 2px;
+background: rgba(23,20,43,.85);
+color: rgba(255,255,255,.8);
+font-size:.86rem; font-weight: 800; white-space: nowrap;
+cursor: pointer;
+min-height: 48px;
+}
+nav.tabs button[aria-selected="true"] {
+background: #ffd166; color: #2b1b4d; border-color: #ffd166;
+}
+section.panel { display: none;}
+section.panel.active { display: flex; flex-direction: column; gap: 12px;}
+.row { display: flex; gap: 10px; flex-wrap: wrap;}
+.row > * { flex: 1 1 0; min-width: 0;}
+button.primary, button.ghost {
+border-radius: 999px;
+padding: 15px 18px;
+font-size: 1.02rem; font-weight: 900;
+cursor: pointer; min-height: 52px;
+}
+button.primary { border: 0; background: #ffd166; color: #2b1b4d; box-shadow: 0 10px 26px rgba(255,209,102,.28);}
+button.primary:active { transform: translateY(1px);}
+button.primary:disabled { opacity:.5;}
+button.ghost { border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.1); color: #fff;}
+button.ghost:disabled { opacity:.45;}
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;}
+.seg button {
+border: 1px solid rgba(255,255,255,.25); border-radius: 12px;
+padding: 12px 4px; background: rgba(255,255,255,.08); color: #fff;
+font-size: 1rem; font-weight: 800; cursor: pointer; min-height: 48px;
+}
+.seg button[aria-pressed="true"] { background: #4ecdc4; color: #12324a; border-color: #4ecdc4;}
+.result-box { min-height: 24px;}
+ol.rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px;}
+ol.rank li {
+display: flex; align-items: center; gap: 12px;
+padding: 12px 14px; border-radius: 14px;
+background: rgba(255,255,255,.1); font-weight: 800; font-size: 1.05rem;
+animation: pop.35s ease both;
+overflow-wrap: anywhere;
+}
+ol.rank.no {
+flex: none; width: 34px; height: 34px; border-radius: 50%;
+display: grid; place-items: center;
+background: #ffd166; color: #2b1b4d; font-size:.95rem;
+}
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97);} to { opacity: 1; transform: none;}}
+.teams { display: grid; gap: 10px;}
+.team { border-radius: 16px; padding: 12px 14px; color: #1d1836; animation: pop.35s ease both;}
+.team h3 { margin: 0 0 6px; font-size: 1rem;}
+.team ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px;}
+.team li { background: rgba(255,255,255,.75); border-radius: 999px; padding: 5px 12px; font-weight: 800; overflow-wrap: anywhere;}
+.big-result { margin: 0; text-align: center; font-size: 1.5rem; font-weight: 900; min-height: 1.5em; overflow-wrap: anywhere;}
+.sub { margin: 0; text-align: center; color: rgba(255,255,255,.75); font-size:.92rem;}
+.history { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 220px; overflow-y: auto;}
+.history li { padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.09); font-weight: 700; overflow-wrap: anywhere;}
+.history.win { background: rgba(255,209,102,.9); color: #2b1b4d;}
+.field label { display: block; margin-bottom: 6px; font-size:.88rem; font-weight: 800; color: rgba(255,255,255,.85);}
+/* あみだ */
+#amida-svg-wrap { width: 100%;}
+#amida-svg { width: 100%; height: auto; display: block;}
+.trace-btns { display: flex; flex-wrap: wrap; gap: 8px;}
+.trace-btns button {
+border: 1px solid rgba(255,255,255,.3); border-radius: 999px;
+padding: 10px 14px; background: rgba(255,255,255,.1); color: #fff;
+font-weight: 800; font-size:.95rem; cursor: pointer; min-height: 44px;
+overflow-wrap: anywhere;
+}
+/* ルーレット */
+.wheel-wrap { position: relative; width: min(84vw, 360px); aspect-ratio: 1; margin: 0 auto;}
+.pointer {
+position: absolute; z-index: 2; top: -6px; left: 50%; transform: translateX(-50%);
+width: 0; height: 0;
+border-left: 16px solid transparent; border-right: 16px solid transparent;
+border-top: 30px solid #fff;
+filter: drop-shadow(0 4px 8px rgba(0,0,0,.35));
+}
+canvas#wheel {
+width: 100%; height: 100%; border-radius: 50%;
+box-shadow: 0 20px 50px rgba(0,0,0,.38), inset 0 0 0 8px rgba(255,255,255,.9);
+}
+#toast {
+position: fixed; left: 50%; bottom: max(22px, env(safe-area-inset-bottom));
+transform: translate(-50%, 16px); z-index: 20;
+background: rgba(20,16,40,.95); color: #fff;
+border: 1px solid rgba(255,255,255,.3); border-radius: 999px;
+padding: 12px 20px; font-weight: 800; font-size:.95rem;
+opacity: 0; pointer-events: none; transition: opacity.25s, transform.25s;
+max-width: calc(100vw - 32px); text-align: center;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0);}
+</style>
+</head>
+<body>
+<main>
+<h1>🎲 決めるやつ</h1>
+<p class="lead">名前を入れたら、あとは任せて。</p>
+
+<section class="card" aria-label="名前リスト">
+<h2>名前リスト</h2>
+<p class="hint">1行に1人。全モードで共有するので、打ち直しは不要だよ。自動で保存される。</p>
+<textarea id="names" rows="4" placeholder="たろう&#10;はなこ&#10;じろう&#10;さくら" aria-label="名前リスト（1行に1人）"></textarea>
+<div class="count" id="name-count"></div>
+</section>
+
+<nav class="tabs" role="tablist" aria-label="モード切替">
+<button type="button" role="tab" data-mode="amida" aria-selected="true">あみだ</button>
+<button type="button" role="tab" data-mode="order" aria-selected="false">順番</button>
+<button type="button" role="tab" data-mode="team" aria-selected="false">チーム</button>
+<button type="button" role="tab" data-mode="kuji" aria-selected="false">くじ</button>
+<button type="button" role="tab" data-mode="roulette" aria-selected="false">ルーレット</button>
+</nav>
+
+<!-- あみだくじ -->
+<section class="panel active" id="panel-amida" aria-label="あみだくじ">
+<div class="card">
+<h2>結果ラベル</h2>
+<p class="hint">下段に並ぶ結果。1行に1つ、人数分。空欄なら順位が入る。</p>
+<textarea id="amida-labels" rows="3" aria-label="あみだくじの結果ラベル（1行に1つ）"></textarea>
+<div class="row" style="margin-top:10px">
+<button type="button" class="ghost" id="amida-label-rank">順位にする</button>
+<button type="button" class="ghost" id="amida-label-hit">当たり1つにする</button>
+</div>
+</div>
+<button type="button" class="primary" id="amida-make">あみだを作る</button>
+<div class="card result-box" id="amida-area" hidden>
+<div id="amida-svg-wrap"></div>
+<p class="hint" style="margin-top:10px">名前をタップすると線をなぞるよ。</p>
+<div class="trace-btns" id="amida-trace-btns"></div>
+<div class="row" style="margin-top:12px">
+<button type="button" class="ghost" id="amida-all">全員一括表示</button>
+<button type="button" class="ghost" id="amida-copy">結果をコピー</button>
+</div>
+<ol class="rank" id="amida-results" style="margin-top:12px"></ol>
+</div>
+</section>
+
+<!-- 順番決め -->
+<section class="panel" id="panel-order" aria-label="順番決め">
+<button type="button" class="primary" id="order-shuffle">シャッフルして決める</button>
+<div class="card result-box" id="order-area" hidden>
+<ol class="rank" id="order-list"></ol>
+<div class="row" style="margin-top:12px">
+<button type="button" class="primary" id="order-next">次の人を発表</button>
+<button type="button" class="ghost" id="order-all">一括表示</button>
+</div>
+<div class="row" style="margin-top:10px">
+<button type="button" class="ghost" id="order-copy">結果をコピー</button>
+</div>
+</div>
+</section>
+
+<!-- チーム分け -->
+<section class="panel" id="panel-team" aria-label="チーム分け">
+<div class="card">
+<h2>チーム数</h2>
+<div class="seg" id="team-count" role="group" aria-label="チーム数">
+<button type="button" data-n="2" aria-pressed="true">2チーム</button>
+<button type="button" data-n="3" aria-pressed="false">3チーム</button>
+<button type="button" data-n="4" aria-pressed="false">4チーム</button>
+</div>
+</div>
+<button type="button" class="primary" id="team-make">チーム分けする</button>
+<div class="result-box" id="team-area" hidden>
+<div class="teams" id="team-list"></div>
+<div class="row" style="margin-top:12px">
+<button type="button" class="ghost" id="team-copy">結果をコピー</button>
+</div>
+</div>
+</section>
+
+<!-- くじ引き -->
+<section class="panel" id="panel-kuji" aria-label="くじ引き">
+<div class="card">
+<div class="row">
+<div class="field">
+<label for="kuji-total">総本数</label>
+<input type="number" id="kuji-total" min="1" max="999" value="10" inputmode="numeric">
+</div>
+<div class="field">
+<label for="kuji-wins">当たり本数</label>
+<input type="number" id="kuji-wins" min="0" max="999" value="1" inputmode="numeric">
+</div>
+</div>
+<div class="row" style="margin-top:12px">
+<button type="button" class="ghost" id="kuji-reset">くじをリセット</button>
+</div>
+</div>
+<div class="card result-box">
+<p class="sub" id="kuji-status"></p>
+<p class="big-result" id="kuji-result" aria-live="polite">引いてみよう</p>
+<button type="button" class="primary" id="kuji-draw" style="width:100%">くじを引く</button>
+<ul class="history" id="kuji-history" style="margin-top:12px"></ul>
+</div>
+</section>
+
+<!-- ルーレット -->
+<section class="panel" id="panel-roulette" aria-label="ルーレット">
+<div class="wheel-wrap">
+<div class="pointer" aria-hidden="true"></div>
+<canvas id="wheel" width="720" height="720" aria-label="ルーレット盤"></canvas>
+</div>
+<p class="big-result" id="roulette-result" aria-live="polite">何が出るかな？</p>
+<button type="button" class="primary" id="roulette-spin">回す</button>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const $ = (s) => document.querySelector(s);
+const COLORS = ['#ff6b6b', '#ffd166', '#4ecdc4', '#7c5cff', '#ff9f1c', '#2ec4b6', '#ef476f', '#118ab2', '#06d6a0', '#f78c6b'];
+const TEAM_BG = ['#ffd9d9', '#d3f4f1', '#fff0c2', '#e2dcff'];
+const TEAM_NAMES = ['🔴 赤チーム', '🟢 緑チーム', '🟡 黄チーム', '🟣 紫チーム'];
+
+let toastTimer = 0;
+function toast(msg) {
+const el = $('#toast');
+el.textContent = msg;
+el.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function shuffle(arr) {
+const a = [...arr];
+for (let i = a.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[a[i], a[j]] = [a[j], a[i]];
+}
+return a;
+}
+function esc(s) {
+return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+}
+async function copyText(text) {
+try {
+await navigator.clipboard.writeText(text);
+toast('コピーしたよ');
+} catch {
+const ta = document.createElement('textarea');
+ta.value = text;
+ta.style.position = 'fixed'; ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand('copy'); toast('コピーしたよ');}
+catch { toast('コピーできなかった…');}
+ta.remove();
+}
+}
+
+/* ---------- 名前リスト（全モード共有） ---------- */
+const namesEl = $('#names');
+function getNames() {
+return namesEl.value.split('\n').map((v) => v.trim()).filter(Boolean);
+}
+function requireNames(min) {
+const names = getNames();
+if (names.length < min) {
+toast(min <= 1? '名前を1人以上入れてね': `名前を${min}人以上入れてね`);
+namesEl.focus();
+return null;
+}
+return names;
+}
+function refreshNameCount() {
+const n = getNames().length;
+$('#name-count').textContent = n? `${n}人`: '';
+}
+try {
+const saved = localStorage.getItem('kimeru-names');
+if (saved) namesEl.value = saved;
+} catch {}
+if (!namesEl.value.trim()) namesEl.value = 'たろう\nはなこ\nじろう\nさくら';
+refreshNameCount();
+namesEl.addEventListener('input', () => {
+try { localStorage.setItem('kimeru-names', namesEl.value);} catch {}
+refreshNameCount();
+drawWheel();
+});
+
+/* ---------- モード切替 ---------- */
+document.querySelectorAll('nav.tabs button').forEach((btn) => {
+btn.addEventListener('click', () => {
+document.querySelectorAll('nav.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+document.querySelectorAll('section.panel').forEach((p) => p.classList.toggle('active', p.id === `panel-${btn.dataset.mode}`));
+if (btn.dataset.mode === 'roulette') drawWheel();
+if (btn.dataset.mode === 'kuji') renderKuji();
+});
+});
+
+/* ---------- あみだくじ ---------- */
+let amida = null; // { names, labels, rungs: [{level, col}], levels, mapping: [endCol per startCol]}
+
+function amidaLabelsFor(names) {
+const raw = $('#amida-labels').value.split('\n').map((v) => v.trim()).filter(Boolean);
+return names.map((_, i) => raw[i] || `${i + 1}位`);
+}
+$('#amida-label-rank').addEventListener('click', () => {
+const names = requireNames(2); if (!names) return;
+$('#amida-labels').value = names.map((_, i) => `${i + 1}位`).join('\n');
+});
+$('#amida-label-hit').addEventListener('click', () => {
+const names = requireNames(2); if (!names) return;
+$('#amida-labels').value = names.map((_, i) => (i === 0? '🎯 当たり': 'はずれ')).join('\n');
+});
+
+$('#amida-make').addEventListener('click', () => {
+const names = requireNames(2); if (!names) return;
+const n = names.length;
+const levels = Math.max(6, Math.min(14, n * 2));
+const rungs = [];
+for (let level = 0; level < levels; level++) {
+let col = 0;
+while (col < n - 1) {
+if (Math.random() < 0.45) {
+rungs.push({ level, col});
+col += 2; // 同じ段で隣り合う横線は作らない
+} else {
+col += 1;
+}
+}
+}
+if (!rungs.length) rungs.push({ level: Math.floor(levels / 2), col: Math.floor(Math.random() * (n - 1))});
+const mapping = names.map((_, start) => {
+let col = start;
+for (let level = 0; level < levels; level++) {
+const rung = rungs.find((r) => r.level === level && (r.col === col || r.col === col - 1));
+if (rung) col = rung.col === col? col + 1: col - 1;
+}
+return col;
+});
+amida = { names, labels: amidaLabelsFor(names), rungs, levels, mapping, traced: new Set()};
+renderAmida();
+$('#amida-area').hidden = false;
+$('#amida-results').innerHTML = '';
+toast('あみだを作ったよ。名前をタップしてなぞろう');
+});
+
+function amidaPathPoints(start) {
+// SVG座標系: 列幅100, 上余白46, 段高44, 下余白46
+const { levels, rungs} = amida;
+const x = (c) => 50 + c * 100;
+const yTop = 46, step = 44;
+const pts = [[x(start), yTop]];
+let col = start;
+for (let level = 0; level < levels; level++) {
+const y = yTop + (level + 1) * step;
+const rung = rungs.find((r) => r.level === level && (r.col === col || r.col === col - 1));
+if (rung) {
+pts.push([x(col), y]);
+col = rung.col === col? col + 1: col - 1;
+pts.push([x(col), y]);
+}
+}
+pts.push([x(col), yTop + (levels + 1) * step]);
+return pts;
+}
+
+function renderAmida() {
+const { names, labels, rungs, levels} = amida;
+const n = names.length;
+const W = n * 100, yTop = 46, step = 44;
+const yBottom = yTop + (levels + 1) * step;
+const H = yBottom + 46;
+const x = (c) => 50 + c * 100;
+let svg = `<svg id="amida-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="あみだくじ">`;
+for (let c = 0; c < n; c++) {
+svg += `<line x1="${x(c)}" y1="${yTop}" x2="${x(c)}" y2="${yBottom}" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-linecap="round"/>`;
+svg += `<text x="${x(c)}" y="${yTop - 14}" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">${esc(shortLabel(names[c]))}</text>`;
+svg += `<text x="${x(c)}" y="${yBottom + 34}" text-anchor="middle" fill="#ffd166" font-size="24" font-weight="800">${esc(shortLabel(labels[c]))}</text>`;
+}
+for (const r of rungs) {
+const y = yTop + (r.level + 1) * step;
+svg += `<line x1="${x(r.col)}" y1="${y}" x2="${x(r.col + 1)}" y2="${y}" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-linecap="round"/>`;
+}
+svg += '<g id="amida-traces"></g></svg>';
+$('#amida-svg-wrap').innerHTML = svg;
+
+const btns = $('#amida-trace-btns');
+btns.innerHTML = '';
+names.forEach((name, i) => {
+const b = document.createElement('button');
+b.type = 'button';
+b.textContent = name;
+b.addEventListener('click', () => traceAmida(i, true));
+btns.appendChild(b);
+});
+}
+function shortLabel(s) { return s.length > 5? `${s.slice(0, 5)}…`: s;}
+
+function traceAmida(start, animate) {
+if (!amida) return;
+const g = document.querySelector('#amida-traces');
+if (!g) return;
+const old = g.querySelector(`[data-start="${start}"]`);
+if (old) old.remove();
+const pts = amidaPathPoints(start);
+const d = pts.map((p, i) => `${i? 'L': 'M'}${p[0]},${p[1]}`).join(' ');
+const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+path.setAttribute('d', d);
+path.setAttribute('fill', 'none');
+path.setAttribute('stroke', COLORS[start % COLORS.length]);
+path.setAttribute('stroke-width', '8');
+path.setAttribute('stroke-linecap', 'round');
+path.setAttribute('stroke-linejoin', 'round');
+path.dataset.start = String(start);
+g.appendChild(path);
+if (animate) {
+const len = path.getTotalLength();
+path.style.strokeDasharray = String(len);
+path.style.strokeDashoffset = String(len);
+path.getBoundingClientRect();
+path.style.transition = 'stroke-dashoffset.9s ease';
+path.style.strokeDashoffset = '0';
+}
+amida.traced.add(start);
+showAmidaResult(start);
+navigator.vibrate?.(40);
+}
+function showAmidaResult(start) {
+const list = $('#amida-results');
+const id = `amida-res-${start}`;
+if (document.getElementById(id)) return;
+const li = document.createElement('li');
+li.id = id;
+li.innerHTML = `<span class="no" style="background:${COLORS[start % COLORS.length]};color:#fff">${start + 1}</span><span>${esc(amida.names[start])} → ${esc(amida.labels[amida.mapping[start]])}</span>`;
+list.appendChild(li);
+}
+$('#amida-all').addEventListener('click', () => {
+if (!amida) return;
+amida.names.forEach((_, i) => traceAmida(i, false));
+});
+$('#amida-copy').addEventListener('click', () => {
+if (!amida) return;
+const text = amida.names.map((name, i) => `${name} → ${amida.labels[amida.mapping[i]]}`).join('\n');
+copyText('\u3010\u3042\u307f\u3060\u304f\u3058\u7d50\u679c\u3011\n' + text);
+});
+
+/* ---------- 順番決め ---------- */
+let orderResult = [], orderShown = 0;
+$('#order-shuffle').addEventListener('click', () => {
+const names = requireNames(2); if (!names) return;
+orderResult = shuffle(names);
+orderShown = 0;
+$('#order-list').innerHTML = '';
+$('#order-area').hidden = false;
+$('#order-next').disabled = false;
+revealOrder(); // 1人目はすぐ発表
+});
+function revealOrder() {
+if (orderShown >= orderResult.length) return;
+const i = orderShown++;
+const li = document.createElement('li');
+li.innerHTML = `<span class="no">${i + 1}</span><span>${esc(orderResult[i])}</span>`;
+$('#order-list').appendChild(li);
+navigator.vibrate?.(40);
+if (orderShown >= orderResult.length) {
+$('#order-next').disabled = true;
+toast('全員発表おわり！');
+}
+}
+$('#order-next').addEventListener('click', revealOrder);
+$('#order-all').addEventListener('click', () => { while (orderShown < orderResult.length) revealOrder();});
+$('#order-copy').addEventListener('click', () => {
+if (!orderResult.length) return;
+copyText('\u3010\u9806\u756a\u3011\n' + orderResult.map((n, i) => `${i + 1}. ${n}`).join('\n'));
+});
+
+/* ---------- チーム分け ---------- */
+let teamCount = 2, teamResult = [];
+document.querySelectorAll('#team-count button').forEach((btn) => {
+btn.addEventListener('click', () => {
+teamCount = Number(btn.dataset.n);
+document.querySelectorAll('#team-count button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+});
+});
+$('#team-make').addEventListener('click', () => {
+const names = requireNames(teamCount); if (!names) return;
+const shuffled = shuffle(names);
+teamResult = Array.from({ length: teamCount}, () => []);
+shuffled.forEach((name, i) => teamResult[i % teamCount].push(name));
+$('#team-list').innerHTML = teamResult.map((members, i) => `
+<div class="team" style="background:${TEAM_BG[i]};animation-delay:${i * 0.08}s">
+<h3>${TEAM_NAMES[i]}（${members.length}人）</h3>
+<ul>${members.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+</div>`).join('');
+$('#team-area').hidden = false;
+navigator.vibrate?.([50, 30, 80]);
+});
+$('#team-copy').addEventListener('click', () => {
+if (!teamResult.length) return;
+const text = teamResult.map((members, i) => `${TEAM_NAMES[i]}: ${members.join('、')}`).join('\n');
+copyText('\u3010\u30c1\u30fc\u30e0\u5206\u3051\u3011\n' + text);
+});
+
+/* ---------- くじ引き ---------- */
+let kuji = null; // { total, winsLeft, left, history: [{who, win}]}
+function kujiSettings() {
+const total = Math.max(1, Math.min(999, Math.floor(Number($('#kuji-total').value) || 0)));
+const wins = Math.max(0, Math.min(total, Math.floor(Number($('#kuji-wins').value) || 0)));
+return { total, wins};
+}
+function resetKuji() {
+const { total, wins} = kujiSettings();
+kuji = { total, winsLeft: wins, left: total, history: []};
+$('#kuji-result').textContent = '引いてみよう';
+renderKuji();
+}
+function renderKuji() {
+if (!kuji) { resetKuji(); return;}
+const names = getNames();
+const next = names.length? names[kuji.history.length % names.length]: null;
+$('#kuji-status').textContent = kuji.left > 0
+? `残り ${kuji.left} 本（当たり ${kuji.winsLeft} 本）${next? ` ・ 次は ${next} さん`: ''}`
+: 'くじは全部引かれたよ';
+$('#kuji-draw').disabled = kuji.left <= 0;
+$('#kuji-history').innerHTML = [...kuji.history].reverse().map((h, i) => {
+const no = kuji.history.length - i;
+return `<li class="${h.win? 'win': ''}">${no}回目${h.who? ` ${esc(h.who)}さん`: ''}: ${h.win? '🎯 当たり！': 'はずれ'}</li>`;
+}).join('');
+}
+$('#kuji-draw').addEventListener('click', () => {
+if (!kuji || kuji.left <= 0) return;
+const names = getNames();
+const who = names.length? names[kuji.history.length % names.length]: '';
+const win = Math.random() < kuji.winsLeft / kuji.left;
+kuji.left--;
+if (win) kuji.winsLeft--;
+kuji.history.push({ who, win});
+$('#kuji-result').textContent = win? `🎯 ${who? `${who}さん、`: ''}当たり！`: `${who? `${who}さん、`: ''}はずれ…`;
+navigator.vibrate?.(win? [70, 40, 140]: 40);
+renderKuji();
+});
+$('#kuji-reset').addEventListener('click', () => { resetKuji(); toast('くじをリセットしたよ');});
+$('#kuji-total').addEventListener('change', resetKuji);
+$('#kuji-wins').addEventListener('change', resetKuji);
+resetKuji();
+
+/* ---------- ルーレット ---------- */
+const wheel = $('#wheel');
+const wctx = wheel.getContext('2d');
+let rotation = 0, spinning = false;
+function wheelItems() {
+const names = getNames();
+return names.length >= 2? names.slice(0, 24): null;
+}
+function drawWheel() {
+const items = wheelItems() || ['名前を', '入れてね'];
+const size = wheel.width, center = size / 2, radius = center - 10;
+const slice = (Math.PI * 2) / items.length;
+wctx.clearRect(0, 0, size, size);
+items.forEach((item, index) => {
+const start = rotation + index * slice;
+wctx.beginPath();
+wctx.moveTo(center, center);
+wctx.arc(center, center, radius, start, start + slice);
+wctx.closePath();
+wctx.fillStyle = COLORS[index % COLORS.length];
+wctx.fill();
+wctx.strokeStyle = 'rgba(255,255,255,.9)';
+wctx.lineWidth = 5;
+wctx.stroke();
+wctx.save();
+wctx.translate(center, center);
+wctx.rotate(start + slice / 2);
+wctx.textAlign = 'right';
+wctx.textBaseline = 'middle';
+wctx.fillStyle = '#fff';
+wctx.font = `900 ${items.length > 8? 34: 44}px system-ui, sans-serif`;
+wctx.shadowColor = 'rgba(0,0,0,.35)';
+wctx.shadowBlur = 6;
+wctx.fillText(item.length > 9? `${item.slice(0, 9)}…`: item, radius - 32, 0);
+wctx.restore();
+});
+wctx.beginPath();
+wctx.arc(center, center, 68, 0, Math.PI * 2);
+wctx.fillStyle = '#fff';
+wctx.fill();
+wctx.fillStyle = '#2b1b4d';
+wctx.font = '900 36px system-ui, sans-serif';
+wctx.textAlign = 'center';
+wctx.textBaseline = 'middle';
+wctx.fillText('GO', center, center + 2);
+}
+$('#roulette-spin').addEventListener('click', () => {
+if (spinning) return;
+const items = wheelItems();
+if (!items) { toast('名前を2人以上入れてね'); namesEl.focus(); return;}
+spinning = true;
+$('#roulette-spin').disabled = true;
+$('#roulette-result').textContent = '回転中…';
+const startRotation = rotation;
+const extra = Math.PI * 2 * (6 + Math.random() * 3) + Math.random() * Math.PI * 2;
+const duration = 4200;
+const startedAt = performance.now();
+function frame(now) {
+const progress = Math.min((now - startedAt) / duration, 1);
+const eased = 1 - Math.pow(1 - progress, 4);
+rotation = startRotation + extra * eased;
+drawWheel();
+if (progress < 1) {
+requestAnimationFrame(frame);
+} else {
+spinning = false;
+$('#roulette-spin').disabled = false;
+const slice = (Math.PI * 2) / items.length;
+const normalized = (((-Math.PI / 2) - rotation) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+const winner = items[Math.floor(normalized / slice) % items.length];
+$('#roulette-result').textContent = `🎉 ${winner}！`;
+navigator.vibrate?.([70, 40, 110]);
+}
+}
+requestAnimationFrame(frame);
+});
+drawWheel();
+</script>
+</body>
+</html>

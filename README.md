@@ -2,11 +2,11 @@
 
 スマートフォンから遊べる、小さなWebデモ集です。
 
-## ルーレット
+## 決めるやつ
 
-候補を自由に書き換えられるルーレットです。候補はブラウザの `localStorage` に保存されます。
+名前リストを共有して、あみだくじ・順番決め・チーム分け・くじ引き・ルーレットを切り替えて使えるアプリです。名前リストはブラウザの `localStorage` に保存されます。
 
-- 公開ページ: https://cho3org.github.io/muse-phone-demo/roulette.html
+- 公開ページ: https://cho3org.github.io/muse-phone-demo/kimeru.html
 
 ## すいかゲーム
 
@@ -29,7 +29,7 @@
 ## 構成
 
 - `index.html` — アプリ一覧
-- `roulette.html` — ルーレット
+- `kimeru.html` — 決めるやつ
 - `suika.html` — すいかゲーム
 - `math-puzzle.html` — Mathパズルクエスト
 - `frenemy.html` — 英単語 友情崩壊特急 金欠フレネミー
