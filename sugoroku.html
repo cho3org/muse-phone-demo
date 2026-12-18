@@ -1450,7 +1450,9 @@ function assetValue(p){return p.assets.reduce((a,x)=>a+x.value,0)+(p.house?p.hou
 function stockValue(p){return (p.stocks||0)*stockPrice}
 /* settlement multipliers, classic life-game style: house ~2x if bought early */
 function houseSaleValue(p){return p.house?p.house.price*2:0} // cash purchase, sells for exactly 2x at the goal
-function assetSaleValue(p){return roundMoney(p.assets.reduce((a,x)=>a+x.price,0)*1.5*((p.job&&p.job.assetMult)||1))}
+/* per-item rounding so the itemised settlement lines sum to the total */
+function assetSaleValue(p){const m=1.5*((p.job&&p.job.assetMult)||1);
+  return p.assets.reduce((a,x)=>a+roundMoney(x.price*m),0)}
 function stockSaleValue(p){return roundMoney((p.stocks||0)*stockPrice*1.5)} // settlement pays 1.5x the final price
 function totalAssets(p){return p.money+assetValue(p)+stockValue(p)-p.loan-(p.debt||0)}
 function assetRanks(){
@@ -2323,10 +2325,13 @@ async function resolveCell(p,depth=0){
   if(cell.type==="life"){
     const lifeKey=cell.lifeKey;
     const ev=(LIFE_ALT[lifeKey]&&rnd01()<0.4)?LIFE_ALT[lifeKey]:LIFE_EVENTS[lifeKey];
-    let amount=ev.amount;
+    let amount=ev.amount,newlyMarried=false;
     if(lifeKey===24){
-      if(!p.spouse){p.spouse=true;changeMood(p,-8,"結婚への嫉妬")}
-      amount=collectGifts(p,300000,"結婚のご祝儀");
+      /* wedding gifts only once: a player who already married on a child
+         cell (possible on 40/120 boards) must not collect them twice */
+      if(!p.spouse){p.spouse=true;newlyMarried=true;changeMood(p,-8,"結婚への嫉妬");
+        amount=collectGifts(p,300000,"結婚のご祝儀");}
+      else amount=0;
     }else if(lifeKey===40){
       p.children++;changeMood(p,-5,"子どもへの嫉妬");
       amount=collectGifts(p,200000,"出産祝い");
@@ -2351,8 +2356,8 @@ async function resolveCell(p,depth=0){
     log(`${p.name}: ${ev.title} ${amount>=0?"+":"−"}${fmt(Math.abs(amount))}`);
     render();say(pick(amount>=0?LINES.goodCell:LINES.badCell));
     await showModal({icon:ev.icon,title:`${p.name}: ${ev.title}`,
-      text:ev.text+(lifeKey===24?` 他のプレイヤー全員からご祝儀${fmt(300000)}ずつもらった。配偶者が車に乗った。フレネミーは嫉妬して機嫌が下がった。`:"")
-        +(lifeKey===40?` 他のプレイヤー全員から出産祝い${fmt(200000)}ずつもらった。子どもは${p.children}人。ゴール時に子どもボーナスも入る。`:"")
+      text:ev.text+(lifeKey===24?(newlyMarried?` 他のプレイヤーからご祝儀を合計${fmt(amount)}もらった。配偶者が車に乗った。フレネミーは嫉妬して機嫌が下がった。`:" 配偶者はもう車に乗っている。ご祝儀は結婚した時にもらった。"):"")
+        +(lifeKey===40?` 他のプレイヤーから出産祝いを合計${fmt(amount)}もらった。子どもは${p.children}人。ゴール時に子どもボーナスも入る。`:"")
         +(lifeKey===4&&p.job?` ${p.job.icon}${p.job.name}として働き始めた。`:"")+jobNote,
       amount,choices:okChoice});
     if(amount>0)await maybeBegFromIncome(p,amount,ev.beg.text);
@@ -2679,7 +2684,7 @@ async function childEvent(p){
       log(`${p.name}は結婚した！（フレネミーは嫉妬）`);
       render();say("結婚かあ…。俺は隣にいるのにね");
       await showModal({icon:"💍",title:`${p.name}、結婚！`,
-        text:`良い出会いがあって結婚した。他のプレイヤー全員からご祝儀${fmt(300000)}ずつもらった。配偶者が車に乗った。フレネミーは嫉妬して機嫌が下がった。`,
+        text:`良い出会いがあって結婚した。他のプレイヤーからご祝儀を合計${fmt(gift)}もらった。配偶者が車に乗った。フレネミーは嫉妬して機嫌が下がった。`,
         amount:gift,charKey:moodStage(p.mood),choices:okChoice});
       await maybeBegFromIncome(p,gift,"「ご祝儀の倍返し、期待してるよ。とりあえず奢って」");
     }else{
@@ -2698,7 +2703,7 @@ async function childEvent(p){
   log(`${p.name}に子どもが生まれた（${p.children}人目）`);
   render();say("子どもかあ。俺の相手もしてね");
   await showModal({icon:"👶",title:`${p.name}: 子どもが生まれた！（${p.children}人目）`,
-    text:`他のプレイヤー全員から出産祝い${fmt(200000)}ずつもらった。子どもは${p.children}人。ゴール時に子どもボーナスも入る。フレネミーは少し拗ねて機嫌が下がった。`,
+    text:`他のプレイヤーから出産祝いを合計${fmt(amount)}もらった。子どもは${p.children}人。ゴール時に子どもボーナスも入る。フレネミーは少し拗ねて機嫌が下がった。`,
     amount,charKey:moodStage(p.mood),choices:okChoice});
   await maybeBegFromIncome(p,amount,"「お祝いに奢って。ベビー用品のついでにさ」");
 }
@@ -2967,7 +2972,7 @@ async function finishPlayer(p){
   confetti(90);
   const lines=[`老後ボーナス +${fmt(bonus-rankBonus)}`,`ゴール${finishCount}着の順位賞金 +${fmt(rankBonus)}`];
   if(childBonus)lines.push(`子ども${p.children}人のボーナス +${fmt(childBonus)}`);
-  if(assetSale)lines.push(`お土産売却（1.5倍） +${fmt(assetSale)}（購入額 ${fmt(assetCost)}）`);
+  if(assetSale)lines.push(`お土産売却（${(p.job&&p.job.assetMult)?"1.65倍・目利き割増":"1.5倍"}） +${fmt(assetSale)}（購入額 ${fmt(assetCost)}）`);
   if(houseSale)lines.push(`家売却 +${fmt(houseSale)}（購入額 ${fmt(housePrice)}の2倍）`);
   if(stockSale)lines.push(`株売却（1.5倍） +${fmt(stockSale)}（購入額 ${fmt(stockCost)}）`);
   if(debtRepay)lines.push(`約束手形返済（利息2割込み） −${fmt(debtRepay)}`);
@@ -3048,7 +3053,7 @@ function showResult(){
         <div class="srow"><span>清算前の現金</span><b>${fmt(st.cashBefore)}</b></div>
         ${srow("老後＋順位ボーナス",st.bonus,"plus")}
         ${srow("子どもボーナス",st.childBonus,"plus")}
-        ${srow("お土産売却（1.5倍）",st.assetSale,"plus")}
+        ${srow("お土産売却（"+((p.job&&p.job.assetMult)?"1.65倍・目利き割増":"1.5倍")+"）",st.assetSale,"plus")}
         ${srow("家売却",st.houseSale,"plus")}
         ${srow("株売却（1.5倍）",st.stockSale,"plus")}
         ${srow("約束手形返済",st.debtRepay,"minus")}
