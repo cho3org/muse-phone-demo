@@ -217,6 +217,10 @@
   #rollbtn:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #8a3d00}
   #rollbtn:disabled{opacity:.55}
   #rollbtn:not(:disabled){animation:rollGlow 1.6s ease-in-out infinite}
+  #speedbtn{flex:none;width:52px;border-radius:18px;font-size:14px;font-weight:900;
+    background:linear-gradient(180deg,#fff8dc,#ffe98a);border:2.5px solid #8a5a00;color:#6b4a00;
+    box-shadow:0 5px 0 #8a5a00}
+  #speedbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #8a5a00}
   @keyframes rollGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.13)}}
 
   /* ---------- modal ---------- */
@@ -354,7 +358,7 @@
       <b>遊び方</b><br>
       ・サイコロを振って80マス先の老後（ゴール）を目指す。<b>全てのマスで何か起きる</b>。最初に<b>職業</b>を選んで給料日マスで給料をもらい、🔀<b>分岐</b>では近道か安全な道を選べる。🛑節目マスは必ず止まる。<br>
       ・🏠家・🛍️資産・📈株を買えて、🛡️保険にも入れる。💍結婚・👶子どもで家族が増え、ゴールで<b>清算</b>（資産売却・借金返済・子どもボーナス・順位賞金）して<b>総資産が一番多い人</b>の勝ち。お金が足りないと<b>約束手形（借金）</b>になる。<br>
-      ・各プレイヤーの隣には<b>金欠フレネミー</b>がついてくる。<b>機嫌は毎ターン自然に悪くなる</b>。お金をもらうイベントでは<b>7割くらいの確率で、もらった額の1〜2割をたかられる</b>。<b>払って機嫌を回復</b>するか、<b>無視</b>するか。<br>
+      ・各プレイヤーの隣には<b>金欠フレネミー</b>がついてくる。<b>機嫌は毎ターン自然に悪くなる</b>。お金をもらうイベントでは<b>7割くらいの確率で、もらった額の1割前後をたかられる</b>（機嫌がいいと調子に乗って多めにねだる）。職業ごとに給料と特典が違う。<b>払って機嫌を回復</b>するか、<b>無視</b>するか。<br>
       ・無視し続けると機嫌が底をつき、ほぼ確実に<b>爆発</b>して大金を失う。払い続けても余裕は生まれない。見極めが大事。
     </div>
   </section>
@@ -382,6 +386,7 @@
     <div id="actionbar">
       <div id="dice"><span class="dice-emoji">🎲</span></div>
       <button id="rollbtn">サイコロを振る</button>
+      <button id="speedbtn" title="演出の速さ">⏩×1</button>
     </div>
   </section>
 
@@ -490,6 +495,8 @@ const LINES={
     "人生ってさ、隣に誰がいるかで決まるよね。俺だよ",
     "ほら、早く振って。腹減った",
     "サイコロの神様、俺に味方して。あ、こいつにも少し",
+    "人生の隣人、今日も出勤してます。給料は奢りで",
+    "振る前に深呼吸。俺は奢りの呼吸をしてる",
   ],
   cpuTurn:[
     "CPUの番か。つまんないから茶々入れとこ",
@@ -559,6 +566,9 @@ const LINES={
     "あのさ、財布見たら絶望してて",
     "今月ピンチでさ…。いや、今月もピンチでさ",
     "隣にいる特権、使わせてもらうね",
+    "あのさ、聞いて。財布が、財布がね…",
+    "友達価格って知ってる？ 奢りが友達価格なんだよ",
+    "人生相談のついでに、金の相談もいい？",
   ],
   paid:[
     "ありがと！ 持つべきものは友達だね",
@@ -567,6 +577,8 @@ const LINES={
     "ごちそうさま！ 次もよろしくね",
     "やっぱり友情って、お金じゃ買えないよね。奢りは別だけど",
     "助かった！ この恩は…覚えておく。たぶん",
+    "奢ってくれる人って、人生うまくいくんだよ。たぶん",
+    "ありがと。次はもっと遠慮なくねだるね",
   ],
   ignored:[
     "ふーん。そういう感じなんだ",
@@ -575,6 +587,8 @@ const LINES={
     "奢ってくれないんだ。人生って厳しいね",
     "…そっか。隣にいる意味、考えちゃうな",
     "いいよいいよ。俺は金欠のまま生きていくよ",
+    "無視かあ。隣の席、冷えるね",
+    "覚えた。次は倍ねだるから",
   ],
   moodLowWarn:[
     "そろそろ限界なんだけど。分かってる？",
@@ -582,6 +596,8 @@ const LINES={
     "次に無視したら、どうなるか保証しないよ",
     "溜まってるんだよね、いろいろと",
     "爆発する前に、奢ってくれると助かるんだけどなあ",
+    "導火線、見える？ 俺には見える",
+    "今ならまだ間に合う。奢りで鎮火して",
   ],
   explosion:[
     "……すっきりした",
@@ -589,6 +605,8 @@ const LINES={
     "爆発させたのは、あんただからね",
     "これでチャラ。…にはならないけど、少しはね",
     "はあ。人生って疲れるね。奢って",
+    "爆発は愛の裏返しだよ。高いけど",
+    "次は爆発前に奢ってね。約束だよ",
   ],
   goalNear:[
     "ゴール近いね。老後も隣にいていい？",
@@ -651,6 +669,24 @@ const LINES={
     "お金ないのに奢れって言う俺、ひどいよね。でも言う",
     "貧乏暇なし。俺は暇だけど",
   ],
+  debt:[
+    "借金かあ。俺も金欠だから同類だね",
+    "約束手形、俺の分も書いていい？",
+    "借りた金で奢ってくれる？ それは違うか",
+  ],
+  buy:[
+    "いい買い物だね。俺の分は？",
+    "買ったね。お祝いに奢って",
+    "資産形成、大事。俺への投資も忘れずに",
+  ],
+  stockUp:[
+    "株価上がったね。奢りも上がるね",
+    "含み益は奢りで確定させよう",
+  ],
+  stockDown:[
+    "株価下がったね。慰めに奢って",
+    "損切りは早めに。奢りは多めに",
+  ],
 };
 
 /* ---------- board / events data ---------- */
@@ -676,6 +712,19 @@ const LIFE_EVENTS={
   72:{icon:"🌴",title:"退職",text:"退職金が入った。お疲れさまでした。",amount:500000,
      beg:{text:"「退職祝い、奢って。長年一緒にいたんだからさ」",amount:15000}},
 };
+/* alternate life events: sometimes life takes a different turn */
+const LIFE_ALT={
+  16:{icon:"🧳",title:"転勤が決まった",text:"遠方への転勤。引っ越し代と送別会で出費。",amount:-120000,
+     beg:{text:"「転勤かあ。寂しくなるね。送別会、奢って」",amount:10000}},
+  32:{icon:"🚗",title:"車を買い替えた",text:"長年乗った車を買い替えた。大きな出費。",amount:-220000,
+     beg:{text:"「新車だ！ ドライブ連れてって。ガソリン代は奢りで」",amount:8000}},
+  48:{icon:"🏢",title:"部長に昇進",text:"独立はせず、会社で部長になった。安定した昇給。",amount:450000,
+     beg:{text:"「部長！ 飲みに行きましょう。奢りで」",amount:15000}},
+  56:{icon:"🏥",title:"親の介護が始まった",text:"介護費用と通院の付き添いで出費が増えた。",amount:-180000,
+     beg:{text:"「大変だね。でも今日は奢って。息抜き大事だよ」",amount:6000}},
+  64:{icon:"📉",title:"早期退職を勧められた",text:"割増退職金は出たが、予定より早い退職になった。",amount:350000,
+     beg:{text:"「退職金入ったね。奢って。老後は一緒に遊ぼう」",amount:15000}},
+};
 const MOOD_UP=[
   {icon:"🎰",title:"フレネミーが宝くじ当選",text:"隣のあいつが小当たり。機嫌がすこぶる良い。",mood:30,amount:0},
   {icon:"💘",title:"フレネミーに彼女ができた",text:"しばらく大人しくなりそうだ。",mood:25,amount:0},
@@ -687,6 +736,10 @@ const MOOD_UP=[
   {icon:"💪",title:"フレネミーが筋トレに成功",text:"少し痩せて自信満々。機嫌が良い。",mood:17,amount:0},
   {icon:"🎤",title:"カラオケで盛り上がった",text:"二人で熱唱。友情が深まった気がする。",mood:19,amount:-5000},
   {icon:"🌸",title:"フレネミーと花見をした",text:"穏やかな春の日。機嫌が良い。",mood:16,amount:-3000},
+  {icon:"🎸",title:"フレネミーのバンドが売れた",text:"動画がバズって少し収入があったらしい。機嫌が良い。",mood:24,amount:0},
+  {icon:"🏅",title:"フレネミーがマラソン完走",text:"達成感でご機嫌。打ち上げは奢らされた。",mood:18,amount:-6000},
+  {icon:"💰",title:"フレネミーが借金を返してくれた",text:"昔貸したお金が返ってきた。珍しいこともある。",mood:15,amount:30000},
+  {icon:"🐕",title:"フレネミーが犬を飼い始めた",text:"癒やされているらしく、機嫌が良い。",mood:17,amount:0},
 ];
 const MOOD_DOWN=[
   {icon:"💔",title:"フレネミーが失恋",text:"慰めを求めて夜中に電話が来る。機嫌が悪い。",mood:-28,amount:0},
@@ -699,11 +752,17 @@ const MOOD_DOWN=[
   {icon:"🌧️",title:"フレネミーが雨に降られた",text:"ずぶ濡れで不機嫌。なぜかこっちのせいにされた。",mood:-14,amount:0},
   {icon:"👀",title:"自分だけモテた",text:"合コンで自分だけ連絡先を聞かれた。嫉妬されている。",mood:-19,amount:0},
   {icon:"🏠",title:"フレネミーが家賃を滞納",text:"大家さんから連絡が来たらしい。機嫌が悪い。",mood:-21,amount:0},
+  {icon:"🎰",title:"フレネミーが推しに課金しすぎた",text:"今月の生活費が消えたらしい。機嫌が悪い。",mood:-17,amount:0},
+  {icon:"🦷",title:"フレネミーの親知らずが痛む",text:"痛みで荒れている。機嫌が悪い。",mood:-16,amount:0},
+  {icon:"👔",title:"自分の年収がバレた",text:"飲み会で年収を聞かれて答えてしまった。嫉妬されている。",mood:-23,amount:0},
+  {icon:"📦",title:"フレネミーの荷物が届かない",text:"配達トラブルで八つ当たりされている。機嫌が悪い。",mood:-14,amount:0},
 ];
 const SALARY_TEXTS=["給料日！","ボーナス支給！","副業が当たった","残業代が入った","臨時収入があった",
-  "資格手当がついた","成果報酬が入った","株が少し上がった","不用品が売れた","還付金が戻ってきた"];
+  "資格手当がついた","成果報酬が入った","株が少し上がった","不用品が売れた","還付金が戻ってきた",
+  "年末調整で戻ってきた","出張手当が入った","ポイントが貯まっていた","副業の振込があった"];
 const EXPENSE_TEXTS=["家電が壊れた","車の修理代","税金の支払い","スマホを買い替えた","冠婚葬祭が重なった","医療費がかかった",
-  "水道管が漏れた","自転車を盗まれた","罰金を払った","エアコンの修理代"];
+  "水道管が漏れた","自転車を盗まれた","罰金を払った","エアコンの修理代",
+  "洗濯機が壊れた","眼鏡を踏んで壊した","スマホの画面が割れた","冷蔵庫が壊れた"];
 const BEG_EXTRA=[
   "「ねえ、ちょっと奢ってよ。金欠なんだ」",
   "「今日だけ。ほんと今日だけ奢って」",
@@ -713,6 +772,12 @@ const BEG_EXTRA=[
   "「コンビニ寄りたいんだけど、奢って」",
   "「喉乾いた。ジュース奢って」",
   "「電車賃が足りなくて。奢って」",
+  "「ランチ奢って。俺のは大盛りで」",
+  "「サブスクの更新日なんだ。奢って」",
+  "「推しのグッズが出てさ。奢って」",
+  "「家賃が足りなくて…いや、飯代だけ奢って」",
+  "「ATMが遠くて。奢って」",
+  "「今日は俺の奢り記念日なんだ。奢って」",
 ];
 const EXPLOSIONS=[
   {icon:"💥",title:"フレネミーが爆発した！",text:"溜まった不満が大爆発。慰謝料代わりに大金をむしり取られた。"},
@@ -720,6 +785,9 @@ const EXPLOSIONS=[
   {icon:"🧨",title:"フレネミーが爆発した！",text:"SNSで愚痴を拡散され、火消しに大金がかかった。"},
   {icon:"🔥",title:"フレネミーが爆発した！",text:"隣の部屋で大暴れ。壁の修理代と謝罪金で大出費。"},
   {icon:"⚡",title:"フレネミーが爆発した！",text:"共通の友人全員に愚痴を言いふらされ、関係修復に大金がかかった。"},
+  {icon:"💣",title:"フレネミーが爆発した！",text:"「奢ってくれないなら縁を切る」と大騒ぎ。引き止めるのに大金がかかった。"},
+  {icon:"🌪️",title:"フレネミーが爆発した！",text:"部屋に引きこもって連絡が取れず、安否確認と謝罪で大出費。"},
+  {icon:"🧯",title:"フレネミーが爆発した！",text:"飲み会で大暴れ。店への弁償とタクシー代で大出費。"},
 ];
 const SMALL_EVENTS=[
   {icon:"🍀",title:"ちょっと良いことがあった",text:"臨時収入が入った。",amount:30000,mood:0},
@@ -754,6 +822,18 @@ const SMALL_EVENTS=[
   {icon:"📈",title:"副業の売上が伸びた",text:"小さな副業が軌道に乗ってきた。",amount:45000,mood:-2},
   {icon:"🐶",title:"迷い犬を助けた",text:"飼い主からお礼をもらえた。フレネミーも少し和んだ。",amount:10000,mood:6},
   {icon:"☔",title:"傘を何本もなくした",text:"気づけば傘代が積み重なっていた。",amount:-6000,mood:-1},
+  {icon:"🎟️",title:"ライブのチケットが当たった",text:"プレミアチケットを譲ったら臨時収入。フレネミーは行きたがっていた。",amount:28000,mood:-4},
+  {icon:"🧦",title:"靴下が片方だけ消えた",text:"探す時間と買い直しで小さな出費。",amount:-3000,mood:-1},
+  {icon:"🏖️",title:"有給で旅行に行った",text:"リフレッシュできた。フレネミーは留守番で拗ねている。",amount:-40000,mood:-7},
+  {icon:"📱",title:"動画が少しバズった",text:"広告収入が入った。隣で「俺も出たかった」と言っている。",amount:38000,mood:-3},
+  {icon:"🍙",title:"フレネミーとおにぎりを分け合った",text:"金欠同士のささやかな友情。",amount:-1000,mood:7},
+  {icon:"🚕",title:"終電を逃した",text:"タクシー代が痛い。フレネミーは先に帰っていた。",amount:-14000,mood:-3},
+  {icon:"🎓",title:"後輩に奢らされた",text:"慕われている証拠、ということにした。",amount:-12000,mood:2},
+  {icon:"💡",title:"節約のアイデアが当たった",text:"固定費を見直して浮いた。",amount:22000,mood:1},
+  {icon:"🐛",title:"部屋に虫が出た",text:"駆除グッズを買い込んだ。フレネミーは逃げた。",amount:-5000,mood:-2},
+  {icon:"🏃",title:"マラソン大会で入賞",text:"賞金と賞品をもらえた。隣は応援だけしていた。",amount:30000,mood:3},
+  {icon:"🧳",title:"出張でお土産を買いすぎた",text:"配る分とフレネミーの分で出費。",amount:-16000,mood:4},
+  {icon:"🔋",title:"モバイルバッテリーが膨らんだ",text:"買い替え代がかかった。",amount:-7000,mood:-1},
 ];
 const HOUSES=[
   {icon:"🏢",name:"ワンルーム",price:300000,resale:[0.75,1.25]},
@@ -771,7 +851,7 @@ const ASSET_ITEMS=[
   {icon:"🍷",name:"年代物のワイン",price:[30000,90000],resale:[0.6,2.0]},
 ];
 /* mood balance: decays every turn, paying only just keeps up */
-const MOOD_START=55, MOOD_DECAY=3, PAY_MOOD=16, IGNORE_MOOD=9;
+const MOOD_START=55, MOOD_DECAY=3, PAY_MOOD=14, IGNORE_MOOD=9;
 const EXPLODE_MOOD_RESET=45;
 const GOOD_THINGS=[
   {icon:"🤝",title:"フレネミーが仕事を紹介してくれた",text:"機嫌が良いあいつが、良い仕事を紹介してくれた。",amount:60000},
@@ -779,42 +859,46 @@ const GOOD_THINGS=[
   {icon:"💡",title:"フレネミーの一言がヒントに",text:"何気ない一言から臨時収入につながった。",amount:40000},
   {icon:"🎟️",title:"フレネミーがチケットをくれた",text:"余ったチケットをもらって得した。",amount:25000},
   {icon:"🛠️",title:"フレネミーが修理を手伝ってくれた",text:"修理代が浮いた。機嫌が良いと役に立つ。",amount:30000},
+  {icon:"🎯",title:"フレネミーの予想が当たった",text:"あいつの競馬予想に乗ったら当たった。分け前をもらえた。",amount:50000},
+  {icon:"🧑‍🤝‍🧑",title:"フレネミーが人脈を貸してくれた",text:"紹介された取引先と大きな仕事が決まった。",amount:70000},
+  {icon:"🍰",title:"フレネミーがケーキを買ってきた",text:"「たまには俺が奢るよ」とケーキを持ってきた。",amount:8000},
 ];
 
 /* ---------- jobs ---------- */
 const JOBS=[
-  {icon:"🏢",name:"会社員",salary:[110000,130000],desc:"安定した給料"},
-  {icon:"🏛️",name:"公務員",salary:[100000,110000],desc:"堅実で安定"},
-  {icon:"💻",name:"エンジニア",salary:[140000,180000],desc:"高給だが忙しい"},
-  {icon:"🤝",name:"営業",salary:[70000,190000],desc:"成果次第で大きく変動"},
-  {icon:"🏥",name:"医師",salary:[190000,230000],desc:"最高給。激務"},
-  {icon:"🎨",name:"クリエイター",salary:[50000,170000],desc:"当たれば大きい"},
-  {icon:"🍜",name:"ラーメン屋店主",salary:[80000,160000],desc:"行列次第"},
-  {icon:"🚀",name:"起業家",salary:[0,300000],desc:"ゼロか大金か"},
-  {icon:"📚",name:"教師",salary:[100000,120000],desc:"安定とやりがい"},
-  {icon:"🎤",name:"芸人",salary:[30000,200000],desc:"売れれば大金"},
+  {icon:"🏢",name:"会社員",salary:[116000,136000],desc:"安定した給料",perk:"たかり控えめ",begMult:0.85,perkScore:8000},
+  {icon:"🏛️",name:"公務員",salary:[110000,126000],desc:"堅実で安定",perk:"爆発ペナルティ半額",explodeMult:0.5,perkScore:14000},
+  {icon:"💻",name:"エンジニア",salary:[128000,152000],desc:"高給だが忙しい",perk:"なし（給料で勝負）",perkScore:0},
+  {icon:"🤝",name:"営業",salary:[82000,182000],desc:"成果次第で大きく変動",perk:"なし（給料で勝負）",perkScore:0},
+  {icon:"🏥",name:"医師",salary:[138000,158000],desc:"最高給。激務",perk:"事故の出費半額",accidentMult:0.5,perkScore:6000},
+  {icon:"🎨",name:"クリエイター",salary:[62000,190000],desc:"当たれば大きい",perk:"資産の目利き（評価額+10%）",assetMult:1.1,perkScore:9000},
+  {icon:"🍜",name:"ラーメン屋店主",salary:[93000,163000],desc:"行列次第",perk:"飯で機嫌回復（払うと機嫌+追加）",payBonus:5,perkScore:10000},
+  {icon:"🚀",name:"起業家",salary:[0,280000],desc:"ゼロか大金か",perk:"なし（給料で勝負）",perkScore:0},
+  {icon:"📚",name:"教師",salary:[110000,130000],desc:"安定とやりがい",perk:"子どもボーナス増額",childBonus:200000,perkScore:12000},
+  {icon:"🎤",name:"芸人",salary:[48000,200000],desc:"売れれば大金",perk:"機嫌が下がりにくい",decay:2,perkScore:11000},
 ];
-const jobExpected=j=>(j.salary[0]+j.salary[1])/2;
+const jobExpected=j=>(j.salary[0]+j.salary[1])/2+(j.perkScore||0);
 /* ---------- branch (risky shortcut) routes ---------- */
 const FORKS=[26,54];
 const BRANCH_EVENTS={
   A:[
-    {icon:"🎰",title:"近道で大博打",text:"近道の裏路地で一発勝負に勝った！",amount:180000,mood:-4},
-    {icon:"💥",title:"近道で事故",text:"狭い近道で事故に遭った。修理と治療で大出費。",amount:-160000,mood:-6,accident:"auto"},
-    {icon:"💎",title:"近道でお宝発見",text:"誰も知らない近道でお宝を見つけた。",amount:220000,mood:-8},
-    {icon:"🌋",title:"近道で大損",text:"近道の投資話に乗って大損した。",amount:-200000,mood:-8},
-    {icon:"🏆",title:"近道で大成功",text:"近道の先で大きな仕事を掴んだ！",amount:260000,mood:-10},
-    {icon:"😤",title:"近道で喧嘩",text:"近道でフレネミーと大喧嘩。機嫌が悪い。",amount:-30000,mood:-24},
-    {icon:"🎁",title:"近道のご褒美",text:"近道を抜けた先で臨時収入。",amount:120000,mood:-2},
+    {icon:"🎰",title:"近道で大博打",text:"近道の裏路地で一発勝負に勝った！",amount:80000,mood:-8},
+    {icon:"💥",title:"近道で事故",text:"狭い近道で事故に遭った。修理と治療で大出費。",amount:-200000,mood:-10,accident:"auto"},
+    {icon:"💎",title:"近道でお宝発見",text:"誰も知らない近道でお宝を見つけた。",amount:100000,mood:-14},
+    {icon:"🌋",title:"近道で大損",text:"近道の投資話に乗って大損した。",amount:-240000,mood:-12},
+    {icon:"🏆",title:"近道で大成功",text:"近道の先で大きな仕事を掴んだ！",amount:120000,mood:-16},
+    {icon:"😤",title:"近道で喧嘩",text:"近道でフレネミーと大喧嘩。機嫌が悪い。",amount:-40000,mood:-30},
+    {icon:"🎁",title:"近道のご褒美",text:"近道を抜けた先で臨時収入。",amount:50000,mood:-6},
+    {icon:"🧾",title:"近道で税務調査",text:"近道の稼ぎに税務調査が入った。追徴課税で大出費。",amount:-90000,mood:-10},
   ],
   B:[
-    {icon:"📈",title:"近道で株が大当たり",text:"近道の情報で株が跳ねた！",amount:240000,mood:-6},
+    {icon:"📈",title:"近道で株が大当たり",text:"近道の情報で株が跳ねた！",amount:220000,mood:-7},
     {icon:"🔥",title:"近道で火事",text:"近道の宿で火事に遭い、荷物が燃えた。",amount:-180000,mood:-6,accident:"fire"},
-    {icon:"👑",title:"近道で大出世",text:"近道の先でヘッドハンティングされた！",amount:300000,mood:-12},
+    {icon:"👑",title:"近道で大出世",text:"近道の先でヘッドハンティングされた！",amount:260000,mood:-13},
     {icon:"💸",title:"近道で詐欺被害",text:"うまい話に乗って大金を失った。",amount:-220000,mood:-10},
-    {icon:"🎰",title:"近道でジャックポット",text:"近道のカジノで大当たり！",amount:280000,mood:-8},
+    {icon:"🎰",title:"近道でジャックポット",text:"近道のカジノで大当たり！",amount:250000,mood:-9},
     {icon:"😤",title:"近道で大喧嘩",text:"疲れが溜まってフレネミーと大喧嘩。",amount:-40000,mood:-26},
-    {icon:"💰",title:"近道の出口で臨時収入",text:"近道を抜けて臨時収入を得た。",amount:140000,mood:-2},
+    {icon:"💰",title:"近道の出口で臨時収入",text:"近道を抜けて臨時収入を得た。",amount:130000,mood:-3},
   ],
 };
 const BRANCH_JOIN={A:41,B:68};
@@ -830,8 +914,7 @@ function buildBoard(){
   const cells=[];let smallIdx=0;
   // deterministic shuffle of small events so icons match the event on each cell
   const smallOrder=SMALL_EVENTS.map((_,i)=>i);
-  let seed=1234567;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
-  for(let i=smallOrder.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[smallOrder[i],smallOrder[j]]=[smallOrder[j],smallOrder[i]]}
+  for(let i=smallOrder.length-1;i>0;i--){const j=Math.floor(rnd01()*(i+1));[smallOrder[i],smallOrder[j]]=[smallOrder[j],smallOrder[i]]}
   for(let i=0;i<=GOAL;i++){
     let type="small";
     if(i===0)type="start";
@@ -855,17 +938,23 @@ function buildBoard(){
   }
   return cells;
 }
-const BOARD=buildBoard();
-const NODES={};
-BOARD.forEach(c=>NODES[c.id]=c);
-for(const key of ["A","B"]){
-  const fork=key==="A"?FORKS[0]:FORKS[1], join=BRANCH_JOIN[key];
-  BRANCH_EVENTS[key].forEach((ev,idx)=>{
-    const id=key+(idx+1);
-    NODES[id]={id,prog:Math.round(fork+(join-fork)*(idx+1)/(BRANCH_EVENTS[key].length+1)),
-      type:"branch",branch:key,idx,event:ev,stop:false};
-  });
+let BOARD=buildBoard();
+let NODES={};
+function rebuildBoard(){
+  BOARD=buildBoard();NODES={};
+  BOARD.forEach(c=>NODES[c.id]=c);
+  for(const key of ["A","B"]){
+    const fork=key==="A"?FORKS[0]:FORKS[1], join=BRANCH_JOIN[key];
+    const evs=[...BRANCH_EVENTS[key]];
+    for(let i=evs.length-1;i>0;i--){const j=Math.floor(rnd01()*(i+1));[evs[i],evs[j]]=[evs[j],evs[i]]}
+    evs.forEach((ev,idx)=>{
+      const id=key+(idx+1);
+      NODES[id]={id,prog:Math.round(fork+(join-fork)*(idx+1)/(evs.length+1)),
+        type:"branch",branch:key,idx,event:ev,stop:false};
+    });
+  }
 }
+rebuildBoard();
 const cellOf=p=>NODES[p.node||("m"+p.pos)];
 let stockPrice=15000;
 const ageOf=pos=>20+Math.round(pos*0.75);
@@ -1040,7 +1129,7 @@ function renderBoard(){
         ?`<span class="pawn${i===current&&!gameOver?" active":""}" style="background:${p.color}"></span>`:"").join("");
       return `<span class="bcell${cur&&cur.node===id&&!gameOver?" here":""}">${ev.icon}<span class="pawns">${pawns}</span></span>`;
     }).join("");
-    row.innerHTML=`<span class="blabel">⚡近道${key}<br>${fork}→${join}</span><span class="bcells">${cells}</span>`;
+    row.innerHTML=`<span class="blabel">⚡近道${key}<br>${fork}→${join}</span><span class="bcells" style="grid-template-columns:repeat(${BRANCH_EVENTS[key].length},minmax(0,1fr))">${cells}</span>`;
     strips.appendChild(row);
   }
 }
@@ -1107,7 +1196,7 @@ function showModal({icon,title,text,amount=null,frenemy=null,risk="",choices,cha
     if(amount>0)setTimeout(coinBurst,120);
     const cur=players[current];
     if(choices.length===1&&choices[0].value==="ok"&&cur&&cur.cpu){
-      setTimeout(()=>{if(overlay.classList.contains("show"))wrap.querySelector("button")?.click()},FAST?0:650/SPEED);
+      setTimeout(()=>{if(overlay.classList.contains("show"))wrap.querySelector("button")?.click()},FAST?0:420/SPEED);
     }
   });
 }
@@ -1116,7 +1205,7 @@ const okChoice=[{label:"OK",value:"ok",cls:"btn-ok"}];
 async function chooseModal(p,opts,cpuValue,cpuLabel){
   if(p.cpu){
     const shown=showModal({...opts,choices:[{label:cpuLabel,value:cpuValue,cls:"btn-ok"}]});
-    await sleep(FAST?0:1000);
+    await sleep(FAST?0:700);
     document.querySelector("#mchoices button")?.click();
     return await shown;
   }
@@ -1131,7 +1220,7 @@ async function pickJob(p,title){
   while(true){
     const offers=drawJobs(3);
     const best=[...offers].sort((a,b)=>jobExpected(b)-jobExpected(a))[0];
-    const choices=offers.map(j=>({label:`${j.icon} ${j.name}<br><small>給料 ${fmtMan(j.salary[0])}〜${fmtMan(j.salary[1])}円・${j.desc}</small>`,
+    const choices=offers.map(j=>({label:`${j.icon} ${j.name}<br><small>給料 ${fmtMan(j.salary[0])}〜${fmtMan(j.salary[1])}円・${j.desc}・${j.perk}</small>`,
       value:j.name,cls:"btn-buy"}));
     if(!rerolled)choices.push({label:"🎲 引き直す（1回だけ）",value:"__reroll",cls:"btn-ignore"});
     if(p.job)choices.push({label:`↩️ 今の${p.job.name}のまま`,value:"__keep",cls:"btn-ignore"});
@@ -1147,6 +1236,7 @@ async function pickJob(p,title){
 
 /* ---------- game flow ---------- */
 async function startGame(){
+  rebuildBoard();
   players=[];
   for(let i=0;i<setupCount;i++){
     players.push({
@@ -1190,10 +1280,14 @@ function updateTurnUI(){
 async function maybeCpuTurn(){
   const p=players[current];
   if(gameOver||!p||!p.cpu||busy)return;
-  await sleep(750);
+  await sleep(550);
   if(!gameOver&&players[current]===p&&!busy)takeTurn();
 }
 $("#rollbtn").addEventListener("click",()=>{if(!busy)takeTurn()});
+$("#speedbtn").addEventListener("click",()=>{
+  SPEED=SPEED>=2?1:2;
+  $("#speedbtn").textContent="⏩×"+SPEED;
+});
 $("#startbtn").addEventListener("click",startGame);
 $("#againbtn").addEventListener("click",()=>{
   $("#result").style.display="none";
@@ -1255,7 +1349,7 @@ async function moveSteps(p,steps){
     if(p.node==="m"+GOAL)break;
     p.node=nextNodeId(p);
     p.pos=cellOf(p).prog;
-    render();await sleep(210);
+    render();await sleep(165);
     const landed=cellOf(p);
     if(landed.type==="fork"&&!p.route[landed.pos])await chooseBranch(p,landed.pos);
     if(landed.stop&&s<steps-1){
@@ -1271,7 +1365,7 @@ async function ensureSolvent(p){
   const borrow=Math.ceil(-p.money/100000)*100000;
   p.money+=borrow;p.debt+=borrow;
   log(`🧾 ${p.name}は約束手形で${fmt(borrow)}借りた（借金合計${fmt(p.debt)}）`);
-  render();say("借金かあ。俺も金欠だから同類だね");
+  render();say(pick(LINES.debt));
   await showModal({icon:"🧾",title:`${p.name}、約束手形を発行`,
     text:`現金が足りなくなったので、約束手形で ${fmt(borrow)} を借りた。借金合計は ${fmt(p.debt)}。清算時に利息2割込みで返済する。隣のフレネミーは「俺にも貸して」と言っている。`,
     amount:borrow,charKey:moodStage(p.mood),choices:okChoice});
@@ -1283,8 +1377,8 @@ async function takeTurn(){
   p.turns++;
   const posBefore=p.pos;
   // frenemy mood decays every turn: paying only just keeps up
-  p.mood=clamp(p.mood-MOOD_DECAY,0,100);
-  stockPrice=clamp(Math.round(stockPrice*(1+(rnd01()*2-1)*0.14)/100)*100,6000,34000);
+  p.mood=clamp(p.mood-((p.job&&p.job.decay)||MOOD_DECAY),0,100);
+  stockPrice=clamp(Math.round(stockPrice*(1+(rnd01()*2-1)*0.13+(16000-stockPrice)/16000*0.05)/100)*100,6000,34000);
   // asset evaluations drift / fluctuate
   p.assets.forEach(a=>{a.value=Math.max(1000,Math.round(a.value*(1+a.drift+(rnd01()*2-1)*a.vol)/1000)*1000)});
   if(p.house)p.house.value=Math.max(10000,Math.round(p.house.value*(1+p.house.drift+(rnd01()*2-1)*p.house.vol)/1000)*1000);
@@ -1302,7 +1396,7 @@ async function takeTurn(){
     return endTurn();
   }
   // high-mood good thing
-  if(p.mood>=80&&rnd01()<0.07){
+  if(p.mood>=78&&rnd01()<0.12){
     const g=pick(GOOD_THINGS);
     p.money+=g.amount;p.income+=g.amount;
     log(`${p.name}: ${g.title}（+${g.amount.toLocaleString()}円）`);
@@ -1313,13 +1407,13 @@ async function takeTurn(){
   // dice roll animation
   const diceEl=$("#dice");diceEl.classList.add("rolling");
   let face=1;
-  for(let i=0;i<10;i++){face=rand(1,6);drawDice(face);await sleep(68)}
+  for(let i=0;i<8;i++){face=rand(1,6);drawDice(face);await sleep(58)}
   diceEl.classList.remove("rolling");
   diceEl.classList.add("landed");setTimeout(()=>diceEl.classList.remove("landed"),450);
   if(navigator.vibrate)navigator.vibrate(25);
   log(`${p.name}はサイコロで${face}を出した`);
   say(face>=5?pick(LINES.diceHigh):face<=2?pick(LINES.diceLow):pick(LINES.diceMid));
-  await sleep(420);
+  await sleep(300);
   // move step by step (forks and stop cells interrupt movement)
   await moveSteps(p,face);
   // comeback: last place far behind gets a shortcut hint
@@ -1435,7 +1529,7 @@ async function resolveCell(p){
     return;
   }
   if(cell.type==="life"){
-    const ev=LIFE_EVENTS[p.pos];
+    const ev=(LIFE_ALT[p.pos]&&rnd01()<0.4)?LIFE_ALT[p.pos]:LIFE_EVENTS[p.pos];
     p.money+=ev.amount;if(ev.amount>0)p.income+=ev.amount;
     if(p.pos===24&&!p.spouse){p.spouse=true;p.mood=clamp(p.mood-8,0,100)}
     if(p.pos===40){p.children++;p.mood=clamp(p.mood-5,0,100)}
@@ -1443,7 +1537,7 @@ async function resolveCell(p){
     render();say(pick(ev.amount>=0?LINES.goodCell:LINES.badCell));
     await showModal({icon:ev.icon,title:`${ev.title}（${ageOf(p.pos)}歳）`,
       text:ev.text+(p.pos===24?" 配偶者が車に乗った。隣のフレネミーは嫉妬して機嫌が下がった。":"")
-        +(p.pos===40?` 子どもは${p.children}人。ゴール時に1人15万円のボーナス。`:"")
+        +(p.pos===40?` 子どもは${p.children}人。ゴール時に子どもボーナスが入る。`:"")
         +(p.pos===4&&p.job?` ${p.job.icon}${p.job.name}として働き始めた。`:""),
       amount:ev.amount,choices:okChoice});
     if(ev.amount>0)await maybeBegFromIncome(p,ev.amount,ev.beg.text);
@@ -1458,7 +1552,7 @@ async function branchEvent(p,cell){
   let amount=ev.amount;
   // insurance softens branch accidents too
   if(ev.accident&&p.insurance[ev.accident]){
-    amount=80000;
+    amount=70000;
     p.money+=amount;p.income+=amount;
     p.mood=clamp(p.mood+ev.mood,0,100);
     log(`${p.name}: ${ev.title}だが保険でカバー＋保険金`);
@@ -1483,8 +1577,8 @@ async function branchEvent(p,cell){
 }
 async function insuranceEvent(p){
   const missing=[];
-  if(!p.insurance.fire)missing.push({key:"fire",label:"🔥 火災保険",price:30000});
-  if(!p.insurance.auto)missing.push({key:"auto",label:"🚗 自動車保険",price:30000});
+  if(!p.insurance.fire)missing.push({key:"fire",label:"🔥 火災保険",price:50000});
+  if(!p.insurance.auto)missing.push({key:"auto",label:"🚗 自動車保険",price:50000});
   say(pick(["保険かあ。俺は無保険だよ。金欠だから","備えあれば憂いなし。奢りあれば機嫌よし","事故の前に保険、事故の後に奢り"]));
   if(!missing.length){
     p.money+=20000;p.income+=20000;
@@ -1497,28 +1591,27 @@ async function insuranceEvent(p){
   }
   const choices=missing.filter(m=>m.price<=p.money).map(m=>({
     label:`${m.label}<br><small>保険料 ${fmt(m.price)}</small>`,value:m.key,cls:"btn-buy"}));
-  if(missing.length===2&&50000<=p.money)
-    choices.push({label:`🛡️ 両方入る<br><small>保険料 ${fmt(50000)}（セット割引）</small>`,value:"both",cls:"btn-buy"});
+  if(missing.length===2&&80000<=p.money)
+    choices.push({label:`🛡️ 両方入る<br><small>保険料 ${fmt(80000)}（セット割引）</small>`,value:"both",cls:"btn-buy"});
   choices.push({label:"🛡️ 入らない",value:"skip",cls:"btn-ignore"});
   let cpuValue="skip",cpuLabel="🛡️ 今回は入らないことにした";
-  if(p.money>350000&&!p.noBuy){
+  if(p.money>450000&&!p.noBuy){
     cpuValue=missing.length===2?"both":missing[0].key;
     cpuLabel="🛡️ 保険に入ることにした";
   }
   const v=await chooseModal(p,{
     icon:"🛡️",title:`${p.name}、保険に入る？`,
-    text:`現金 ${fmt(p.money)}。事故マスで、入っている保険の種類なら保険金 ${fmt(80000)}、入っていないと大きな出費になる。`,
+    text:`現金 ${fmt(p.money)}。事故マスで、入っている保険の種類なら保険金 ${fmt(70000)}、入っていないと大きな出費になる。`,
     charKey:moodStage(p.mood),choices},cpuValue,cpuLabel);
   if(v==="skip"){log(`${p.name}は保険に入らなかった`);say("無保険同士だね。仲間だ");await sleep(400);return}
-  const price=v==="both"?50000:30000;
+  const price=v==="both"?80000:50000;
   p.money-=price;
   if(v==="both"||v==="fire")p.insurance.fire=true;
   if(v==="both"||v==="auto")p.insurance.auto=true;
   log(`${p.name}は保険に入った（保険料${fmt(price)}）`);
   render();say("備えは大事だね。俺の奢りも備えてね","happy");
-  await showModal({icon:"🛡️",title:"保険に加入！",
-    text:`保険料 ${fmt(price)} を払った。${p.insurance.fire?"🔥火災":""}${p.insurance.auto?"🚗自動車":""} 保険に加入中。`,
-    amount:-price,charKey:"happy",choices:okChoice});
+  log(`🛡️ ${p.name}は保険に加入した（保険料${fmt(price)}）`);
+  await sleep(380);
 }
 async function stockEvent(p){
   const shock=rnd01();
@@ -1526,13 +1619,13 @@ async function stockEvent(p){
   else if(shock>0.8)stockPrice=clamp(Math.round(stockPrice*0.72/100)*100,6000,34000);
   say(pick(["株かあ。俺は金欠株だよ","株価、上がるといいね。奢りも上がる","投資は自己責任。奢りは友達責任"]));
   const choices=[];
-  for(const n of [1,3,5])if(stockPrice*n<=p.money)
+  for(const n of [1,3,5,10])if(stockPrice*n<=p.money)
     choices.push({label:`📈 ${n}株買う<br><small>${fmt(stockPrice*n)}</small>`,value:"buy"+n,cls:"btn-buy"});
   if(p.stocks>0)choices.push({label:`💰 全株売る<br><small>${p.stocks}株・${fmt(stockValue(p))}</small>`,value:"sell",cls:"btn-pay"});
   choices.push({label:"📈 何もしない",value:"skip",cls:"btn-ignore"});
   let cpuValue="skip",cpuLabel="📈 今回は様子見することにした";
-  if(!p.noBuy&&p.pos<72&&stockPrice<=17000&&p.money>450000){cpuValue="buy3";cpuLabel="📈 3株買うことにした"}
-  else if(p.stocks>0&&stockPrice>=26000){cpuValue="sell";cpuLabel="💰 全株売ることにした"}
+  if(!p.noBuy&&p.pos<72&&stockPrice<=15000&&p.money>500000){cpuValue="buy5";cpuLabel="📈 5株買うことにした"}
+  else if(p.stocks>0&&stockPrice>=25000){cpuValue="sell";cpuLabel="💰 全株売ることにした"}
   const v=await chooseModal(p,{
     icon:"📈",title:`${p.name}、株をどうする？`,
     text:`現在の株価は1株 ${fmt(stockPrice)}。保有 ${p.stocks}株（評価額 ${fmt(stockValue(p))}）。株価は毎ターン上下し、清算時に売れる。`,
@@ -1542,8 +1635,8 @@ async function stockEvent(p){
     const gain=stockValue(p);
     p.money+=gain;p.income+=gain;
     log(`${p.name}は株を全部売った（${fmt(gain)}）`);
-    p.stocks=0;p.stockCost=0;render();say("儲かった？ 奢って","happy");
-    await showModal({icon:"💰",title:"株を売却！",text:`売却額が現金に入った。`,amount:gain,charKey:"happy",choices:okChoice});
+    p.stocks=0;p.stockCost=0;render();say(pick(LINES.stockUp),"happy");
+    await sleep(380);
     await maybeBegFromIncome(p,gain);
     return;
   }
@@ -1551,15 +1644,13 @@ async function stockEvent(p){
   p.money-=cost;p.stocks+=n;p.stockCost+=cost;
   log(`${p.name}は株を${n}株買った（${fmt(cost)}・保有${p.stocks}株）`);
   render();say("上がるといいね。上がったら奢って","happy");
-  await showModal({icon:"📈",title:`株を${n}株購入！`,
-    text:`${fmt(cost)} で購入。保有 ${p.stocks}株（評価額 ${fmt(stockValue(p))}）。`,
-    amount:-cost,charKey:"happy",choices:okChoice});
+  await sleep(380);
 }
 async function accidentEvent(p){
   const kind=rnd01()<0.5?"fire":"auto";
   const label=kind==="fire"?"火事":"交通事故";
   if(p.insurance[kind]){
-    const amount=80000;
+    const amount=70000;
     p.money+=amount;p.income+=amount;
     log(`${p.name}: ${label}に遭ったが保険金が入った`);
     render();say("保険入っててよかったね。奢って");
@@ -1569,7 +1660,7 @@ async function accidentEvent(p){
     await maybeBegFromIncome(p,amount);
     return;
   }
-  const amount=rand(12,20)*10000;
+  const amount=Math.round(rand(10,17)*10000*((p.job&&p.job.accidentMult)||1)/1000)*1000;
   p.money-=amount;p.mood=clamp(p.mood-6,0,100);
   log(`${p.name}: ${label}！ 無保険で−${amount.toLocaleString()}円`);
   render();say(pick(LINES.badCell));screenShake();
@@ -1604,7 +1695,7 @@ async function childEvent(p){
   log(`${p.name}に子どもが生まれた（${p.children}人目）`);
   render();say("子どもかあ。俺の相手もしてね");
   await showModal({icon:"👶",title:`子どもが生まれた！（${p.children}人目）`,
-    text:`育児用品で出費。子どもは${p.children}人。ゴール時に1人15万円のボーナスが入る。フレネミーは少し拗ねて機嫌が下がった。`,
+    text:`育児用品で出費。子どもは${p.children}人。ゴール時に子どもボーナスが入る。フレネミーは少し拗ねて機嫌が下がった。`,
     amount,charKey:moodStage(p.mood),choices:okChoice});
   if(rnd01()<0.5)await begEvent(p,"「お祝いに奢って。ベビー用品のついでにさ」",8000);
 }
@@ -1640,11 +1731,11 @@ async function houseEvent(p){
     }
     choice=pickHouse?pickHouse.name:"skip";
     const shown=showModal({icon:"🏠",title:`${p.name}、家を買う？`,
-      text:`現金 ${fmt(p.money)}。頭金2割＋ローン（清算時に利息1割込みで返済）。評価額は市況で上下する。`,
+      text:`現金 ${fmt(p.money)}。頭金2割＋ローン（清算時に利息1.2割込みで返済）。評価額は市況で上下する。`,
       charKey:moodStage(p.mood),
       choices:[{label:pickHouse?`${pickHouse.icon} ${pickHouse.name}を買うことにした`:"🏠 今回は買わないことにした",
         value:choice,cls:pickHouse?"btn-buy":"btn-ignore"}]});
-    await sleep(1050);
+    await sleep(700);
     document.querySelector("#mchoices button")?.click();
     await shown;
   }else{
@@ -1653,7 +1744,7 @@ async function houseEvent(p){
       value:h.name,cls:"btn-buy"}));
     choices.push({label:"🏠 買わない",value:"skip",cls:"btn-ignore"});
     choice=await showModal({icon:"🏠",title:`${p.name}、家を買う？`,
-      text:`現金 ${fmt(p.money)}。頭金は価格の2割、残りはローン（清算時に利息1割込みで返済）。評価額は市況で上下し、清算時に売れる。フレネミーは「俺の部屋も！」と騒いでいる。`,
+      text:`現金 ${fmt(p.money)}。頭金は価格の2割、残りはローン（清算時に利息1.2割込みで返済）。評価額は市況で上下し、清算時に売れる。フレネミーは「俺の部屋も！」と騒いでいる。`,
       charKey:moodStage(p.mood),choices});
   }
   if(choice==="skip"){
@@ -1665,23 +1756,21 @@ async function houseEvent(p){
   const h=HOUSES.find(x=>x.name===choice);
   const down=Math.round(h.price*0.2);
   p.money-=down;p.loan+=h.price-down;
-  p.house={icon:h.icon,name:h.name,price:h.price,value:h.price,drift:0.006,vol:h.name==="豪邸"?0.05:0.03};
+  p.house={icon:h.icon,name:h.name,price:h.price,value:h.price,drift:0.007,vol:h.name==="豪邸"?0.06:0.03};
   log(`${p.name}は${h.name}を買った（頭金${fmt(down)}・ローン${fmt(p.loan)}）`);
   render();say("やった！ 俺の部屋もあるよね？ ね？","happy");
-  await showModal({icon:h.icon,title:`${h.name}を購入！`,
-    text:`頭金 ${fmt(down)} を払い、ローン ${fmt(p.loan)} を組んだ。総資産は現金＋評価額−ローンで表示される。`,
-    amount:-down,charKey:"happy",choices:okChoice});
+  await sleep(380);
   if(rnd01()<0.5)await begEvent(p,"「新居祝い、奢ってよ。引っ越し祝いも兼ねてさ」",rand(6,12)*1000);
 }
 
 async function assetEvent(p){
   const pool=[...ASSET_ITEMS].sort(()=>rnd01()-0.5).slice(0,2);
   const offers=pool.map(it=>({...it,price:rand(it.price[0]/10000,it.price[1]/10000)*10000}));
-  const driftOf=name=>({"ご当地お土産セット":[-0.01,0.12],"中古車":[-0.03,0.03],
-    "郊外の土地":[0.008,0.05],"金の延べ棒":[0.006,0.04],"無名画家の絵画":[0,0.15],"アンティーク家具":[-0.002,0.08],
-    "高級腕時計":[-0.005,0.06],"年代物のワイン":[0.01,0.09]})[name]||[0,0.05];
+  const driftOf=name=>({"ご当地お土産セット":[-0.012,0.12],"中古車":[-0.03,0.03],
+    "郊外の土地":[0.005,0.05],"金の延べ棒":[0.005,0.04],"無名画家の絵画":[-0.002,0.15],"アンティーク家具":[-0.004,0.08],
+    "高級腕時計":[-0.006,0.06],"年代物のワイン":[0.007,0.09]})[name]||[0,0.05];
   offers.forEach(o=>{const[d,v]=driftOf(o.name);o.drift=d;o.vol=v;
-    o.outlook=d>=0.008?"値上がり期待":d<=-0.01?"値下がりしやすい":"値動きは運次第"});
+    o.outlook=d>=0.005?"値上がり期待":d<=-0.01?"値下がりしやすい":"値動きは運次第"});
   const affordable=offers.filter(o=>o.price<=p.money);
   say(pick(["何か買うの？ 俺にも買って","お土産だ！ 俺の分は？","投資かあ。俺に投資するのが一番だよ","いい物あるね。奢ってくれる？","買っちゃえ買っちゃえ。俺も欲しい"]));
   if(!affordable.length){
@@ -1692,7 +1781,7 @@ async function assetEvent(p){
   }
   let choice;
   if(p.cpu){
-    const good=affordable.filter(o=>o.drift>=0.006&&o.price<=p.money*0.55)
+    const good=affordable.filter(o=>o.drift>=0.005&&o.price<=p.money*0.55)
       .sort((a,b)=>b.drift-a.drift)[0];
     const fun=!good&&rnd01()<0.25?affordable[0]:null;
     const pickItem=(!p.noBuy&&p.pos<72&&(good||fun))||null;
@@ -1702,7 +1791,7 @@ async function assetEvent(p){
       charKey:moodStage(p.mood),
       choices:[{label:pickItem?`${pickItem.icon} ${pickItem.name}（${fmt(pickItem.price)}）を買うことにした`:"🛍️ 今回は買わないことにした",
         value:choice,cls:pickItem?"btn-buy":"btn-ignore"}]});
-    await sleep(1050);
+    await sleep(700);
     document.querySelector("#mchoices button")?.click();
     await shown;
   }else{
@@ -1722,12 +1811,10 @@ async function assetEvent(p){
   }
   const o=offers.find(x=>x.name===choice);
   p.money-=o.price;
-  p.assets.push({icon:o.icon,name:o.name,price:o.price,value:o.price,drift:o.drift,vol:o.vol});
+  p.assets.push({icon:o.icon,name:o.name,price:o.price,value:Math.round(o.price*((p.job&&p.job.assetMult)||1)/1000)*1000,drift:o.drift,vol:o.vol});
   log(`${p.name}は${o.name}を買った（${fmt(o.price)}）`);
-  render();say("いい買い物だね。俺の分は？","happy");
-  await showModal({icon:o.icon,title:`${o.name}を購入！`,
-    text:`${fmt(o.price)} で購入。評価額は毎ターン上下し、清算時に売れる。${o.outlook}。`,
-    amount:-o.price,charKey:"happy",choices:okChoice});
+  render();say(pick(LINES.buy),"happy");
+  await sleep(380);
   if(rnd01()<0.5)await begEvent(p,pick(BEG_EXTRA),rand(5,11)*1000);
 }
 
@@ -1739,24 +1826,28 @@ function explosionChance(mood,boost=0){
 /* income events: 70% chance the frenemy begs 10-20% of the amount gained */
 async function maybeBegFromIncome(p,income,text){
   if(income<=0||rnd01()>=0.7)return;
-  const amount=clamp(Math.round(income*(0.10+rnd01()*0.10)/1000)*1000,1000,90000);
+  const amount=clamp(Math.round(income*(0.09+rnd01()*0.08)/1000)*1000,1000,70000);
   await begEvent(p,text||pick(BEG_EXTRA),amount);
 }
 async function begEvent(p,begText,amount){p.begCount++;
+  // a happy frenemy gets cocky and asks for more; a desperate one asks for less
+  const moodMult=p.mood>=65?1.6:p.mood>=50?1.3:p.mood<30?0.8:1;
+  amount=Math.round(amount*moodMult*((p.job&&p.job.begMult)||1)/1000)*1000;
   // late-game drama: near the goal the frenemy asks for more
   if(p.pos>=68)amount=Math.round(amount*1.5/1000)*1000;
   const chanceAfter=explosionChance(clamp(p.mood-IGNORE_MOOD,0,100));
   const risk=chanceAfter>0?`⚠️ 無視すると爆発確率 約${Math.round(chanceAfter*100)}%`:"";
   say(pick(LINES.begIntro));intrudeStage();
-  await sleep(520);
+  await sleep(380);
   const frenemyHtml=`<span class="who">金欠フレネミー</span><br>${escapeHtml(begText)}<br>`+
     `<span class="beg-amt">${amount.toLocaleString()}円</span> 奢ってほしいらしい。`+
     `<br><small>（機嫌 ${p.mood} ${moodFace(p.mood)} ${moodWord(p.mood)}）</small>`;
   let choice;
   if(p.cpu){
     let payProb=0.05;
-    if(p.mood<42)payProb=0.97;
-    else if(p.mood<48)payProb=0.5;
+    if(p.mood<38)payProb=0.97;
+    else if(p.mood<46)payProb=0.55;
+    else if(p.mood<54)payProb=0.15;
     if(p.money<80000&&p.mood>=28)payProb-=0.2;
     if(p.money>1200000)payProb+=0.1;
     if(p.strategy==="pay")payProb=1;
@@ -1766,7 +1857,7 @@ async function begEvent(p,begText,amount){p.begCount++;
       icon:"🙏",title:`${p.name}の隣からおねだり`,text:"",
       charKey:moodStage(p.mood),frenemy:frenemyHtml,risk,
       choices:[{label:choice==="pay"?"💸 払うことにした":"🙈 無視することにした",value:choice,cls:choice==="pay"?"btn-pay":"btn-ignore"}]});
-    await sleep(1050);
+    await sleep(700);
     document.querySelector("#mchoices button")?.click();
     await shown;
   }else{
@@ -1780,10 +1871,10 @@ async function begEvent(p,begText,amount){p.begCount++;
   }
   if(choice==="pay"){
     p.money-=amount;p.contributed+=amount;p.paidCount++;
-    p.mood=clamp(p.mood+(p.mood>=40?6:PAY_MOOD),0,100); // paying when mood is already OK barely helps
+    p.mood=clamp(p.mood+(p.mood>=40?4:PAY_MOOD)+((p.job&&p.job.payBonus)||0),0,100); // paying when mood is already OK barely helps
     log(`${p.name}は${amount.toLocaleString()}円奢った（機嫌${p.mood}）`);
     render();say(pick(LINES.paid),p.mood>=65?"happy":undefined);
-    await sleep(520);
+    await sleep(380);
   }else{
     p.ignored++;
     p.mood=clamp(p.mood-IGNORE_MOOD,0,100);
@@ -1795,14 +1886,14 @@ async function begEvent(p,begText,amount){p.begCount++;
     }else{
       say(p.mood<25?pick(LINES.moodLowWarn):pick(LINES.ignored));
       if(p.mood<20)log(`⚠️ ${p.name}のフレネミーは限界が近い（機嫌${p.mood}）`);
-      await sleep(520);
+      await sleep(380);
     }
   }
 }
 async function explosion(p){
   const ev=pick(EXPLOSIONS);
-  const penalty=rand(7,12)*10000;
-  const skipNext=rnd01()<0.4;
+  const penalty=Math.round(rand(6,11)*10000*((p.job&&p.job.explodeMult)||1)/1000)*1000;
+  const skipNext=rnd01()<0.45;
   p.money-=penalty;p.explosions++;p.explosionLoss+=penalty;
   if(skipNext)p.skip=true;
   p.mood=EXPLODE_MOOD_RESET;
@@ -1819,15 +1910,15 @@ async function explosion(p){
 }
 async function finishPlayer(p){
   p.finished=true;finishCount++;p.rank=finishCount;
-  const rankBonus=[400000,250000,120000,0][finishCount-1];
+  const rankBonus=[300000,200000,100000,0][finishCount-1];
   const bonus=100000+rankBonus;
-  const childBonus=p.children*150000;
+  const childBonus=p.children*((p.job&&p.job.childBonus)||120000);
   const cashBefore=p.money;
   const assetSale=p.assets.reduce((a,x)=>a+x.value,0);
   const assetCost=p.assets.reduce((a,x)=>a+x.price,0);
   const houseSale=p.house?p.house.value:0;
   const stockSale=stockValue(p), stockCost=p.stockCost;
-  const loanRepay=p.loan?Math.round(p.loan*1.1):0;
+  const loanRepay=p.loan?Math.round(p.loan*1.12):0;
   const debtRepay=p.debt?Math.round(p.debt*1.2):0;
   const items=p.assets.map(x=>`${x.icon}${x.name} ${fmt(x.price)}→${fmt(x.value)}`);
   if(p.house)items.push(`${p.house.icon}${p.house.name} ${fmt(p.house.price)}→${fmt(houseSale)}`);
@@ -1921,7 +2012,7 @@ window.__sugoroku={
     cpuFlags.forEach((c,i)=>setupState[i].cpu=!!c);
     startGame();
   },
-  board:BOARD,totalAssets,
+  get board(){return BOARD},totalAssets,
   setStrategy(i,name){if(players[i])players[i].strategy=name},
   setNoBuy(i){if(players[i])players[i].noBuy=true},
   debugBeg(){const p=players[current];if(p)return begEvent(p,pick(BEG_EXTRA),12000)},
@@ -1931,7 +2022,7 @@ window.__sugoroku={
   setMood(v){const p=players[current];if(p){p.mood=clamp(v,0,100);stageMoodKey=null;render()}},
   setPos(v){const p=players[current];if(p){p.pos=clamp(v,0,GOAL);p.node="m"+p.pos;render()}},
   get stockPrice(){return stockPrice},
-  nodes:NODES,resolveCell,moveSteps,ensureSolvent,
+  get nodes(){return NODES},resolveCell,moveSteps,ensureSolvent,
 };
 </script>
 </body>
