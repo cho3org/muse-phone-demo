@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#8a5a00">
+<meta name="theme-color" content="#7a4d00">
 <meta name="description" content="隣の金欠フレネミーの機嫌を取りながら老後を目指す、2〜4人対戦の人生すごろく。">
 <title>人生すごろく 隣の金欠フレネミー</title>
 <style>
@@ -11,138 +11,279 @@
   html,body{margin:0;padding:0}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
-    color:#3a2403;min-height:100dvh;
+    color:#3a2403;min-height:100dvh;overflow-x:hidden;
     background:
-      repeating-linear-gradient(115deg,rgba(255,255,255,.08) 0 1px,transparent 1px 26px),
-      radial-gradient(120% 55% at 50% 0%,#fff3c4 0%,#f7d774 34%,#d9a92e 62%,#8a5a00 100%);
+      radial-gradient(circle at 12% 18%,rgba(255,244,180,.55) 0 34px,transparent 35px),
+      radial-gradient(circle at 88% 8%,rgba(255,244,180,.45) 0 26px,transparent 27px),
+      radial-gradient(circle at 92% 78%,rgba(255,220,110,.35) 0 40px,transparent 41px),
+      repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 1px,transparent 1px 26px),
+      radial-gradient(130% 60% at 50% 0%,#fff6c9 0%,#f7d774 34%,#d9a92e 62%,#7a4d00 100%);
   }
+  body.danger::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:15;
+    box-shadow:inset 0 0 70px 18px rgba(200,20,20,.55);animation:dangerPulse 1s ease-in-out infinite}
+  @keyframes dangerPulse{0%,100%{opacity:.35}50%{opacity:1}}
+  body.shaking #app{animation:screenShake .55s ease}
+  @keyframes screenShake{0%,100%{transform:translate(0,0)}15%{transform:translate(-7px,3px) rotate(-.6deg)}
+    35%{transform:translate(6px,-4px) rotate(.6deg)}55%{transform:translate(-5px,-2px)}
+    75%{transform:translate(4px,3px) rotate(-.4deg)}}
   button{font:inherit;cursor:pointer;border:none;color:inherit}
   #app{max-width:540px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
-    padding:max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
-  header{text-align:center;padding:2px 0 6px}
-  .kicker{font-size:11px;letter-spacing:.35em;font-weight:800;color:#7a5200}
-  h1{margin:0;font-size:clamp(21px,6vw,30px);line-height:1.15;font-weight:900;
-    background:linear-gradient(180deg,#fff8d6,#e8b93b 55%,#9a6a00);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 1px 0 rgba(90,55,0,.55))}
-  .sub{font-size:11.5px;font-weight:700;color:#6b4a00;margin-top:2px}
+    padding:max(7px,env(safe-area-inset-top)) 9px max(9px,env(safe-area-inset-bottom))}
 
-  /* ---------- setup ---------- */
-  .panel{background:linear-gradient(180deg,rgba(255,250,224,.96),rgba(255,238,180,.94));
-    border:2px solid #b8860b;border-radius:18px;box-shadow:0 6px 18px rgba(90,55,0,.35),inset 0 1px 0 #fff;
+  /* ---------- header ---------- */
+  header{text-align:center;padding:1px 0 5px;position:relative}
+  .kicker{font-size:10.5px;letter-spacing:.4em;font-weight:800;color:#7a5200}
+  h1{margin:0;font-size:clamp(22px,6.4vw,32px);line-height:1.12;font-weight:900;letter-spacing:.02em;
+    background:linear-gradient(180deg,#fffbe0 8%,#ffe98a 38%,#e8b93b 62%,#9a6a00 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 rgba(90,55,0,.65)) drop-shadow(0 4px 8px rgba(90,55,0,.35))}
+  .sub{font-size:11.5px;font-weight:800;color:#6b4a00;margin-top:1px}
+
+  /* ---------- setup / panels ---------- */
+  .panel{background:linear-gradient(180deg,rgba(255,251,232,.98),rgba(255,238,180,.96));
+    border:2.5px solid #b8860b;border-radius:20px;box-shadow:0 8px 22px rgba(90,55,0,.4),inset 0 1px 0 #fff;
     padding:14px}
   .panel h2{margin:0 0 10px;font-size:16px}
-  .seg{display:flex;gap:6px;margin-bottom:12px}
-  .seg button{flex:1;padding:10px 0;border-radius:12px;font-weight:900;font-size:16px;
-    background:#fff8dc;border:2px solid #c99a2e;color:#7a5200}
+  .setup-hero{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .setup-hero .char{width:86px;flex:none;filter:drop-shadow(0 5px 6px rgba(90,55,0,.4));animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+  .bubble{position:relative;background:#fffdf4;border:2.5px solid #8a5a00;border-radius:16px;
+    padding:9px 12px;font-weight:800;font-size:13.5px;line-height:1.55;box-shadow:0 4px 0 rgba(138,90,0,.45)}
+  .bubble::before{content:"";position:absolute;left:-11px;top:50%;transform:translateY(-50%);
+    border:6px solid transparent;border-right:9px solid #8a5a00}
+  .bubble::after{content:"";position:absolute;left:-6px;top:50%;transform:translateY(-50%);
+    border:5px solid transparent;border-right:8px solid #fffdf4}
+  .bubble.pop{animation:bubblePop .28s ease}
+  @keyframes bubblePop{0%{transform:scale(.92)}55%{transform:scale(1.045)}100%{transform:scale(1)}}
+  .seg{display:flex;gap:6px;margin-bottom:10px}
+  .seg button{flex:1;padding:11px 0;border-radius:13px;font-weight:900;font-size:16px;
+    background:#fff8dc;border:2px solid #c99a2e;color:#7a5200;box-shadow:0 3px 0 #c99a2e}
   .seg button.on{background:linear-gradient(180deg,#ffe98a,#e8b93b);color:#4a3000;border-color:#8a5a00;
     box-shadow:0 3px 0 #8a5a00}
   .prow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed rgba(138,90,0,.35)}
-  .dot{width:18px;height:18px;border-radius:50%;flex:none;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-  .prow input{flex:1;min-width:0;font-size:16px;font-weight:700;padding:9px 10px;border-radius:10px;
+  .dot{width:19px;height:19px;border-radius:50%;flex:none;border:2.5px solid #fff;
+    box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 -3px 5px rgba(0,0,0,.25)}
+  .prow input{flex:1;min-width:0;font-size:16px;font-weight:800;padding:9px 10px;border-radius:11px;
     border:2px solid #c99a2e;background:#fffdf2;color:#3a2403}
-  .toggle{flex:none;display:flex;border:2px solid #c99a2e;border-radius:10px;overflow:hidden}
-  .toggle button{padding:9px 12px;font-weight:900;font-size:13px;background:#fff8dc;color:#7a5200}
+  .toggle{flex:none;display:flex;border:2px solid #c99a2e;border-radius:11px;overflow:hidden}
+  .toggle button{padding:9px 13px;font-weight:900;font-size:13px;background:#fff8dc;color:#7a5200}
   .toggle button.on{background:linear-gradient(180deg,#ffe98a,#e8b93b);color:#4a3000}
-  .bigbtn{display:block;width:100%;margin-top:14px;padding:15px;border-radius:16px;font-size:19px;font-weight:900;
-    background:linear-gradient(180deg,#fff0a8,#f0c040 55%,#c9930a);color:#4a3000;
-    border:2px solid #8a5a00;box-shadow:0 5px 0 #8a5a00,0 8px 16px rgba(90,55,0,.35)}
-  .bigbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #8a5a00}
+  .bigbtn{display:block;width:100%;margin-top:14px;padding:16px;border-radius:17px;font-size:20px;font-weight:900;
+    background:linear-gradient(180deg,#ffb03a,#f07d12 55%,#c95a00);color:#fff8e6;letter-spacing:.04em;
+    border:2.5px solid #8a3d00;box-shadow:0 6px 0 #8a3d00,0 10px 18px rgba(90,55,0,.4);
+    text-shadow:0 2px 2px rgba(90,40,0,.5)}
+  .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #8a3d00}
   .bigbtn:disabled{opacity:.45;transform:none}
-  .rules{font-size:12.5px;line-height:1.75;color:#5c3d00;margin-top:12px}
+  .rules{font-size:12.5px;line-height:1.8;color:#5c3d00;margin-top:12px}
   .rules b{color:#3a2403}
 
-  /* ---------- game ---------- */
-  #game{display:none;flex-direction:column;flex:1;min-height:0}
-  #players{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-bottom:6px}
-  .pcard{background:linear-gradient(180deg,rgba(255,250,224,.97),rgba(255,240,190,.95));
-    border:2px solid #c99a2e;border-radius:13px;padding:6px 9px;position:relative;overflow:hidden}
-  .pcard.turn{border-color:#8a5a00;box-shadow:0 0 0 2px #ffe98a,0 4px 10px rgba(90,55,0,.4)}
-  .pcard.done{opacity:.75}
+  /* ---------- game layout ---------- */
+  #game{display:none;flex-direction:column;flex:1;min-height:0;gap:5px}
+
+  /* player cards */
+  #players{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+  .pcard{background:linear-gradient(180deg,#fffbe8,#ffedb5);
+    border:2.5px solid #c99a2e;border-radius:15px;padding:5px 9px 6px;position:relative;overflow:hidden;
+    box-shadow:0 3px 0 rgba(138,90,0,.5),0 5px 10px rgba(90,55,0,.22);transition:transform .25s,box-shadow .25s}
+  .pcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--pc,#c99a2e)}
+  .pcard.turn{border-color:#e07b00;transform:scale(1.025);z-index:2;
+    box-shadow:0 0 0 2.5px #fff3c4,0 0 16px 3px rgba(255,176,58,.85),0 6px 12px rgba(90,55,0,.4)}
+  .pcard.done{opacity:.72}
+  .pcard.flash-plus{animation:flashPlus .7s ease}
+  .pcard.flash-minus{animation:flashMinus .7s ease}
+  @keyframes flashPlus{0%{background:#c9f5c9}100%{background:linear-gradient(180deg,#fffbe8,#ffedb5)}}
+  @keyframes flashMinus{0%{background:#ffc9c9}100%{background:linear-gradient(180deg,#fffbe8,#ffedb5)}}
   .pname{font-weight:900;font-size:13.5px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden}
-  .pname .dot{width:13px;height:13px}
-  .ptag{font-size:10px;background:#8a5a00;color:#ffe98a;border-radius:6px;padding:1px 5px;font-weight:800}
-  .pmoney{font-weight:900;font-size:16px;line-height:1.25}
+  .pname .dot{width:14px;height:14px}
+  .ptag{font-size:9.5px;background:#8a5a00;color:#ffe98a;border-radius:6px;padding:1px 5px;font-weight:800;flex:none}
+  .ptag.crown{background:linear-gradient(180deg,#ffe98a,#e8b93b);color:#6b4a00;border:1px solid #8a5a00}
+  .pmoney{font-weight:900;font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums}
   .pmoney.neg{color:#b00020}
-  .pmeta{font-size:10.5px;font-weight:700;color:#7a5200}
-  .moodbar{height:8px;border-radius:5px;background:rgba(138,90,0,.22);margin-top:4px;overflow:hidden;
-    border:1px solid rgba(138,90,0,.45)}
-  .moodfill{height:100%;border-radius:5px;transition:width .5s ease,background .5s}
-  .moodlabel{font-size:10px;font-weight:800;color:#6b4a00;margin-top:2px;display:flex;justify-content:space-between}
+  .pmeta{font-size:10.5px;font-weight:800;color:#7a5200}
+  .moodbar{height:9px;border-radius:6px;background:rgba(138,90,0,.22);margin-top:3px;overflow:hidden;
+    border:1px solid rgba(138,90,0,.5);position:relative}
+  .moodfill{height:100%;border-radius:6px;transition:width .55s ease,background .55s;
+    box-shadow:inset 0 2px 2px rgba(255,255,255,.6)}
+  .moodbar.low .moodfill{animation:moodBlink .55s ease-in-out infinite}
+  @keyframes moodBlink{0%,100%{filter:brightness(1)}50%{filter:brightness(1.9)}}
+  .moodlabel{font-size:10px;font-weight:900;color:#6b4a00;margin-top:1px;display:flex;justify-content:space-between}
+  .float-amt{position:absolute;right:8px;top:16px;font-weight:900;font-size:15px;pointer-events:none;
+    animation:floatUp 1.15s ease forwards;text-shadow:0 1px 0 #fff,0 2px 4px rgba(0,0,0,.25);z-index:3}
+  @keyframes floatUp{0%{transform:translateY(6px);opacity:0}18%{opacity:1}100%{transform:translateY(-20px);opacity:0}}
 
-  #boardwrap{background:linear-gradient(180deg,rgba(255,250,224,.92),rgba(255,240,190,.9));
-    border:2px solid #b8860b;border-radius:16px;padding:7px;box-shadow:0 6px 16px rgba(90,55,0,.3)}
-  #board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
-  .cell{aspect-ratio:1.12;min-width:0;overflow:hidden;border-radius:7px;position:relative;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;font-size:13px;line-height:1;
-    background:linear-gradient(180deg,#fffdf2,#ffedb5);border:1.5px solid rgba(160,110,10,.55)}
-  .cell .num{position:absolute;top:1px;left:3px;font-size:8px;font-weight:800;color:rgba(107,74,0,.75)}
-  .cell.salary{background:linear-gradient(180deg,#eaffea,#b8e6a0)}
-  .cell.expense{background:linear-gradient(180deg,#ffe9e9,#f3b8b8)}
-  .cell.life{background:linear-gradient(180deg,#fff3b0,#f0c040);border-color:#8a5a00}
-  .cell.moodUp{background:linear-gradient(180deg,#ffe3f1,#f6b8d4)}
-  .cell.moodDown{background:linear-gradient(180deg,#e3e0ff,#b8b0e8)}
-  .cell.goal{background:linear-gradient(180deg,#fff8d6,#e8b93b);border:2px solid #8a5a00;font-size:16px}
-  .cell.start{background:linear-gradient(180deg,#ffffff,#ffe98a);border:2px solid #8a5a00;font-size:8px;font-weight:900;letter-spacing:-.02em}
-  .cell.here{box-shadow:0 0 0 2.5px #b00020 inset}
-  .pawns{position:absolute;bottom:1px;left:0;right:0;display:flex;justify-content:center;gap:1.5px}
-  .pawn{width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.5)}
-  #legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;font-weight:700;color:#6b4a00;margin-top:6px;justify-content:center}
+  /* frenemy stage */
+  #stage{display:flex;align-items:center;gap:8px;min-height:88px}
+  #stagechar{width:84px;flex:none;position:relative;filter:drop-shadow(0 6px 7px rgba(90,55,0,.45))}
+  #stagechar svg{width:100%;height:auto;display:block}
+  #stagechar.bob{animation:bob 2.4s ease-in-out infinite}
+  #stagechar.shaking{animation:charShake .32s ease-in-out infinite}
+  @keyframes charShake{0%,100%{transform:translateX(0) rotate(-2deg)}50%{transform:translateX(3px) rotate(2.5deg)}}
+  #stagechar.intrude{animation:intrude .45s ease}
+  @keyframes intrude{0%{transform:scale(.8) translateX(-14px)}55%{transform:scale(1.18) rotate(-3deg)}100%{transform:scale(1)}}
+  .moodchip{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);white-space:nowrap;
+    font-size:10px;font-weight:900;padding:2px 8px;border-radius:99px;border:2px solid #8a5a00;
+    background:linear-gradient(180deg,#fff8dc,#ffe98a);color:#6b4a00;box-shadow:0 2px 5px rgba(90,55,0,.4)}
+  .moodchip.low{background:linear-gradient(180deg,#ffd2d2,#ff9a9a);border-color:#b00020;color:#7a0000;
+    animation:moodBlink .55s ease-in-out infinite}
+  #stagebubble{flex:1;min-width:0}
+  #stagebubble .who{font-size:10.5px;font-weight:900;color:#b07d00;letter-spacing:.06em}
+  #stageline{font-size:14.5px}
 
-  #log{margin-top:6px;background:rgba(58,36,3,.82);color:#ffeec0;border-radius:12px;padding:7px 11px;
-    font-size:12px;line-height:1.55;height:52px;overflow:hidden}
-  #log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #log div:first-child{font-weight:800;color:#fff3c4}
-  #actionbar{display:flex;align-items:center;gap:10px;margin-top:8px}
-  #dice{width:62px;height:62px;flex:none;border-radius:15px;background:linear-gradient(180deg,#ffffff,#ffeec0);
-    border:2.5px solid #8a5a00;box-shadow:0 4px 0 #8a5a00;display:grid;place-items:center;
-    font-size:38px;line-height:1;color:#4a3000}
-  #dice.rolling{animation:shake .12s infinite}
-  @keyframes shake{0%{transform:rotate(-7deg) translateY(-2px)}50%{transform:rotate(7deg)}100%{transform:rotate(-7deg) translateY(1px)}}
-  #rollbtn{flex:1;padding:16px 8px;border-radius:16px;font-size:18px;font-weight:900;
-    background:linear-gradient(180deg,#fff0a8,#f0c040 55%,#c9930a);color:#4a3000;
-    border:2px solid #8a5a00;box-shadow:0 5px 0 #8a5a00}
-  #rollbtn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #8a5a00}
-  #rollbtn:disabled{opacity:.5}
-  #turnlabel{font-size:12px;font-weight:900;color:#5c3d00;text-align:center;margin-top:6px;min-height:16px}
+  /* board */
+  #boardwrap{position:relative;border:3px solid #8a5a00;border-radius:18px;padding:7px;
+    background:
+      radial-gradient(circle at 20% 12%,rgba(255,233,138,.28),transparent 42%),
+      linear-gradient(160deg,#8a5a00,#6b4200 55%,#543300);
+    box-shadow:0 8px 20px rgba(70,42,0,.5),inset 0 2px 0 rgba(255,233,138,.65),inset 0 -8px 16px rgba(0,0,0,.35)}
+  #board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3.5px}
+  .cell{aspect-ratio:1.24;min-width:0;overflow:hidden;border-radius:8px;position:relative;
+    display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;
+    background:linear-gradient(180deg,#fffdf2,#ffe9ad);border:1.5px solid rgba(120,80,0,.65);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(160,110,10,.45),0 2px 3px rgba(0,0,0,.35)}
+  .cell .num{position:absolute;top:1px;left:3px;font-size:8px;font-weight:900;color:rgba(107,74,0,.8)}
+  .cell .ic{filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.3));transform:translateY(-2px)}
+  .cell.salary{background:linear-gradient(180deg,#d8ffd2,#8fd97a)}
+  .cell.expense{background:linear-gradient(180deg,#ffd9d9,#f09a9a)}
+  .cell.life{background:linear-gradient(180deg,#fff0a8,#f5b921);border-color:#8a5a00;
+    box-shadow:inset 0 2px 0 #fff8d6,inset 0 -3px 0 rgba(138,90,0,.7),0 0 7px rgba(255,200,60,.8)}
+  .cell.moodUp{background:linear-gradient(180deg,#ffe0f0,#f49ac4)}
+  .cell.moodDown{background:linear-gradient(180deg,#ddd6ff,#a394e8)}
+  .cell.goal{background:linear-gradient(180deg,#fff8d6,#ffd93b 60%,#e8a93b);border:2.5px solid #fff3c4;
+    font-size:17px;box-shadow:0 0 12px 2px rgba(255,217,59,.95),inset 0 -3px 0 rgba(138,90,0,.8)}
+  .cell.start{background:linear-gradient(180deg,#ffffff,#ffe98a);border:2.5px solid #8a5a00;
+    font-size:8.5px;font-weight:900;letter-spacing:-.02em}
+  .cell.here{box-shadow:0 0 0 2.5px #fff,0 0 0 5px #e64545,0 0 14px 3px rgba(230,69,69,.8);z-index:2;
+    animation:herePulse .9s ease-in-out infinite}
+  @keyframes herePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+  .cell.passed .ic{opacity:.45}
+  .pawns{position:absolute;bottom:1px;left:0;right:0;display:flex;justify-content:center;gap:1.5px;z-index:3}
+  .pawn{width:12px;height:12px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);
+    border:2px solid #fff;box-shadow:0 2px 3px rgba(0,0,0,.55),inset 0 -2px 3px rgba(0,0,0,.3)}
+  .pawn.active{animation:pawnBounce .55s ease-in-out infinite;width:14px;height:14px}
+  @keyframes pawnBounce{0%,100%{transform:rotate(-45deg) translate(0,0)}50%{transform:rotate(-45deg) translate(-2.5px,-2.5px)}}
+  #legend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:10.5px;line-height:1.9;padding-top:1px;font-weight:800;color:#ffeec0;
+    margin-top:6px;justify-content:center;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+
+  /* log + action */
+  #log{background:rgba(46,28,0,.88);color:#ffeec0;border:2px solid rgba(255,217,59,.5);border-radius:13px;
+    padding:5px 11px;font-size:12px;line-height:1.45;height:43px;overflow:hidden;
+    box-shadow:inset 0 2px 8px rgba(0,0,0,.6)}
+  #log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.75}
+  #log div:first-child{font-weight:900;color:#fff3c4;opacity:1;font-size:12.5px}
+  #turnlabel{font-size:12.5px;font-weight:900;color:#5c3d00;text-align:center;min-height:17px;
+    text-shadow:0 1px 0 rgba(255,248,214,.8)}
+  #actionbar{display:flex;align-items:stretch;gap:10px}
+  #dice{width:68px;flex:none;border-radius:17px;position:relative;
+    background:linear-gradient(145deg,#ffffff,#ffe9ad 70%,#f0d078);
+    border:3px solid #8a5a00;box-shadow:0 5px 0 #8a5a00,0 9px 16px rgba(90,55,0,.4);
+    display:grid;place-items:center}
+  #dice .pips{display:grid;grid-template-columns:repeat(3,11px);grid-template-rows:repeat(3,11px);gap:2.5px}
+  #dice .pip{border-radius:50%}
+  #dice .pip.on{background:radial-gradient(circle at 35% 30%,#666,#141414 70%);box-shadow:inset 0 1px 2px rgba(255,255,255,.5)}
+  #dice .pip.red.on{background:radial-gradient(circle at 35% 30%,#ff8a8a,#c40000 70%)}
+  #dice .dice-emoji{font-size:36px;line-height:1}
+  #dice.rolling{animation:diceTumble .14s ease-in-out infinite}
+  @keyframes diceTumble{0%{transform:rotate(-11deg) translateY(-4px) scale(1.05)}
+    50%{transform:rotate(10deg) translateY(1px) scale(.97)}100%{transform:rotate(-11deg) translateY(-4px) scale(1.05)}}
+  #dice.landed{animation:diceLand .4s ease}
+  @keyframes diceLand{0%{transform:scale(1.3) rotate(6deg)}55%{transform:scale(.92)}100%{transform:scale(1)}}
+  #rollbtn{flex:1;padding:14px 8px;border-radius:18px;font-size:20px;font-weight:900;letter-spacing:.05em;
+    background:linear-gradient(180deg,#ffb03a,#f07d12 55%,#c95a00);color:#fff8e6;
+    border:2.5px solid #8a3d00;box-shadow:0 6px 0 #8a3d00,0 10px 18px rgba(90,55,0,.4);
+    text-shadow:0 2px 2px rgba(90,40,0,.55)}
+  #rollbtn:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #8a3d00}
+  #rollbtn:disabled{opacity:.55}
+  #rollbtn:not(:disabled){animation:rollGlow 1.6s ease-in-out infinite}
+  @keyframes rollGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.13)}}
 
   /* ---------- modal ---------- */
-  #overlay{position:fixed;inset:0;background:rgba(40,24,0,.55);display:none;place-items:center;
-    padding:18px;z-index:20}
+  #overlay{position:fixed;inset:0;background:rgba(40,24,0,.58);display:none;place-items:center;
+    padding:16px;z-index:30}
   #overlay.show{display:grid}
-  #modal{width:min(100%,420px);background:linear-gradient(180deg,#fffbe8,#ffeec0);
-    border:3px solid #b8860b;border-radius:20px;padding:18px 16px;text-align:center;
-    box-shadow:0 14px 34px rgba(0,0,0,.45);animation:pop .22s ease}
-  @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
-  #modal .micon{font-size:46px;line-height:1.1}
-  #modal h3{margin:6px 0 4px;font-size:20px}
+  #overlay.boom{background:radial-gradient(circle at 50% 42%,rgba(255,120,40,.75),rgba(160,10,10,.82) 70%)}
+  #modal{width:min(100%,430px);max-height:92dvh;overflow-y:auto;position:relative;
+    background:linear-gradient(180deg,#fffbe8,#ffeec0);
+    border:3.5px solid #b8860b;border-radius:24px;padding:20px 16px 16px;text-align:center;
+    box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 2px 0 #fff;
+    animation:cardIn .38s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes cardIn{0%{transform:translateY(70px) rotate(-4deg) scale(.85);opacity:0}
+    60%{transform:translateY(-6px) rotate(1.2deg) scale(1.02);opacity:1}
+    100%{transform:translateY(0) rotate(0) scale(1)}}
+  #modal.boom{animation:boomIn .5s ease;border-color:#b00020}
+  @keyframes boomIn{0%{transform:scale(1.35) rotate(3deg)}25%{transform:scale(.94) rotate(-2deg)}
+    45%{transform:translateX(-8px)}60%{transform:translateX(7px)}75%{transform:translateX(-4px)}100%{transform:none}}
+  #modal .ribbon{position:absolute;top:0;left:0;right:0;height:10px;border-radius:20px 20px 0 0;
+    background:repeating-linear-gradient(45deg,#e8b93b 0 14px,#fff3c4 14px 28px)}
+  #modal.boom .ribbon{background:repeating-linear-gradient(45deg,#b00020 0 14px,#ff7a3a 14px 28px)}
+  #mchar{width:118px;margin:2px auto 0;filter:drop-shadow(0 6px 7px rgba(90,55,0,.45))}
+  #mchar:empty{display:none}
+  #mchar svg{width:100%;height:auto;display:block}
+  #mchar.intrude{animation:intrude .5s ease}
+  .miconwrap{width:78px;height:78px;margin:4px auto 2px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 28%,#fffbe8,#ffe98a 62%,#e8b93b);
+    border:3px solid #b8860b;box-shadow:0 6px 14px rgba(90,55,0,.4),inset 0 -5px 9px rgba(160,110,10,.45);
+    animation:iconBob 1.8s ease-in-out infinite}
+  @keyframes iconBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  #modal .micon{font-size:42px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+  #modal h3{margin:7px 0 4px;font-size:21px;line-height:1.3}
   #modal p{margin:4px 0;font-size:14.5px;line-height:1.7}
-  #modal .amount{font-size:24px;font-weight:900;margin:6px 0}
-  .plus{color:#1c7a1c}.minus{color:#b00020}
-  #modal .frenemy{background:rgba(184,134,11,.14);border:1.5px dashed #b8860b;border-radius:13px;
-    padding:10px;margin-top:10px;font-size:13.5px;line-height:1.65}
-  #modal .frenemy .who{font-weight:900}
-  #mchoices{display:flex;gap:8px;margin-top:14px}
-  #mchoices button{flex:1;padding:13px 6px;border-radius:14px;font-weight:900;font-size:15px;line-height:1.4}
-  .btn-pay{background:linear-gradient(180deg,#fff0a8,#f0c040);border:2px solid #8a5a00;color:#4a3000;box-shadow:0 4px 0 #8a5a00}
-  .btn-ignore{background:#fffdf2;border:2px solid #a07818;color:#6b4a00;box-shadow:0 4px 0 #a07818}
-  .btn-ok{background:linear-gradient(180deg,#fff0a8,#f0c040);border:2px solid #8a5a00;color:#4a3000;box-shadow:0 4px 0 #8a5a00}
-  #mchoices button:active{transform:translateY(2px);box-shadow:0 1px 0 #8a5a00}
-  .risk{font-size:11.5px;font-weight:800;color:#b00020;margin-top:8px;min-height:15px}
+  #modal .amount{font-size:31px;font-weight:900;margin:7px 0 2px;font-variant-numeric:tabular-nums;
+    text-shadow:0 2px 0 rgba(255,255,255,.8)}
+  #modal .amount.pop{animation:amtPop .45s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes amtPop{0%{transform:scale(.4)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
+  .plus{color:#14802a}.minus{color:#c40000}
+  #modal .frenemy{background:#fffdf4;border:2.5px solid #8a5a00;border-radius:16px;
+    padding:10px 12px;margin-top:11px;font-size:14px;line-height:1.65;position:relative;
+    box-shadow:0 4px 0 rgba(138,90,0,.4)}
+  #modal .frenemy .who{font-weight:900;color:#b07d00}
+  #modal .frenemy .beg-amt{font-size:23px;font-weight:900;color:#c40000;display:inline-block;
+    animation:amtPop .5s cubic-bezier(.2,1.6,.4,1)}
+  #mchoices{display:flex;gap:9px;margin-top:15px}
+  #mchoices button{flex:1;padding:14px 6px;border-radius:16px;font-weight:900;font-size:16px;line-height:1.4}
+  .btn-pay{background:linear-gradient(180deg,#ffb03a,#f07d12);border:2.5px solid #8a3d00;color:#fff8e6;
+    box-shadow:0 5px 0 #8a3d00;text-shadow:0 1px 2px rgba(90,40,0,.5)}
+  .btn-ignore{background:#fffdf2;border:2.5px solid #a07818;color:#6b4a00;box-shadow:0 5px 0 #a07818}
+  .btn-ok{background:linear-gradient(180deg,#ffe98a,#e8b93b);border:2.5px solid #8a5a00;color:#4a3000;box-shadow:0 5px 0 #8a5a00}
+  #mchoices button:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5a00}
+  .risk{font-size:12.5px;font-weight:900;color:#c40000;margin-top:9px;min-height:16px}
+  .risk:empty{min-height:0;margin-top:0}
+  .coin{position:absolute;font-size:21px;pointer-events:none;z-index:5;
+    animation:coinFly 1s ease-out forwards;text-shadow:0 2px 3px rgba(0,0,0,.3)}
+  @keyframes coinFly{0%{transform:translate(0,0) scale(.6) rotate(0);opacity:1}
+    100%{transform:translate(var(--dx),var(--dy)) scale(1.15) rotate(320deg);opacity:0}}
+  .confetti{position:fixed;top:-14px;z-index:40;pointer-events:none;border-radius:2px;
+    animation:confFall linear forwards}
+  @keyframes confFall{to{transform:translateY(108dvh) rotate(720deg)}}
 
   /* ---------- result ---------- */
   #result{display:none}
-  .rankrow{display:flex;align-items:center;gap:9px;padding:10px 4px;border-top:1px dashed rgba(138,90,0,.4)}
-  .rankrow .medal{font-size:24px;width:34px;text-align:center;flex:none}
-  .rankrow .rname{font-weight:900}
-  .rankrow .rsub{font-size:11.5px;color:#7a5200;font-weight:700;line-height:1.5}
-  .rankrow .rmoney{margin-left:auto;font-weight:900;font-size:15px;text-align:right;white-space:nowrap;flex:none}
+  .result-hero{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .result-hero .char{width:92px;flex:none;filter:drop-shadow(0 5px 6px rgba(90,55,0,.4));animation:bob 2.2s ease-in-out infinite}
+  .rankrow{display:flex;align-items:center;gap:9px;padding:10px 4px;border-top:1.5px dashed rgba(138,90,0,.45)}
+  .rankrow.winner{background:linear-gradient(90deg,rgba(255,217,59,.5),rgba(255,217,59,.08));
+    border-radius:14px;border-top:none;padding:11px 8px;box-shadow:inset 0 0 0 2px rgba(184,134,11,.6)}
+  .rankrow .medal{font-size:26px;width:36px;text-align:center;flex:none}
+  .rankrow .rname{font-weight:900;font-size:15px}
+  .rankrow .title-tag{display:inline-block;font-size:10.5px;font-weight:900;margin-left:5px;padding:2px 7px;
+    border-radius:99px;background:linear-gradient(180deg,#8a5a00,#6b4200);color:#ffe98a;vertical-align:1px}
+  .rankrow .rsub{font-size:11.5px;color:#7a5200;font-weight:700;line-height:1.55}
+  .rankrow .rmoney{margin-left:auto;font-weight:900;font-size:16px;text-align:right;white-space:nowrap;flex:none}
+
   @media (max-height:700px){
-    header{padding:0 0 3px}.kicker{display:none}
+    header{padding:0 0 2px}.kicker{display:none}
     h1{font-size:19px}.sub{display:none}
-    .pcard{padding:4px 8px}.pmoney{font-size:14px}.moodlabel{margin-top:1px}.cell{aspect-ratio:1.28}
-    #log{height:34px;padding:5px 11px}#dice{width:54px;height:54px;font-size:32px}
-    #rollbtn{padding:13px 8px}
+    #game{gap:4px}
+    .pcard{padding:3px 8px 4px}.pmoney{font-size:14.5px}.pname{font-size:12.5px}
+    .moodlabel{margin-top:0}.moodbar{height:7px}
+    #stage{min-height:70px}#stagechar{width:66px}
+    #stageline{font-size:13px}
+    .cell{aspect-ratio:1.58;font-size:11.5px}
+    #legend{font-size:9.5px;margin-top:4px}
+    #log{height:33px;padding:3px 10px}
+    #dice{width:56px;border-radius:14px}
+    #dice .pips{grid-template-columns:repeat(3,9px);grid-template-rows:repeat(3,9px)}
+    #rollbtn{padding:11px 8px;font-size:18px}
+    #turnlabel{min-height:15px;font-size:11.5px}
   }
 </style>
 </head>
@@ -156,6 +297,11 @@
 
   <!-- setup -->
   <section id="setup" class="panel">
+    <div class="setup-hero">
+      <div class="char" id="setupchar"></div>
+      <div class="bubble" id="setupbubble">よっ！ 人生の隣、空いてる？
+        俺はずっと隣にいるからさ。金欠だけど、よろしくね。</div>
+    </div>
     <h2>👥 プレイヤー設定</h2>
     <div class="seg" id="countseg">
       <button data-n="2" class="on">2人</button>
@@ -176,6 +322,13 @@
   <!-- game -->
   <section id="game">
     <div id="players"></div>
+    <div id="stage">
+      <div id="stagechar" class="bob"></div>
+      <div class="bubble" id="stagebubble">
+        <div class="who" id="stagewho">隣の金欠フレネミー</div>
+        <div id="stageline">…</div>
+      </div>
+    </div>
     <div id="boardwrap">
       <div id="board"></div>
       <div id="legend">
@@ -186,14 +339,18 @@
     <div id="log"></div>
     <div id="turnlabel"></div>
     <div id="actionbar">
-      <div id="dice">🎲</div>
+      <div id="dice"><span class="dice-emoji">🎲</span></div>
       <button id="rollbtn">サイコロを振る</button>
     </div>
   </section>
 
   <!-- result -->
   <section id="result" class="panel">
-    <h2 style="text-align:center;font-size:20px">🏁 老後を迎えました</h2>
+    <h2 style="text-align:center;font-size:21px;margin-bottom:4px">🏁 老後を迎えました</h2>
+    <div class="result-hero">
+      <div class="char" id="resultchar"></div>
+      <div class="bubble" id="resultbubble">…</div>
+    </div>
     <div id="ranks"></div>
     <button class="bigbtn" id="againbtn">もう一回 人生をやり直す</button>
   </section>
@@ -201,7 +358,9 @@
 
 <div id="overlay">
   <div id="modal">
-    <div class="micon" id="micon">⭐</div>
+    <div class="ribbon"></div>
+    <div id="mchar"></div>
+    <div class="miconwrap" id="miconwrap"><div class="micon" id="micon">⭐</div></div>
     <h3 id="mtitle"></h3>
     <p id="mtext"></p>
     <div class="amount" id="mamount"></div>
@@ -217,16 +376,237 @@ const $=s=>document.querySelector(s);
 const GOAL=80, START_MONEY=500000;
 const COLORS=["#e64545","#3a7bd5","#2ea86a","#8e44ad"];
 const DEFAULT_NAMES=["たろう","はなこ","じろう","さくら"];
-const DICE_FACES=["⚀","⚁","⚂","⚃","⚄","⚅"];
 const fmt=n=>(n<0?"−":"")+Math.abs(n).toLocaleString("ja-JP")+"円";
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 let SPEED=1;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms/SPEED));
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-/* ---------- board definition ---------- */
-// type: start / normal / salary / expense / life / moodUp / moodDown / goal
+/* ---------- frenemy character (original: sunglasses + gold necklace) ---------- */
+let svgUid=0;
+function charSVG(moodKey){
+  const id="gld"+(++svgUid);
+  const mouth=
+    moodKey==="happy"?'M31 54 Q50 78 69 54':
+    moodKey==="explode"?'M36 70 Q50 60 64 70':
+    moodKey==="angry"?'M37 67 Q50 59 63 67':
+    moodKey==="bad"?'M38 64 Q50 58 62 64':
+    'M35 58 Q50 71 65 58'; // smug grin
+  const brows=(moodKey==="angry"||moodKey==="explode")
+    ?'<path d="M26 33 L44 40 M74 33 L56 40" stroke="#4a2f02" stroke-width="4.5" stroke-linecap="round"/>'
+    :moodKey==="bad"?'<path d="M27 34 Q35 30 43 35 M73 34 Q65 30 57 35" stroke="#4a2f02" stroke-width="3" fill="none" stroke-linecap="round"/>':'';
+  const vein=(moodKey==="angry"||moodKey==="explode"||moodKey==="bad")
+    ?'<path d="M76 26 l3 8 M84 23 l-2 9 M72 33 l8 2" stroke="#e8452c" stroke-width="3.2" stroke-linecap="round"/>':'';
+  const sweat=(moodKey==="bad"||moodKey==="angry")
+    ?'<path d="M20 40 q-5 9 0 13 q5-4 0-13" fill="#9fd3e8"/>':'';
+  const sparkle=moodKey==="happy"
+    ?'<path d="M20 22 l2.5 6 M80 20 l-2.5 6 M14 44 l6 1 M86 44 l-6 1" stroke="#e8b90f" stroke-width="3.2" stroke-linecap="round"/>':'';
+  const blush=moodKey==="happy"
+    ?'<circle cx="29" cy="58" r="5.5" fill="#ffb3a0" opacity=".9"/><circle cx="71" cy="58" r="5.5" fill="#ffb3a0" opacity=".9"/>'
+    :'<circle cx="30" cy="58" r="4.5" fill="#ffb3a0" opacity=".55"/><circle cx="70" cy="58" r="4.5" fill="#ffb3a0" opacity=".55"/>';
+  const faceFill=moodKey==="explode"?"#ffb59a":"#ffd9b3";
+  const steam=moodKey==="explode"
+    ?'<path d="M24 16 q-4-8 2-13 M76 16 q4-8-2-13" stroke="#ff7a3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>':'';
+  return `<svg viewBox="0 0 100 112" role="img" aria-label="金欠フレネミー">
+   <path d="M16 112 L25 79 Q50 68 75 79 L84 112 Z" fill="#232a3d" stroke="#e8b90f" stroke-width="3"/>
+   <path d="M39 77 L50 93 L61 77 L54 73 L50 79 L46 73 Z" fill="#fff"/>
+   <path d="M32 79 Q50 99 68 79" fill="none" stroke="#ffd93b" stroke-width="4.5"/>
+   <circle cx="50" cy="96" r="10.5" fill="url(#${id})" stroke="#a87408" stroke-width="2"/>
+   <text x="50" y="101" text-anchor="middle" font-size="12" font-weight="900" fill="#7a5205">金</text>
+   <circle cx="50" cy="42" r="30" fill="${faceFill}" stroke="#8a5f04" stroke-width="2.5"/>
+   <path d="M20 40 Q22 9 50 9 Q78 9 80 40 Q66 25 50 25 Q34 25 20 40Z" fill="#4a2f02"/>
+   <rect x="23" y="37" width="23" height="14" rx="6.5" fill="#141414"/>
+   <rect x="54" y="37" width="23" height="14" rx="6.5" fill="#141414"/>
+   <rect x="44" y="41" width="12" height="4.5" fill="#141414"/>
+   <path d="M27 40.5 l9 0 M58 40.5 l9 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+   ${blush}${brows}<path d="${mouth}" fill="none" stroke="#8a4a1d" stroke-width="3.6" stroke-linecap="round"/>
+   ${vein}${sweat}${sparkle}${steam}
+   <defs><radialGradient id="${id}" cx=".35" cy=".3" r="1">
+     <stop offset="0" stop-color="#fff8c9"/><stop offset=".6" stop-color="#ffd93b"/><stop offset="1" stop-color="#c98f10"/>
+   </radialGradient></defs>
+  </svg>`;
+}
+function moodStage(m){return m>=75?"happy":m>=45?"normal":m>=25?"bad":"angry"}
+function moodFace(m){return m>=80?"😍":m>=65?"😊":m>=45?"😐":m>=25?"😤":"🤬"}
+function moodWord(m){return m>=80?"ご機嫌MAX":m>=65?"ご機嫌":m>=45?"普通":m>=25?"不機嫌":"怒り寸前"}
+
+/* ---------- frenemy lines (situation-based, many patterns) ---------- */
+const LINES={
+  turnStart:[
+    "さあさあ、サイコロ振って。いい目が出たら奢ってね",
+    "俺の人生もかかってるんだから、気合い入れて",
+    "今日も隣で見てるよ。ずっとね",
+    "振る前に言っとくけど、奢る準備はできてる？",
+    "いいマスに止まりますように。俺のためにも",
+    "人生ってさ、隣に誰がいるかで決まるよね。俺だよ",
+    "ほら、早く振って。腹減った",
+    "サイコロの神様、俺に味方して。あ、こいつにも少し",
+  ],
+  cpuTurn:[
+    "CPUの番か。つまんないから茶々入れとこ",
+    "機械相手でも俺は隣にいるよ。うざいでしょ",
+    "CPUも奢ってくれるのかな。期待してる",
+    "自動で進む人生、楽でいいねえ。俺は金欠だけど",
+    "見てるだけって暇。ねえ、ジュース奢って",
+    "CPUの隣にも俺がいる。分身の術",
+  ],
+  diceHigh:[
+    "おお！ いい目！ これは奢りの予感",
+    "進むねえ！ 景気いいねえ！ 奢って！",
+    "6に近いほど俺の機嫌も上がる仕組み、知ってた？",
+    "その調子！ ゴールしたら祝勝会、もちろん奢りで",
+    "速い速い。人生の勝ち組は違うねえ",
+    "いい流れだね。今のうちに俺に投資しとく？",
+  ],
+  diceLow:[
+    "ちっちゃ。人生、足踏みだね",
+    "1マス…。俺の金欠も1マス分くらいしか進まない",
+    "ゆっくりでいいよ。俺はずっと隣にいるから",
+    "その目、俺の貯金みたいに小さいね",
+    "まあ、急ぐ人生だけが人生じゃないし。奢って",
+    "足踏みしてる間に、飯でも奢ってよ",
+  ],
+  diceMid:[
+    "まあまあの目。奢りもまあまあでいいよ",
+    "普通。人生も普通。俺の金欠は異常",
+    "そのくらいがちょうどいいんだよ、たぶん",
+    "進んだね。次はいいマスだといいね、俺のために",
+    "ぼちぼちだね。ぼちぼち奢って",
+  ],
+  goodCell:[
+    "やったじゃん！ お祝いに奢って",
+    "収入アップ！ 俺の分も入ってるよね？",
+    "景気いいねえ。隣の俺にも還元して",
+    "その金、少しでいいから俺に回して",
+    "成功の味、俺にも分けてよ",
+    "いいことあった日は奢る日って決まってるんだよ",
+  ],
+  badCell:[
+    "あーあ。出費だね。俺の奢りは別腹でお願い",
+    "痛い出費…。でも俺は金欠のままなんだよね",
+    "財布が軽くなったね。俺はずっと軽いけど",
+    "どんまい。慰めに奢ってくれてもいいよ",
+    "人生山あり谷あり。俺は谷で待ってる",
+    "出費の後は奢りで気分転換、どう？",
+  ],
+  moodUpCell:[
+    "今日は機嫌いいんだ。奢り返しちゃおうかな",
+    "なんかいいことあった。人生捨てたもんじゃない",
+    "俺の時代が来たかも。奢りは…まあ、たまにはね",
+    "機嫌いいから、今日はねだらない…かも",
+    "幸せって、隣にいるもんだね",
+  ],
+  moodDownCell:[
+    "……機嫌悪い。そっとしておいて。でも金は欲しい",
+    "人生うまくいかない。隣のあんたは楽しそうでいいね",
+    "今日は荒れてるよ。奢ってくれたら少しは収まるかも",
+    "なんで俺だけ…。ねえ、聞いてる？",
+    "不機嫌な俺を放置すると、どうなるか分かるよね",
+  ],
+  begIntro:[
+    "ねえねえ、ちょっと相談があるんだけど",
+    "実はさ、今日だけお願いがあって",
+    "友達として聞いてほしいんだけど",
+    "あのさ、財布見たら絶望してて",
+    "今月ピンチでさ…。いや、今月もピンチでさ",
+    "隣にいる特権、使わせてもらうね",
+  ],
+  paid:[
+    "ありがと！ 持つべきものは友達だね",
+    "さすが！ 一生ついていく。金欠の間はね",
+    "奢ってくれるあんたが、俺の人生のボーナスだよ",
+    "ごちそうさま！ 次もよろしくね",
+    "やっぱり友情って、お金じゃ買えないよね。奢りは別だけど",
+    "助かった！ この恩は…覚えておく。たぶん",
+  ],
+  ignored:[
+    "ふーん。そういう感じなんだ",
+    "へえ。友達って、そういうもんなんだね",
+    "分かった。覚えておくから",
+    "奢ってくれないんだ。人生って厳しいね",
+    "…そっか。隣にいる意味、考えちゃうな",
+    "いいよいいよ。俺は金欠のまま生きていくよ",
+  ],
+  moodLowWarn:[
+    "そろそろ限界なんだけど。分かってる？",
+    "機嫌ゲージ、見えてる？ 赤いよね？",
+    "次に無視したら、どうなるか保証しないよ",
+    "溜まってるんだよね、いろいろと",
+    "爆発する前に、奢ってくれると助かるんだけどなあ",
+  ],
+  explosion:[
+    "……すっきりした",
+    "言いたいこと言ったら、ちょっと落ち着いた",
+    "爆発させたのは、あんただからね",
+    "これでチャラ。…にはならないけど、少しはね",
+    "はあ。人生って疲れるね。奢って",
+  ],
+  goalNear:[
+    "ゴール近いね。老後も隣にいていい？",
+    "もうすぐ終わりか。寂しくなるね。奢って",
+    "最後の追い込みだね。俺の分も稼いで",
+    "老後の資金、俺の分も入ってるよね？",
+    "ゴールしたら祝勝会。会費はあんた持ちで",
+  ],
+  goal:[
+    "ゴールおめでとう！ 老後もずっと隣にいるよ",
+    "お疲れさま。隣で見てた俺にもボーナスちょうだい",
+    "人生完走だね。俺の金欠は完走してないけど",
+    "老後資金、少し分けてくれてもいいんだよ？",
+    "ずっと一緒だったね。これからも一緒だよ",
+  ],
+  lastPlace:[
+    "ビリじゃん。でも俺は離れないよ。金欠同士、頑張ろう",
+    "最下位でも隣にいる俺、健気じゃない？ 奢って",
+    "逆転できるって。俺の近道、教えてあげようか",
+    "ビリの人生も悪くないよ。俺がいるし",
+    "下から見上げる景色も、悪くないよね",
+  ],
+  firstPlace:[
+    "トップじゃん！ 勝ち組の隣、居心地いいわ",
+    "1位の奢りは格が違うよね。期待してる",
+    "首位独走！ 俺も乗っかってゴールしたい",
+    "トップのあんたを支えてるのは、俺だよ。たぶん",
+    "勝ってる時こそ奢る。これ、人生の鉄則",
+  ],
+  sameCell:[
+    "おっと、隣同士がぶつかった",
+    "狭い人生だねえ。譲り合って奢って",
+    "同じマス！ 運命感じちゃう",
+    "コマ同士が喧嘩してる。俺は関係ないけど金は欲しい",
+    "ぶつかった記念に奢ってよ",
+  ],
+  overtake:[
+    "抜いた！ 気持ちいいね。奢りの気分も上がる",
+    "追い越し成功！ 人生の勝ち組への一歩",
+    "抜かれた方は悔しいだろうね。俺は勝った方につく",
+    "順位が動いた！ ドラマだねえ",
+    "その調子でゴールまで。俺も連れてって",
+  ],
+  shortcut:[
+    "近道教えてあげる。ビリの特権だよ",
+    "ここ、抜け道あるんだ。奢りの分、働くね",
+    "俺の知ってる近道、特別に教えてあげる",
+    "逆転の芽はあるよ。俺が水をやる",
+    "ビリ救済、発動。感謝して奢って",
+  ],
+  rich:[
+    "金持ちじゃん。少し分けてよ、減らないって",
+    "資産すごいね。俺の金欠と足して割ってよ",
+    "その財布、重そうだね。持ってあげようか",
+    "お金持ちの隣、最高。奢りも豪華にね",
+  ],
+  broke:[
+    "金欠同士だね。親近感湧くわ",
+    "財布が軽い者同士、仲良くしよう",
+    "お金ないのに奢れって言う俺、ひどいよね。でも言う",
+    "貧乏暇なし。俺は暇だけど",
+  ],
+};
+
+/* ---------- board / events data ---------- */
 const LIFE_EVENTS={
   4:{icon:"💼",title:"就職！",text:"新社会人としての一歩。初任給と祝い金が入った。",amount:200000,
      beg:{text:"「就職祝い、奢ってよ。社会人なんだからさ」",amount:8000}},
@@ -255,6 +635,11 @@ const MOOD_UP=[
   {icon:"📈",title:"フレネミーが昇進",text:"珍しく自力で稼いでいる。機嫌が良い。",mood:22,amount:0},
   {icon:"🍻",title:"昔の思い出話で盛り上がった",text:"学生時代の話で大笑い。奢り返してくれた。",mood:18,amount:10000},
   {icon:"🎁",title:"フレネミーが奢り返してくれた",text:"「いつもありがとね」と珍しくご馳走してくれた。",mood:20,amount:15000},
+  {icon:"🎮",title:"フレネミーの推しが勝った",text:"応援してたチームが優勝。機嫌が良い。",mood:16,amount:0},
+  {icon:"🍜",title:"フレネミーが美味い店を見つけた",text:"「今度連れてってあげる」とご機嫌。",mood:15,amount:0},
+  {icon:"💪",title:"フレネミーが筋トレに成功",text:"少し痩せて自信満々。機嫌が良い。",mood:17,amount:0},
+  {icon:"🎤",title:"カラオケで盛り上がった",text:"二人で熱唱。友情が深まった気がする。",mood:19,amount:-5000},
+  {icon:"🌸",title:"フレネミーと花見をした",text:"穏やかな春の日。機嫌が良い。",mood:16,amount:-3000},
 ];
 const MOOD_DOWN=[
   {icon:"💔",title:"フレネミーが失恋",text:"慰めを求めて夜中に電話が来る。機嫌が悪い。",mood:-28,amount:0},
@@ -262,19 +647,32 @@ const MOOD_DOWN=[
   {icon:"😒",title:"自分だけ昇進した",text:"隣から嫉妬の視線を感じる。",mood:-20,amount:0},
   {icon:"🎂",title:"フレネミーの誕生日を忘れた",text:"「へえ、忘れてたんだ」機嫌が悪い。",mood:-22,amount:0},
   {icon:"💸",title:"フレネミーがギャンブルで負けた",text:"八つ当たりされている。機嫌が悪い。",mood:-24,amount:0},
+  {icon:"🤒",title:"フレネミーが風邪をひいた",text:"看病を頼まれて、機嫌も悪い。",mood:-15,amount:-5000},
+  {icon:"📱",title:"フレネミーのスマホが壊れた",text:"「貸して」が始まった。機嫌が悪い。",mood:-18,amount:0},
+  {icon:"🌧️",title:"フレネミーが雨に降られた",text:"ずぶ濡れで不機嫌。なぜかこっちのせいにされた。",mood:-14,amount:0},
+  {icon:"👀",title:"自分だけモテた",text:"合コンで自分だけ連絡先を聞かれた。嫉妬されている。",mood:-19,amount:0},
+  {icon:"🏠",title:"フレネミーが家賃を滞納",text:"大家さんから連絡が来たらしい。機嫌が悪い。",mood:-21,amount:0},
 ];
-const SALARY_TEXTS=["給料日！","ボーナス支給！","副業が当たった","残業代が入った","臨時収入があった"];
-const EXPENSE_TEXTS=["家電が壊れた","車の修理代","税金の支払い","スマホを買い替えた","冠婚葬祭が重なった","医療費がかかった"];
+const SALARY_TEXTS=["給料日！","ボーナス支給！","副業が当たった","残業代が入った","臨時収入があった",
+  "資格手当がついた","成果報酬が入った","株が少し上がった","不用品が売れた","還付金が戻ってきた"];
+const EXPENSE_TEXTS=["家電が壊れた","車の修理代","税金の支払い","スマホを買い替えた","冠婚葬祭が重なった","医療費がかかった",
+  "水道管が漏れた","自転車を盗まれた","罰金を払った","エアコンの修理代"];
 const BEG_EXTRA=[
   "「ねえ、ちょっと奢ってよ。金欠なんだ」",
   "「今日だけ。ほんと今日だけ奢って」",
   "「友達でしょ？ 奢ってくれるよね」",
   "「財布忘れちゃって。奢って」",
+  "「給料日まであと少しなんだ。奢って」",
+  "「コンビニ寄りたいんだけど、奢って」",
+  "「喉乾いた。ジュース奢って」",
+  "「電車賃が足りなくて。奢って」",
 ];
 const EXPLOSIONS=[
   {icon:"💥",title:"フレネミーが爆発した！",text:"溜まった不満が大爆発。慰謝料代わりに大金をむしり取られた。"},
   {icon:"🌋",title:"フレネミーが爆発した！",text:"「もう知らない！」と大騒ぎ。周囲への謝罪と弁償で大出費。"},
   {icon:"🧨",title:"フレネミーが爆発した！",text:"SNSで愚痴を拡散され、火消しに大金がかかった。"},
+  {icon:"🔥",title:"フレネミーが爆発した！",text:"隣の部屋で大暴れ。壁の修理代と謝罪金で大出費。"},
+  {icon:"⚡",title:"フレネミーが爆発した！",text:"共通の友人全員に愚痴を言いふらされ、関係修復に大金がかかった。"},
 ];
 const SMALL_EVENTS=[
   {icon:"🍀",title:"ちょっと良いことがあった",text:"臨時収入が入った。",amount:30000,mood:0},
@@ -283,11 +681,23 @@ const SMALL_EVENTS=[
   {icon:"📱",title:"フレネミーから愚痴の電話",text:"長電話に付き合わされた。少し疲れた。",amount:0,mood:-6},
   {icon:"🎫",title:"懸賞に当たった",text:"商品券が届いた。",amount:20000,mood:0},
   {icon:"🚗",title:"駐車料金が高かった",text:"思わぬ出費。",amount:-10000,mood:0},
+  {icon:"🏃",title:"近道を見つけた",text:"人生の近道。2マス進む。",amount:0,mood:0,move:2},
+  {icon:"🕳️",title:"落とし穴にはまった",text:"人生の落とし穴。2マス戻る。",amount:0,mood:-4,move:-2},
+  {icon:"🎁",title:"お中元が届いた",text:"思わぬ贈り物。少し得した。",amount:15000,mood:3},
+  {icon:"🍺",title:"飲み会が続いた",text:"楽しいけど出費がかさんだ。",amount:-25000,mood:5},
+  {icon:"📚",title:"資格の勉強が実った",text:"スキルアップで臨時収入。",amount:40000,mood:0},
+  {icon:"🦷",title:"歯医者に通った",text:"治療費がかかった。",amount:-30000,mood:-3},
+  {icon:"🌈",title:"虹を見た",text:"なんだか良い気分。フレネミーも少し機嫌が良い。",amount:0,mood:8},
+  {icon:"🐈",title:"猫に懐かれた",text:"癒やされた。フレネミーは少し嫉妬している。",amount:0,mood:-4},
+  {icon:"💰",title:"道で小銭を拾った",text:"交番に届けたらお礼をもらえた。",amount:5000,mood:2},
+  {icon:"🚃",title:"電車が止まった",text:"タクシー代がかかった。",amount:-12000,mood:-2},
 ];
 const GOOD_THINGS=[
   {icon:"🤝",title:"フレネミーが仕事を紹介してくれた",text:"機嫌が良いあいつが、良い仕事を紹介してくれた。",amount:60000},
   {icon:"🍽️",title:"フレネミーが奢り返してくれた",text:"「いつも奢ってもらってるから」とご馳走してくれた。",amount:20000},
   {icon:"💡",title:"フレネミーの一言がヒントに",text:"何気ない一言から臨時収入につながった。",amount:40000},
+  {icon:"🎟️",title:"フレネミーがチケットをくれた",text:"余ったチケットをもらって得した。",amount:25000},
+  {icon:"🛠️",title:"フレネミーが修理を手伝ってくれた",text:"修理代が浮いた。機嫌が良いと役に立つ。",amount:30000},
 ];
 
 function buildBoard(){
@@ -312,14 +722,16 @@ const ageOf=pos=>20+Math.round(pos*0.75);
 let players=[],current=0,busy=false,gameOver=false,finishCount=0;
 let setupCount=2;
 const setupState=DEFAULT_NAMES.map((n,i)=>({name:n,cpu:i>0}));
+let prevMoney=[],prevAssetRank=[];
 
 /* ---------- setup UI ---------- */
+$("#setupchar").innerHTML=charSVG("normal");
 function renderSetup(){
   const wrap=$("#prows");wrap.innerHTML="";
   for(let i=0;i<setupCount;i++){
     const row=document.createElement("div");row.className="prow";
     row.innerHTML=`<span class="dot" style="background:${COLORS[i]}"></span>
-      <input maxlength="8" value="${setupState[i].name}" aria-label="プレイヤー${i+1}の名前">
+      <input maxlength="8" value="${escapeHtml(setupState[i].name)}" aria-label="プレイヤー${i+1}の名前">
       <span class="toggle">
         <button data-v="human" class="${setupState[i].cpu?"":"on"}">人間</button>
         <button data-v="cpu" class="${setupState[i].cpu?"on":""}">CPU</button>
@@ -339,36 +751,111 @@ $("#countseg").addEventListener("click",e=>{
 });
 renderSetup();
 
+/* ---------- frenemy stage (resident character + speech) ---------- */
+let stageMoodKey=null;
+function renderStage(forceKey){
+  const p=players[current];
+  if(!p)return;
+  const key=forceKey||moodStage(p.mood);
+  if(key!==stageMoodKey){
+    stageMoodKey=key;
+    $("#stagechar").innerHTML=charSVG(key)+
+      `<span class="moodchip${p.mood<25?" low":""}">${moodFace(p.mood)} 機嫌 ${p.mood}</span>`;
+  }else{
+    const chip=$("#stagechar .moodchip");
+    if(chip){chip.textContent=`${moodFace(p.mood)} 機嫌 ${p.mood}`;
+      chip.classList.toggle("low",p.mood<25)}
+  }
+  $("#stagewho").textContent=`${p.name}の隣の金欠フレネミー`;
+  const sc=$("#stagechar");
+  sc.classList.toggle("shaking",p.mood<25);
+  sc.classList.toggle("bob",p.mood>=25);
+  document.body.classList.toggle("danger",!gameOver&&p.mood<18);
+}
+function say(line,forceKey){
+  renderStage(forceKey);
+  const bubble=$("#stagebubble");
+  $("#stageline").textContent=line;
+  bubble.classList.remove("pop");void bubble.offsetWidth;bubble.classList.add("pop");
+}
+function intrudeStage(){
+  const sc=$("#stagechar");
+  sc.classList.remove("intrude");void sc.offsetWidth;sc.classList.add("intrude");
+  setTimeout(()=>sc.classList.remove("intrude"),500);
+}
+
+/* ---------- effects ---------- */
+function confetti(n=70){
+  const colors=["#ffd93b","#e64545","#3a7bd5","#2ea86a","#f49ac4","#fff3c4"];
+  for(let i=0;i<n;i++){
+    const c=document.createElement("div");c.className="confetti";
+    const s=rand(6,11);
+    c.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s*0.55}px;`+
+      `background:${pick(colors)};animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*0.5}s`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3800);
+  }
+}
+function coinBurst(){
+  const modal=$("#modal");
+  for(let i=0;i<14;i++){
+    const c=document.createElement("span");c.className="coin";c.textContent=pick(["🪙","✨","💛"]);
+    c.style.left=(38+Math.random()*24)+"%";c.style.top="42%";
+    c.style.setProperty("--dx",(rand(-130,130))+"px");
+    c.style.setProperty("--dy",(rand(-150,-40))+"px");
+    modal.appendChild(c);
+    setTimeout(()=>c.remove(),1050);
+  }
+}
+function screenShake(){
+  document.body.classList.remove("shaking");void document.body.offsetWidth;
+  document.body.classList.add("shaking");
+  setTimeout(()=>document.body.classList.remove("shaking"),600);
+}
+
 /* ---------- rendering ---------- */
 function moodColor(m){return m>=65?"linear-gradient(90deg,#7ac74f,#2ea86a)":m>=40?"linear-gradient(90deg,#f0c040,#e8a93b)":"linear-gradient(90deg,#e64545,#b00020)"}
-function moodFace(m){return m>=80?"😍":m>=65?"😊":m>=45?"😐":m>=25?"😤":"🤬"}
+function assetRanks(){
+  const sorted=[...players].sort((a,b)=>b.money-a.money);
+  const ranks=new Map();sorted.forEach((p,i)=>ranks.set(p,i+1));return ranks;
+}
 function renderPlayers(){
   const wrap=$("#players");wrap.innerHTML="";
+  const ranks=assetRanks();
   players.forEach((p,i)=>{
     const d=document.createElement("div");
     d.className="pcard"+(i===current&&!gameOver?" turn":"")+(p.finished?" done":"");
+    d.style.setProperty("--pc",p.color);
+    const delta=p.money-(prevMoney[i]??p.money);
+    const rank=ranks.get(p);
     d.innerHTML=`
       <div class="pname"><span class="dot" style="background:${p.color}"></span>${escapeHtml(p.name)}
-        <span class="ptag">${p.cpu?"CPU":"人間"}</span>${p.finished?'<span class="ptag">🏁'+p.rank+'位</span>':""}${p.skip?'<span class="ptag">💤休み</span>':""}</div>
+        <span class="ptag">${p.cpu?"CPU":"人間"}</span>
+        ${rank===1&&players.length>1?'<span class="ptag crown">👑資産1位</span>':`<span class="ptag">資産${rank}位</span>`}
+        ${p.finished?'<span class="ptag">🏁'+p.rank+'着</span>':""}${p.skip?'<span class="ptag">💤休み</span>':""}</div>
       <div class="pmoney${p.money<0?" neg":""}">${fmt(p.money)}</div>
-      <div class="pmeta">${p.pos}マス目・${ageOf(p.pos)}歳${p.pos>=GOAL?"・老後":""}</div>
-      <div class="moodbar"><div class="moodfill" style="width:${p.mood}%;background:${moodColor(p.mood)}"></div></div>
-      <div class="moodlabel"><span>隣の機嫌 ${moodFace(p.mood)}</span><span>${p.mood}</span></div>`;
+      <div class="pmeta">${p.pos}マス目・${ageOf(p.pos)}歳${p.pos>=GOAL?"・老後":p.pos>=70?"・ゴール間近！":""}</div>
+      <div class="moodbar${p.mood<25?" low":""}"><div class="moodfill" style="width:${p.mood}%;background:${moodColor(p.mood)}"></div></div>
+      <div class="moodlabel"><span>隣の機嫌 ${moodFace(p.mood)} ${moodWord(p.mood)}</span><span>${p.mood}</span></div>`;
+    if(delta!==0&&prevMoney.length){
+      d.classList.add(delta>0?"flash-plus":"flash-minus");
+      const f=document.createElement("span");
+      f.className="float-amt "+(delta>0?"plus":"minus");
+      f.textContent=(delta>0?"+":"−")+Math.abs(delta).toLocaleString("ja-JP");
+      d.appendChild(f);
+    }
     wrap.appendChild(d);
   });
+  prevMoney=players.map(p=>p.money);
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const CELL_ICON={salary:"💰",expense:"💸",life:"⭐",moodUp:"😊",moodDown:"😤",goal:"🏁",start:"START",normal:"・"};
 function renderBoard(){
   const board=$("#board");board.innerHTML="";
-  // serpentine: rows of 10, 81 cells -> pad first row so goal ends top-right visually simple:
-  // display order: bottom row = 0..9, then 19..10, etc. (route goes up)
   const order=[];
   for(let row=8;row>=0;row--){
     const base=row*10;
     const idx=[...Array(10).keys()].map(k=>base+k).filter(i=>i<=GOAL);
     if(row%2===1)idx.reverse();
-    // pad missing cells at row start (only top row, pos 80)
     while(idx.length<10)idx.unshift(-1);
     order.push(...idx);
   }
@@ -377,15 +864,17 @@ function renderBoard(){
     const d=document.createElement("div");
     if(pos<0){d.className="cell";d.style.visibility="hidden";board.appendChild(d);continue}
     const cell=BOARD[pos];
-    d.className="cell "+cell.type+(cur&&cur.pos===pos&&!gameOver?" here":"");
+    d.className="cell "+cell.type
+      +(cur&&cur.pos===pos&&!gameOver?" here":"")
+      +(cur&&pos<cur.pos?" passed":"");
     const icon=cell.type==="life"?LIFE_EVENTS[pos].icon:CELL_ICON[cell.type];
-    const pawns=players.filter(p=>p.pos===pos)
-      .map(p=>`<span class="pawn" style="background:${p.color}"></span>`).join("");
-    d.innerHTML=`<span class="num">${pos===0?"":pos}</span><span>${icon}</span><span class="pawns">${pawns}</span>`;
+    const pawns=players.map((p,i)=>p.pos===pos
+      ?`<span class="pawn${i===current&&!gameOver?" active":""}" style="background:${p.color}" title="${escapeHtml(p.name)}"></span>`:"").join("");
+    d.innerHTML=`<span class="num">${pos===0?"":pos}</span><span class="ic">${icon}</span><span class="pawns">${pawns}</span>`;
     board.appendChild(d);
   }
 }
-function render(){renderPlayers();renderBoard()}
+function render(){renderPlayers();renderBoard();renderStage()}
 function log(msg){
   const el=$("#log");
   const d=document.createElement("div");d.textContent=msg;
@@ -393,16 +882,44 @@ function log(msg){
   while(el.children.length>3)el.lastChild.remove();
 }
 
+/* ---------- dice ---------- */
+const PIP_MAP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function drawDice(n){
+  const on=PIP_MAP[n]||[];
+  $("#dice").innerHTML=`<span class="pips">${[...Array(9).keys()].map(i=>
+    `<span class="pip${on.includes(i)?" on":""}${n===1&&i===4?" red":""}"></span>`).join("")}</span>`;
+}
+
 /* ---------- modal ---------- */
-function showModal({icon,title,text,amount=null,frenemy=null,risk="",choices}){
+function animateAmount(el,amount){
+  if(amount===null||amount===0){el.textContent="";el.className="amount";return}
+  el.className="amount pop "+(amount>0?"plus":"minus");
+  const target=Math.abs(amount),sign=amount>0?"+":"−";
+  const t0=performance.now(),dur=620/SPEED;
+  (function tick(t){
+    const k=clamp((t-t0)/dur,0,1),eased=1-Math.pow(1-k,3);
+    el.textContent=sign+Math.round(target*eased).toLocaleString("ja-JP")+"円";
+    if(k<1)requestAnimationFrame(tick);
+  })(t0);
+}
+function showModal({icon,title,text,amount=null,frenemy=null,risk="",choices,charKey=null,boom=false}){
   return new Promise(resolve=>{
-    $("#micon").textContent=icon;
+    const modal=$("#modal"),overlay=$("#overlay");
+    modal.classList.toggle("boom",boom);
+    overlay.classList.toggle("boom",boom);
+    const mc=$("#mchar");
+    if(charKey){
+      mc.innerHTML=charSVG(charKey);
+      mc.classList.remove("intrude");void mc.offsetWidth;mc.classList.add("intrude");
+      $("#miconwrap").style.display="none";
+    }else{
+      mc.innerHTML="";
+      $("#miconwrap").style.display="grid";
+      $("#micon").textContent=icon;
+    }
     $("#mtitle").textContent=title;
     $("#mtext").textContent=text||"";
-    const amt=$("#mamount");
-    if(amount===null||amount===0){amt.textContent=""}
-    else{amt.textContent=(amount>0?"+":"−")+Math.abs(amount).toLocaleString("ja-JP")+"円";
-      amt.className="amount "+(amount>0?"plus":"minus")}
+    animateAmount($("#mamount"),amount);
     const fr=$("#mfrenemy");
     if(frenemy){fr.style.display="block";fr.innerHTML=frenemy}else fr.style.display="none";
     $("#mrisk").textContent=risk||"";
@@ -410,10 +927,18 @@ function showModal({icon,title,text,amount=null,frenemy=null,risk="",choices}){
     choices.forEach(c=>{
       const b=document.createElement("button");
       b.className=c.cls;b.innerHTML=c.label;
-      b.addEventListener("click",()=>{$("#overlay").classList.remove("show");resolve(c.value)});
+      b.addEventListener("click",()=>{
+        overlay.classList.remove("show","boom");modal.classList.remove("boom");
+        resolve(c.value);
+      });
       wrap.appendChild(b);
     });
-    $("#overlay").classList.add("show");
+    overlay.classList.add("show");
+    if(amount>0)setTimeout(coinBurst,120);
+    const cur=players[current];
+    if(choices.length===1&&choices[0].value==="ok"&&cur&&cur.cpu){
+      setTimeout(()=>{if(overlay.classList.contains("show"))wrap.querySelector("button")?.click()},950/SPEED);
+    }
   });
 }
 const okChoice=[{label:"OK",value:"ok",cls:"btn-ok"}];
@@ -426,29 +951,32 @@ function startGame(){
       name:(setupState[i].name||"").trim()||DEFAULT_NAMES[i],
       cpu:setupState[i].cpu,color:COLORS[i],
       pos:0,money:START_MONEY,mood:60,skip:false,finished:false,rank:0,
-      contributed:0,explosions:0,turns:0,
+      contributed:0,explosions:0,turns:0,ignored:0,paidCount:0,
     });
   }
   current=0;busy=false;gameOver=false;finishCount=0;
+  prevMoney=players.map(p=>p.money);prevAssetRank=[];
+  stageMoodKey=null;
   $("#setup").style.display="none";
   $("#result").style.display="none";
   $("#game").style.display="flex";
   $("#log").innerHTML="";
-  $("#dice").textContent="🎲";
+  $("#dice").innerHTML='<span class="dice-emoji">🎲</span>';
   log("人生スタート！ 隣には金欠フレネミーがついてきた。");
   render();updateTurnUI();
+  say(pick(LINES.turnStart));
   maybeCpuTurn();
 }
 function updateTurnUI(){
   const p=players[current];
-  $("#turnlabel").textContent=gameOver?"":`${p.name}の番（${p.cpu?"CPU":"人間"}）`;
+  $("#turnlabel").textContent=gameOver?"":`${p.name}の番（${p.cpu?"CPU":"人間"}）・${ageOf(p.pos)}歳`;
   $("#rollbtn").disabled=busy||gameOver||!p||p.cpu;
-  $("#rollbtn").textContent=p&&p.cpu?"CPUが考え中…":"サイコロを振る";
+  $("#rollbtn").textContent=p&&p.cpu?"CPUが考え中…":"🎲 サイコロを振る";
 }
 async function maybeCpuTurn(){
   const p=players[current];
   if(gameOver||!p||!p.cpu||busy)return;
-  await sleep(650);
+  await sleep(750);
   if(!gameOver&&players[current]===p&&!busy)takeTurn();
 }
 $("#rollbtn").addEventListener("click",()=>{if(!busy)takeTurn()});
@@ -456,16 +984,27 @@ $("#startbtn").addEventListener("click",startGame);
 $("#againbtn").addEventListener("click",()=>{
   $("#result").style.display="none";
   $("#setup").style.display="block";
+  document.body.classList.remove("danger");
 });
+
+function isLastPlace(p){
+  const alive=players.filter(x=>!x.finished);
+  return alive.length>1&&alive.every(x=>x===p||x.pos>p.pos);
+}
+function leaderGap(p){
+  return Math.max(...players.map(x=>x.pos))-p.pos;
+}
 
 async function takeTurn(){
   if(busy||gameOver)return;
   busy=true;updateTurnUI();
   const p=players[current];
   p.turns++;
+  const posBefore=p.pos;
   if(p.skip){
     p.skip=false;
     log(`${p.name}は爆発の後片付けで1回休み…`);
+    say("後片付け、手伝わないよ。俺が散らかしたけど");
     await showModal({icon:"💤",title:`${p.name}は1回休み`,text:"フレネミーの爆発の後片付けで、今ターンは動けない。",choices:okChoice});
     return endTurn();
   }
@@ -474,20 +1013,45 @@ async function takeTurn(){
     const g=pick(GOOD_THINGS);
     p.money+=g.amount;
     log(`${p.name}: ${g.title}（+${g.amount.toLocaleString()}円）`);
-    render();
+    render();say(pick(LINES.moodUpCell),"happy");
     await showModal({icon:g.icon,title:g.title,text:g.text,amount:g.amount,choices:okChoice});
   }
   // dice roll animation
   const diceEl=$("#dice");diceEl.classList.add("rolling");
   let face=1;
-  for(let i=0;i<9;i++){face=rand(1,6);diceEl.textContent=DICE_FACES[face-1];await sleep(70)}
+  for(let i=0;i<10;i++){face=rand(1,6);drawDice(face);await sleep(68)}
   diceEl.classList.remove("rolling");
+  diceEl.classList.add("landed");setTimeout(()=>diceEl.classList.remove("landed"),450);
+  if(navigator.vibrate)navigator.vibrate(25);
   log(`${p.name}はサイコロで${face}を出した`);
+  say(face>=5?pick(LINES.diceHigh):face<=2?pick(LINES.diceLow):pick(LINES.diceMid));
+  await sleep(420);
   // move step by step
   for(let s=0;s<face&&p.pos<GOAL;s++){
-    p.pos++;render();await sleep(200);
+    p.pos++;render();await sleep(210);
   }
+  // comeback: last place far behind gets a shortcut hint
+  if(p.pos<GOAL&&isLastPlace(p)&&leaderGap(p)>=8&&Math.random()<0.55){
+    say(pick(LINES.shortcut));
+    log(`🛟 ${p.name}のフレネミーが近道を教えた！ +2マス`);
+    await sleep(650);
+    for(let s=0;s<2&&p.pos<GOAL;s++){p.pos++;render();await sleep(210)}
+  }
+  // overtake / same-cell drama
+  const passed=players.some(x=>x!==p&&posBefore<x.pos&&p.pos>x.pos);
+  const sameCell=players.some(x=>x!==p&&!x.finished&&x.pos===p.pos&&p.pos>0&&p.pos<GOAL);
+  if(passed)say(pick(LINES.overtake));
+  else if(sameCell)say(pick(LINES.sameCell));
   await resolveCell(p);
+  if(sameCell&&p.pos<GOAL){
+    const others=players.filter(x=>x!==p&&!x.finished&&x.pos===p.pos);
+    if(others.length){
+      p.mood=clamp(p.mood-5,0,100);
+      others.forEach(x=>x.mood=clamp(x.mood-5,0,100));
+      log(`💢 ${p.name}と${others.map(x=>x.name).join("・")}のフレネミー同士が小競り合い（全員機嫌−5）`);
+      render();
+    }
+  }
   if(p.pos>=GOAL&&!p.finished)await finishPlayer(p);
   endTurn();
 }
@@ -501,7 +1065,13 @@ async function resolveCell(p){
       p.money+=ev.amount;p.mood=clamp(p.mood+ev.mood,0,100);
       log(`${p.name}: ${ev.title}`);
       render();
+      if(ev.amount>0)say(pick(LINES.goodCell));
+      else if(ev.amount<0)say(pick(LINES.badCell));
       await showModal({icon:ev.icon,title:ev.title,text:ev.text,amount:ev.amount||null,choices:okChoice});
+      if(ev.move){
+        const target=clamp(p.pos+ev.move,0,GOAL);
+        while(p.pos!==target){p.pos+=Math.sign(target-p.pos);render();await sleep(200)}
+      }
     }
     return;
   }
@@ -510,9 +1080,8 @@ async function resolveCell(p){
     p.money+=amount;
     const t=pick(SALARY_TEXTS);
     log(`${p.name}: ${t} +${amount.toLocaleString()}円`);
-    render();
+    render();say(pick(LINES.goodCell));
     await showModal({icon:"💰",title:t,text:`${p.name}（${ageOf(p.pos)}歳）の収入。`,amount,choices:okChoice});
-    // sometimes a small beg after income
     if(Math.random()<0.45)await begEvent(p,pick(BEG_EXTRA),rand(3,10)*1000);
     return;
   }
@@ -521,7 +1090,7 @@ async function resolveCell(p){
     p.money-=amount;
     const t=pick(EXPENSE_TEXTS);
     log(`${p.name}: ${t} −${amount.toLocaleString()}円`);
-    render();
+    render();say(pick(LINES.badCell));
     await showModal({icon:"💸",title:t,text:`${p.name}（${ageOf(p.pos)}歳）の出費。`,amount:-amount,choices:okChoice});
     return;
   }
@@ -531,8 +1100,11 @@ async function resolveCell(p){
     if(ev.amount)p.money+=ev.amount;
     log(`${p.name}: ${ev.title}（機嫌${ev.mood>0?"+":""}${ev.mood}）`);
     render();
+    say(pick(cell.type==="moodUp"?LINES.moodUpCell:LINES.moodDownCell),
+        cell.type==="moodUp"?"happy":undefined);
     await showModal({icon:ev.icon,title:ev.title,text:ev.text,
       amount:ev.amount||null,
+      charKey:cell.type==="moodUp"?"happy":moodStage(p.mood),
       frenemy:`<span class="who">隣のフレネミーの機嫌</span> ${ev.mood>0?"▲":"▼"}${Math.abs(ev.mood)} → ${p.mood} ${moodFace(p.mood)}`,
       choices:okChoice});
     return;
@@ -541,7 +1113,7 @@ async function resolveCell(p){
     const ev=LIFE_EVENTS[p.pos];
     p.money+=ev.amount;
     log(`${p.name}: ${ev.title} ${ev.amount>=0?"+":"−"}${Math.abs(ev.amount).toLocaleString()}円`);
-    render();
+    render();say(pick(ev.amount>=0?LINES.goodCell:LINES.badCell));
     await showModal({icon:ev.icon,title:`${ev.title}（${ageOf(p.pos)}歳）`,text:ev.text,amount:ev.amount,choices:okChoice});
     await begEvent(p,ev.beg.text,ev.beg.amount);
     return;
@@ -553,11 +1125,17 @@ function explosionChance(mood){
   return (45-mood)/45*0.8; // mood 0 -> 80%
 }
 async function begEvent(p,begText,amount){
+  // late-game drama: near the goal the frenemy asks for more
+  if(p.pos>=68)amount=Math.round(amount*1.5/1000)*1000;
   const chanceAfter=explosionChance(clamp(p.mood-14,0,100));
   const risk=chanceAfter>0?`⚠️ 無視すると爆発確率 約${Math.round(chanceAfter*100)}%`:"";
+  say(pick(LINES.begIntro));intrudeStage();
+  await sleep(520);
+  const frenemyHtml=`<span class="who">金欠フレネミー</span><br>${escapeHtml(begText)}<br>`+
+    `<span class="beg-amt">${amount.toLocaleString()}円</span> 奢ってほしいらしい。`+
+    `<br><small>（機嫌 ${p.mood} ${moodFace(p.mood)} ${moodWord(p.mood)}）</small>`;
   let choice;
   if(p.cpu){
-    // CPU: pay when mood is low or money is plentiful; ignore when mood is high / broke
     let payProb=0.35;
     if(p.mood<30)payProb=0.92;
     else if(p.mood<45)payProb=0.75;
@@ -567,31 +1145,31 @@ async function begEvent(p,begText,amount){
     choice=Math.random()<clamp(payProb,0.05,0.97)?"pay":"ignore";
     const shown=showModal({
       icon:"🙏",title:`${p.name}の隣からおねだり`,text:"",
-      frenemy:`<span class="who">金欠フレネミー</span><br>${escapeHtml(begText)}<br><b>${amount.toLocaleString()}円</b> 奢ってほしいらしい。（機嫌 ${p.mood} ${moodFace(p.mood)}）`,
-      risk,choices:[{label:choice==="pay"?"💸 払うことにした":"🙈 無視することにした",value:choice,cls:choice==="pay"?"btn-pay":"btn-ignore"}]});
-    await sleep(950);
+      charKey:moodStage(p.mood),frenemy:frenemyHtml,risk,
+      choices:[{label:choice==="pay"?"💸 払うことにした":"🙈 無視することにした",value:choice,cls:choice==="pay"?"btn-pay":"btn-ignore"}]});
+    await sleep(1050);
     document.querySelector("#mchoices button")?.click();
     await shown;
   }else{
     choice=await showModal({
       icon:"🙏",title:`${p.name}の隣からおねだり`,text:"",
-      frenemy:`<span class="who">金欠フレネミー</span><br>${escapeHtml(begText)}<br><b>${amount.toLocaleString()}円</b> 奢ってほしいらしい。（機嫌 ${p.mood} ${moodFace(p.mood)}）`,
-      risk,
+      charKey:moodStage(p.mood),frenemy:frenemyHtml,risk,
       choices:[
         {label:`💸 払う<br><small>${amount.toLocaleString()}円・機嫌▲</small>`,value:"pay",cls:"btn-pay"},
-        {label:`🙈 無視する<br><small>機嫌▼</small>`,value:"ignore",cls:"btn-ignore"},
+        {label:`🙈 無視する<br><small>機嫌▼${chanceAfter>0?"・爆発注意":""}</small>`,value:"ignore",cls:"btn-ignore"},
       ]});
   }
   if(choice==="pay"){
-    p.money-=amount;p.contributed+=amount;
+    p.money-=amount;p.contributed+=amount;p.paidCount++;
     p.mood=clamp(p.mood+12,0,100);
     log(`${p.name}は${amount.toLocaleString()}円奢った（機嫌${p.mood}）`);
-    render();
+    render();say(pick(LINES.paid),p.mood>=65?"happy":undefined);
     await showModal({icon:"😊",title:"奢ってあげた",text:"フレネミーはご満悦。機嫌が上がった。",
-      amount:-amount,
-      frenemy:`<span class="who">金欠フレネミー</span><br>「ありがと！ 持つべきものは友達だね」（機嫌 ${p.mood} ${moodFace(p.mood)}）`,
+      amount:-amount,charKey:p.mood>=65?"happy":"normal",
+      frenemy:`<span class="who">金欠フレネミー</span><br>「${escapeHtml(pick(LINES.paid))}」<br><small>（機嫌 ${p.mood} ${moodFace(p.mood)}）</small>`,
       choices:okChoice});
   }else{
+    p.ignored++;
     p.mood=clamp(p.mood-14,0,100);
     log(`${p.name}はおねだりを無視した（機嫌${p.mood}）`);
     render();
@@ -599,8 +1177,11 @@ async function begEvent(p,begText,amount){
     if(chance>0&&Math.random()<chance){
       await explosion(p);
     }else{
+      say(p.mood<25?pick(LINES.moodLowWarn):pick(LINES.ignored));
       await showModal({icon:"😤",title:"無視した",text:"フレネミーは不機嫌そうに黙り込んだ…。",
-        frenemy:`<span class="who">金欠フレネミー</span><br>「ふーん。そういう感じなんだ」（機嫌 ${p.mood} ${moodFace(p.mood)}）`,
+        charKey:moodStage(p.mood),
+        frenemy:`<span class="who">金欠フレネミー</span><br>「${escapeHtml(pick(LINES.ignored))}」<br><small>（機嫌 ${p.mood} ${moodFace(p.mood)}）</small>`,
+        risk:p.mood<25?"⚠️ 機嫌がかなり低い。次に無視すると爆発するかも":"" ,
         choices:okChoice});
     }
   }
@@ -611,50 +1192,82 @@ async function explosion(p){
   const skipNext=Math.random()<0.5;
   p.money-=penalty;p.explosions++;
   if(skipNext)p.skip=true;
-  p.mood=clamp(p.mood+30,25,60); // gas released
+  p.mood=clamp(p.mood+30,25,60);
   log(`💥 ${p.name}のフレネミーが爆発！ −${penalty.toLocaleString()}円${skipNext?"・次回休み":""}`);
-  render();
-  if(navigator.vibrate)navigator.vibrate([120,60,200]);
-  await showModal({icon:ev.icon,title:ev.title,
+  render();screenShake();
+  say("爆発だーーー！","explode");
+  if(navigator.vibrate)navigator.vibrate([140,60,220]);
+  await showModal({icon:ev.icon,title:ev.title,boom:true,
     text:ev.text+(skipNext?" 後片付けで次のターンは1回休み。":""),
-    amount:-penalty,
-    frenemy:`<span class="who">金欠フレネミー</span><br>「……すっきりした」（機嫌 ${p.mood} ${moodFace(p.mood)}）`,
+    amount:-penalty,charKey:"explode",
+    frenemy:`<span class="who">金欠フレネミー</span><br>「${escapeHtml(pick(LINES.explosion))}」<br><small>（機嫌 ${p.mood} ${moodFace(p.mood)}）</small>`,
     choices:okChoice});
+  renderStage();
 }
 async function finishPlayer(p){
   p.finished=true;finishCount++;p.rank=finishCount;
   const bonus=200000+[100000,60000,30000,0][finishCount-1];
   p.money+=bonus;
   log(`🏁 ${p.name}が老後に到達！ ボーナス+${bonus.toLocaleString()}円`);
-  render();
+  render();say(pick(LINES.goal),"happy");
+  confetti(90);
   await showModal({icon:"🏁",title:`${p.name}、老後に到達！`,
     text:`${finishCount}人目のゴール。老後ボーナスを受け取った。隣のフレネミーはまだついてきている。`,
-    amount:bonus,choices:okChoice});
+    amount:bonus,charKey:"happy",choices:okChoice});
 }
 function endTurn(){
   busy=false;
   if(players.every(p=>p.finished)){showResult();return}
   do{current=(current+1)%players.length}while(players[current].finished);
   render();updateTurnUI();
+  const p=players[current];
+  if(p.mood<25)say(pick(LINES.moodLowWarn));
+  else if(p.pos>=68)say(pick(LINES.goalNear));
+  else if(isLastPlace(p)&&leaderGap(p)>=8)say(pick(LINES.lastPlace));
+  else if(assetRanks().get(p)===1&&p.money>900000&&Math.random()<0.5)say(pick(LINES.firstPlace));
+  else if(p.money<0)say(pick(LINES.broke));
+  else if(p.cpu)say(pick(LINES.cpuTurn));
+  else say(pick(LINES.turnStart));
   maybeCpuTurn();
+}
+function playerTitle(p,rank){
+  if(rank===1&&p.contributed>=80000)return"🏆 奢って勝った男";
+  if(rank===1)return"👑 資産王";
+  if(p.explosions>=3)return"💥 爆発コレクター";
+  if(p.contributed>=120000)return"💸 貢ぎ魔";
+  if(p.paidCount===0)return"🧊 一度も奢らなかった男";
+  if(p.mood>=80)return"🤝 機嫌取り名人";
+  if(p.mood<=20)return"😤 友情崩壊寸前";
+  if(p.money<0)return"📉 老後破産";
+  if(p.rank===1)return"🏃 ゴール最速";
+  return"🚶 平凡な人生";
 }
 function showResult(){
   gameOver=true;updateTurnUI();
+  document.body.classList.remove("danger");
   const sorted=[...players].sort((a,b)=>b.money-a.money);
   const medals=["🥇","🥈","🥉","4️⃣"];
+  const winner=sorted[0];
+  $("#resultchar").innerHTML=charSVG(winner.mood>=50?"happy":"normal");
+  $("#resultbubble").textContent=
+    winner.contributed>=80000?`「${winner.name}、奢りながら勝つなんて。俺のおかげだね。老後も隣にいるよ」`:
+    winner.paidCount===0?`「${winner.name}、一度も奢らなかったね。…でも老後も隣にいるから」`:
+    winner.explosions>=2?`「${winner.name}、よく爆発に耐えたね。老後もよろしく」`:
+    `「${winner.name}の勝ち！ 祝勝会は奢りで。老後もずっと隣だよ」`;
   $("#ranks").innerHTML=sorted.map((p,i)=>`
-    <div class="rankrow">
+    <div class="rankrow${i===0?" winner":""}">
       <div class="medal">${medals[i]}</div>
       <div>
         <div class="rname"><span class="dot" style="background:${p.color};display:inline-block;width:12px;height:12px;vertical-align:-1px"></span>
-          ${escapeHtml(p.name)}${p.cpu?"（CPU）":""}</div>
-        <div class="rsub">ゴール${p.rank}番目・フレネミーに貢いだ総額 ${p.contributed.toLocaleString()}円・爆発 ${p.explosions}回・最終機嫌 ${p.mood} ${moodFace(p.mood)}</div>
+          ${escapeHtml(p.name)}${p.cpu?"（CPU）":""}<span class="title-tag">${playerTitle(p,i+1)}</span></div>
+        <div class="rsub">ゴール${p.rank}番目・貢いだ総額 ${p.contributed.toLocaleString()}円（${p.paidCount}回）・無視 ${p.ignored}回・爆発 ${p.explosions}回・最終機嫌 ${p.mood} ${moodFace(p.mood)}</div>
       </div>
       <div class="rmoney${p.money<0?" minus":""}">${fmt(p.money)}</div>
     </div>`).join("");
   $("#game").style.display="none";
   $("#result").style.display="block";
   window.scrollTo(0,0);
+  confetti(110);
 }
 
 /* test hooks (also handy for debugging) */
@@ -668,6 +1281,10 @@ window.__sugoroku={
     cpuFlags.forEach((c,i)=>setupState[i].cpu=!!c);
     startGame();
   },
+  debugBeg(){const p=players[current];if(p)return begEvent(p,pick(BEG_EXTRA),12000)},
+  debugExplosion(){const p=players[current];if(p)return explosion(p)},
+  setMood(v){const p=players[current];if(p){p.mood=clamp(v,0,100);stageMoodKey=null;render()}},
+  setPos(v){const p=players[current];if(p){p.pos=clamp(v,0,GOAL);render()}},
 };
 </script>
 </body>
