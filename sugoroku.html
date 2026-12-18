@@ -74,8 +74,23 @@
     text-shadow:0 2px 2px rgba(90,40,0,.5)}
   .bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #8a3d00}
   .bigbtn:disabled{opacity:.45;transform:none}
-  .rules{font-size:12.5px;line-height:1.8;color:#5c3d00;margin-top:12px}
+  .rules{font-size:12.5px;line-height:1.75;color:#5c3d00;margin-top:12px}
   .rules b{color:#3a2403}
+  .rules details{margin-top:4px}
+  .rules summary{cursor:pointer;font-weight:900;color:#6b4a00;padding:2px 0}
+  /* setup screen fits one screen even with 4 players */
+  #setup{padding:12px}
+  #setup h2{margin-bottom:6px;font-size:15px}
+  #setup .setup-hero{margin-bottom:4px}
+  #setup .setup-hero .char{width:64px}
+  #setup .bubble{font-size:12.5px;padding:7px 10px}
+  #setup .seg{margin-bottom:6px}
+  #setup .seg button{padding:8px 0}
+  #setup .prow{padding:5px 0}
+  #setup .prow input{padding:7px 10px}
+  #setup .toggle button{padding:7px 12px}
+  #setup .bigbtn{margin-top:10px;padding:13px;font-size:19px}
+  #setup .rules{margin-top:8px;line-height:1.65}
 
   /* ---------- game layout ---------- */
   #game{display:none;flex-direction:column;flex:1;min-height:0;gap:4px}
@@ -466,9 +481,21 @@
     #log div{font-size:11px}
     .panel{padding:10px}.setup-hero .char{width:62px}.setup-hero{margin-bottom:4px}
     .prow{padding:5px 0}.bigbtn{padding:12px;margin-top:10px}
+    #setup{padding:9px}
+    #setup h2{margin-bottom:4px;font-size:13.5px}
+    #setup .setup-hero{margin-bottom:2px}
+    #setup .setup-hero .char{width:48px}
+    #setup .bubble{font-size:11.5px;padding:5px 9px}
+    #setup .seg{margin-bottom:5px}
+    #setup .seg button{padding:6px 0;font-size:14px}
+    #setup .prow{padding:3.5px 0}
+    #setup .prow input{padding:5.5px 9px}
+    #setup .toggle button{padding:5.5px 10px}
+    #setup .bigbtn{margin-top:8px;padding:10px;font-size:17px}
     .result-hero .char{width:60px}.rankcard{padding:9px 10px;margin-bottom:8px}
     .ranktotal .tvalue{font-size:21px}.stat .svalue{font-size:13px}
     .rules{font-size:11.5px;line-height:1.65;margin-top:8px}
+    #setup .rules{font-size:11px;line-height:1.55;margin-top:6px}
     .seg button{padding:8px 0}
     #dice{width:56px;border-radius:14px}
     #dice .pips{grid-template-columns:repeat(3,9px);grid-template-rows:repeat(3,9px)}
@@ -508,10 +535,16 @@
     <button class="bigbtn" id="startbtn">🎲 人生スタート</button>
     <div class="rules">
       <b>遊び方</b><br>
-      ・サイコロを振って、選んだ長さの盤面のゴール（老後）を目指す。<b>全てのマスで何か起きる</b>。最初に<b>職業ルーレット</b>を回して職業が決まり、給料日マスは通り過ぎても給料をもらえ、🔀<b>分岐</b>では近道か安全な道を選べる。🛑節目マスは必ず止まる。<br>
-      ・🏠家・🛍️資産・📈株を買えて、🛡️保険にも入れる。💍結婚・👶子どもで家族が増え、ゴールで<b>清算</b>（資産売却・借金返済・子どもボーナス・順位賞金）して<b>総資産が一番多い人</b>の勝ち。お金が足りないと<b>約束手形（借金）</b>になる（自分の番に🧾ボタンで元金だけ途中返済できる）。家は現金で買えて（保有は1つまで）、ゴール清算時に購入額の2倍で売れる。🛍️お土産（資産）は清算時に1.5倍で売れる。📈株価変動マスでは全員の株価が0.5倍／1.5倍／3倍のいずれかになり、株はゴール清算時にその時の株価の1.5倍で売れる（1回に30株まで買える）。お金は1万円単位。⬆️<b>出世マスは全員必ず止まり、ルーレットで出世・そのまま・転職・失業</b>が決まる。<b>ゴール直前の10マスは大変動ゾーン</b>。💰<b>大儲け</b>（総資産+30〜45%）・💸<b>大損失</b>（総資産−22〜32%）・🎡<b>大変動ルーレット</b>（+50%〜−30%、フレネミーの機嫌が良いと良い目が出やすい）が並ぶ逆転ゾーンで、止まらず通り過ぎることもある。止まるとフレネミーがカットインしてくる。<br>
-      ・各プレイヤーの隣には<b>金欠フレネミー</b>がついてくる。<b>機嫌は無視したり不機嫌マスを踏んだりすると悪くなる</b>。お金をもらうイベントでは<b>7割くらいの確率で、もらった額の1割前後をたかられる</b>（機嫌がいいと調子に乗って多めにねだる）。職業ごとに給料と特典が違う。<b>払って機嫌を回復</b>するか、<b>無視</b>するか。<br>
-      ・無視し続けると機嫌が底をつき、ほぼ確実に<b>爆発</b>して大金を失う。逆に連続で奢る「奢りコンボ」や🌟フレネミーご機嫌マスで機嫌100にすると<b>👑スーパーフレネミー</b>になり、他プレイヤーの中で資産トップの相手から総資産の10%を奪ってきてくれる（半分は自分のもの。機嫌がイベントで100未満に戻るまで続く）。見極めが大事。
+      ・サイコロを振ってゴールを目指し、清算後の<b>総資産が一番多い人</b>の勝ち。全てのマスで何か起きる。<br>
+      ・お金をもらうと約7割で金欠フレネミーにたかられる。<b>払って機嫌を取るか、無視するか</b>が鍵。<br>
+      ・無視し続けると<b>爆発</b>して大損。機嫌100で<b>👑スーパーフレネミー</b>になり、資産トップから金を奪ってくる。
+      <details>
+        <summary>くわしいルール</summary>
+        最初に職業ルーレットで職業が決まる。給料日マスは通り過ぎても給料がもらえ、🔀分岐では近道か安全な道を選べる。🛑節目・⬆️出世マスは全員必ず止まる（出世はルーレットで出世・そのまま・転職・失業）。<br>
+        🏠家は現金購入・保有1つまで・清算で2倍。🛍️お土産は清算で1.5倍。📈株価変動マスで全員の株価が0.5／1.5／3倍になり、株は清算で株価の1.5倍（1回30株まで）。🛡️保険、💍結婚・👶子ども（ご祝儀あり）もある。現金が足りないと約束手形（借金）になり、自分の番に🧾ボタンで元金だけ途中返済できる。お金は1万円単位。<br>
+        ゴール直前の10マスは大変動ゾーン。💰大儲け（+30〜45%）・💸大損失（−22〜32%）・🎡大変動ルーレット（+50%〜−30%）が並ぶ逆転ゾーンで、通り過ぎることもある。<br>
+        たかりはもらった額の1割前後（機嫌がいいと多めにねだる）。連続で奢る「奢りコンボ」や🌟ご機嫌マスで機嫌100にするとスーパーフレネミー化し、資産トップの総資産の10%を奪う（半分は自分のもの。機嫌が100未満に戻るまで続く）。
+      </details>
     </div>
   </section>
 
@@ -2007,14 +2040,17 @@ async function takeTurnInner(myTurn){
     await sleep(650);
     await moveSteps(p,2);
   }
-  // overtake / same-cell drama
+  // overtake / same-cell drama. No scuffle on stop cells: everyone
+  // must stop there, so meeting there is not a mood penalty.
   const passed=players.some(x=>x!==p&&posBefore<x.pos&&p.pos>x.pos);
-  const sameCell=players.some(x=>x!==p&&!x.finished&&x.node===p.node&&p.pos>0&&p.pos<GOAL);
+  const sameCell=!cellOf(p).stop&&
+    players.some(x=>x!==p&&!x.finished&&x.node===p.node&&p.pos>0&&p.pos<GOAL);
   if(passed)say(pick(LINES.overtake));
   else if(sameCell)say(pick(LINES.sameCell));
   await resolveCell(p);
   await ensureSolvent(p);
-  if(sameCell&&p.pos<GOAL){
+  // re-check the final cell (a move event may have shifted the player)
+  if(p.pos>0&&p.pos<GOAL&&!cellOf(p).stop){
     const others=players.filter(x=>x!==p&&!x.finished&&x.node===p.node);
     if(others.length){
       changeMood(p,-5,"フレネミー同士の小競り合い");
