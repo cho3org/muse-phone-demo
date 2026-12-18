@@ -27,7 +27,7 @@
     35%{transform:translate(6px,-4px) rotate(.6deg)}55%{transform:translate(-5px,-2px)}
     75%{transform:translate(4px,3px) rotate(-.4deg)}}
   button{font:inherit;cursor:pointer;border:none;color:inherit}
-  #app{max-width:540px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
+  #app{max-width:540px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;
     padding:max(7px,env(safe-area-inset-top)) 9px max(9px,env(safe-area-inset-bottom))}
 
   /* ---------- header ---------- */
@@ -79,7 +79,8 @@
   .rules details{margin-top:4px}
   .rules summary{cursor:pointer;font-weight:900;color:#6b4a00;padding:2px 0}
   /* setup screen fits one screen even with 4 players */
-  #setup{padding:12px}
+  #setup{padding:12px;overflow-y:auto;min-height:0}
+  #result{overflow-y:auto;min-height:0}
   #setup h2{margin-bottom:6px;font-size:15px}
   #setup .setup-hero{margin-bottom:4px}
   #setup .setup-hero .char{width:64px}
@@ -156,60 +157,70 @@
   #stagebubble .who{font-size:10.5px;font-weight:900;color:#b07d00;letter-spacing:.06em}
   #stageline{font-size:14.5px}
 
-  /* board */
+  /* board: flat map, camera follows current player, drag to scroll */
   #boardwrap{position:relative;border:3px solid #8a5a00;border-radius:18px;padding:6px;
-    background:
-      radial-gradient(circle at 20% 12%,rgba(255,233,138,.28),transparent 42%),
-      linear-gradient(160deg,#8a5a00,#6b4200 55%,#543300);
+    display:flex;flex-direction:column;flex:1;min-height:238px;
+    background:linear-gradient(160deg,#8a5a00,#6b4200 55%,#543300);
     box-shadow:0 8px 20px rgba(70,42,0,.5),inset 0 2px 0 rgba(255,233,138,.65),inset 0 -8px 16px rgba(0,0,0,.35)}
-  #boardhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 2px 4px;
-    color:#ffeec0;font-size:11.5px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap}
-  #boardhint{font-size:9.5px;opacity:.85}
-  /* zoom view: current player centred, large tiles, swipe to look around (Momotetsu-style camera) */
-  #boardscroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-    border-radius:12px;background:rgba(0,0,0,.22);box-shadow:inset 0 2px 8px rgba(0,0,0,.5)}
+  #boardhead{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 2px 4px;
+    color:#ffeec0;font-size:11px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden}
+  #boardhead span{overflow:hidden;text-overflow:ellipsis}
+  #boardscroll{position:relative;flex:1;min-height:196px;overflow:auto;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;cursor:grab;border-radius:12px;
+    background:#bfe3a8;box-shadow:inset 0 2px 8px rgba(0,0,0,.45)}
+  #boardscroll:active{cursor:grabbing}
   #boardscroll::-webkit-scrollbar{display:none}
-  #board{display:grid;grid-template-rows:62px 40px;gap:5px;padding:8px 6px;width:max-content;align-items:stretch}
-  #board .cell{width:52px;height:auto;aspect-ratio:auto;flex-direction:column;gap:1px;font-size:21px}
-  #board .cell.branchcell{background:linear-gradient(180deg,#ffd9a8,#f07d12);border:2px dashed #8a3d00;font-size:16px;z-index:2}
-  #board .branchtrack{grid-row:2;border:2px dashed rgba(255,176,58,.75);border-radius:12px;
-    background:repeating-linear-gradient(45deg,rgba(240,125,18,.28) 0 10px,rgba(255,176,58,.14) 10px 20px);
-    color:#ffeec0;font-size:10px;font-weight:900;padding:2px 8px;align-self:stretch;z-index:1}
-  #board .cell.forkcell .clabel,#board .cell.joincell .clabel{visibility:hidden}
-  #board .cell.branchcell .clabel{color:#6b2d00}
-  #board .cell.forkcell::after{content:"⚡近道↘";position:absolute;bottom:13px;left:50%;transform:translateX(-50%);
-    font-size:8px;font-weight:900;color:#fff;background:#c95a00;border-radius:6px;padding:0 4px;white-space:nowrap;z-index:4}
-  #board .cell.joincell::after{content:"↗合流";position:absolute;bottom:13px;left:50%;transform:translateX(-50%);
-    font-size:8px;font-weight:900;color:#fff;background:#2a7ab8;border-radius:6px;padding:0 4px;white-space:nowrap;z-index:4}
-  #board .cell .num{position:static;font-size:9px}
-  #board .cell .clabel{font-size:8.5px;font-weight:900;color:#7a5200;line-height:1}
-  #board .cell .ic{transform:none}
-  #board .cell.start{font-size:10px}
-  #board .cell.goal{font-size:24px}
-  /* minimap: whole 80-square route + player positions at a glance */
-  #minimap{position:relative;height:30px;margin-top:5px;border-radius:8px;overflow:hidden;
-    background:rgba(0,0,0,.35);border:1.5px solid rgba(255,233,138,.55)}
-  #minimap .seg{position:absolute;top:0;height:56%}
-  #minimap .branchseg{position:absolute;bottom:0;height:40%;background:repeating-linear-gradient(45deg,#f07d12 0 6px,#ffb03a 6px 12px);
-    border-top:1.5px dashed rgba(255,255,255,.8)}
-  #minimap .branchlabel{position:absolute;bottom:0;font-size:8px;font-weight:900;color:#fff;
-    text-shadow:0 1px 2px rgba(0,0,0,.8);transform:translateX(-50%);z-index:1;white-space:nowrap}
-  #minimap .mpawn{position:absolute;top:28%;width:13px;height:13px;border-radius:50%;
-    transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.7);z-index:2}
-  #minimap .mpawn.active{width:16px;height:16px;z-index:3}
-  .cell{aspect-ratio:1.62;min-width:0;overflow:hidden;border-radius:8px;position:relative;
+  #board{position:relative}
+  #board svg.mapbg{position:absolute;left:0;top:0;pointer-events:none}
+  #board .cell{position:absolute;width:42px;height:42px;aspect-ratio:auto;flex-direction:column;gap:0;
+    font-size:19px;border-radius:11px;transform:translate(-50%,-50%);z-index:3}
+  #board .cell .num{position:absolute;top:1px;left:4px;font-size:8.5px}
+  #board .cell .clabel{font-size:7.5px;font-weight:900;color:#7a5200;line-height:1;white-space:nowrap}
+  #board .cell .ic{transform:none;line-height:1.05}
+  #board .cell.start{font-size:9px}
+  #board .cell.goal{width:52px;height:52px;font-size:25px}
+  #board .cell.routecell{border-width:2.5px}
+  #board .cell.here{animation:herePulse .9s ease-in-out infinite;z-index:6}
+  @keyframes herePulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.13)}}
+  .routelabel{position:absolute;transform:translate(-50%,-50%);z-index:4;pointer-events:none;
+    font-size:11px;font-weight:900;color:#fff;padding:3px 9px;border-radius:99px;white-space:nowrap;
+    border:2px solid rgba(255,255,255,.9);box-shadow:0 3px 7px rgba(0,0,0,.4);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  .arealabel{position:absolute;z-index:1;pointer-events:none;font-size:15px;font-weight:900;
+    color:rgba(58,36,3,.55);letter-spacing:.12em}
+  .terrain{position:absolute;z-index:1;pointer-events:none;font-size:21px;opacity:.55;transform:translate(-50%,-50%)}
+  .pawnlabel{position:absolute;transform:translate(-50%,-100%);z-index:7;pointer-events:none;
+    font-size:10px;font-weight:900;color:#fff;padding:1px 7px;border-radius:99px;white-space:nowrap;
+    border:1.5px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.45)}
+  /* destination banner + minimap + home button overlays */
+  #destbanner{position:absolute;left:12px;top:34px;z-index:8;pointer-events:none;max-width:56%;
+    background:linear-gradient(180deg,rgba(196,0,0,.92),rgba(150,0,0,.92));color:#fff;border:2px solid #fff3c4;
+    border-radius:11px;padding:4px 9px;font-size:11px;font-weight:900;line-height:1.45;
+    box-shadow:0 4px 10px rgba(0,0,0,.4)}
+  #destbanner small{display:block;font-size:9.5px;font-weight:800;opacity:.95}
+  #minimap{position:absolute;right:12px;top:34px;z-index:8;width:86px;height:104px;border-radius:11px;
+    overflow:hidden;background:rgba(255,251,232,.92);border:2px solid #8a5a00;
+    box-shadow:0 4px 10px rgba(0,0,0,.4)}
+  #minimap svg{width:100%;height:100%;display:block}
+  #homebtn{position:absolute;right:14px;bottom:34px;z-index:8;width:40px;height:40px;border-radius:50%;
+    font-size:19px;font-weight:900;background:linear-gradient(180deg,#fff8dc,#ffe98a);
+    border:2.5px solid #8a5a00;color:#6b4a00;box-shadow:0 3px 0 #8a5a00,0 5px 10px rgba(0,0,0,.35)}
+  #homebtn:active{transform:translateY(2px);box-shadow:0 1px 0 #8a5a00}
+  #boardpos{position:absolute;left:12px;bottom:34px;z-index:8;pointer-events:none;
+    background:rgba(46,28,0,.88);color:#ffeec0;border:1.5px solid rgba(255,233,138,.7);
+    border-radius:99px;padding:3px 10px;font-size:10.5px;font-weight:900;white-space:nowrap}
+  .cell{overflow:hidden;border-radius:8px;position:relative;
     display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;
     background:linear-gradient(180deg,#fffdf2,#ffe9ad);border:1.5px solid rgba(120,80,0,.65);
     box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(160,110,10,.45),0 2px 3px rgba(0,0,0,.35)}
   .cell .num{position:absolute;top:1px;left:3px;font-size:8px;font-weight:900;color:rgba(107,74,0,.8)}
-  .cell .ic{filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.3));transform:translateY(-2px)}
+  .cell .ic{filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.3))}
   .cell.salary{background:linear-gradient(180deg,#d8ffd2,#8fd97a)}
   .cell.expense{background:linear-gradient(180deg,#ffd9d9,#f09a9a)}
   .cell.life{background:linear-gradient(180deg,#fff0a8,#f5b921);border-color:#8a5a00;
     box-shadow:inset 0 2px 0 #fff8d6,inset 0 -3px 0 rgba(138,90,0,.7),0 0 7px rgba(255,200,60,.8)}
   .cell.moodUp{background:linear-gradient(180deg,#ffe0f0,#f49ac4)}
   .cell.moodRare{background:linear-gradient(180deg,#fff3a0,#ffc400);border:2.5px solid #fff3c4;
-    box-shadow:0 0 14px 3px rgba(255,196,0,.95),inset 0 -3px 0 rgba(138,90,0,.8);animation:herePulse 1.2s ease-in-out infinite}
+    box-shadow:0 0 14px 3px rgba(255,196,0,.95),inset 0 -3px 0 rgba(138,90,0,.8)}
   .cell.moodDown{background:linear-gradient(180deg,#ddd6ff,#a394e8)}
   .cell.small{background:linear-gradient(180deg,#fff6da,#ffd98a)}
   .cell.house{background:linear-gradient(180deg,#cdeffd,#7ec8f2);border-color:#2a6a9a}
@@ -218,8 +229,9 @@
   .cell.accident{background:linear-gradient(180deg,#ffe0cc,#f09a5a);border-color:#a04a00}
   .cell.child{background:linear-gradient(180deg,#ffe8f4,#f7b8d8);border-color:#c04a8a}
   .cell.jobChange{background:linear-gradient(180deg,#e8ffe0,#a8d97a);border-color:#4a7a1a}
-  .cell.fork{background:linear-gradient(180deg,#fff0a8,#f07d12);border:2.5px solid #fff3c4;font-size:16px;
-    box-shadow:0 0 10px 2px rgba(255,150,40,.9),inset 0 -3px 0 rgba(138,61,0,.8)}
+  .cell.fork{background:linear-gradient(180deg,#fff0a8,#f07d12);border:2.5px solid #fff3c4;
+    box-shadow:0 0 12px 3px rgba(255,150,40,.95),inset 0 -3px 0 rgba(138,61,0,.8)}
+  .cell.route{background:linear-gradient(180deg,#ffe8f4,#f7a8d8);border-color:#c04a8a}
   .cell.stop{box-shadow:inset 0 0 0 2px #c40000,inset 0 -3px 0 rgba(160,110,10,.45),0 2px 3px rgba(0,0,0,.35)}
   .cell .stopmark{position:absolute;top:-1px;right:-1px;font-size:8px;font-weight:900;color:#fff;background:#c40000;border-radius:50%;width:12px;height:12px;line-height:12px;text-align:center;z-index:4}
   .cell.asset{background:linear-gradient(180deg,#ffe3f4,#f7a8d8);border-color:#a03a7a}
@@ -232,21 +244,64 @@
   #board .cell.finaleWin .clabel{color:#14502a}
   #board .cell.finaleLose .clabel,#board .cell.finaleRoulette .clabel{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
   .cell.goal{background:linear-gradient(180deg,#fff8d6,#ffd93b 60%,#e8a93b);border:2.5px solid #fff3c4;
-    font-size:17px;box-shadow:0 0 12px 2px rgba(255,217,59,.95),inset 0 -3px 0 rgba(138,90,0,.8)}
+    box-shadow:0 0 14px 3px rgba(255,217,59,.95),inset 0 -3px 0 rgba(138,90,0,.8)}
   .cell.start{background:linear-gradient(180deg,#ffffff,#ffe98a);border:2.5px solid #8a5a00;
-    font-size:8.5px;font-weight:900;letter-spacing:-.02em}
-  .cell.here{box-shadow:0 0 0 2.5px #fff,0 0 0 5px #e64545,0 0 14px 3px rgba(230,69,69,.8);z-index:2;
-    animation:herePulse .9s ease-in-out infinite}
-  @keyframes herePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+    font-weight:900;letter-spacing:-.02em}
+  .cell.here{box-shadow:0 0 0 2.5px #fff,0 0 0 5px #e64545,0 0 16px 4px rgba(230,69,69,.85)}
   .cell.passed .ic{opacity:.45}
-  .pawns{position:absolute;bottom:1px;left:0;right:0;display:flex;justify-content:center;gap:1.5px;z-index:3}
-  .pawn{width:12px;height:12px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);
+  .pawns{position:absolute;bottom:-3px;left:0;right:0;display:flex;justify-content:center;gap:1.5px;z-index:5}
+  .pawn{width:13px;height:13px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);
     border:2px solid #fff;box-shadow:0 2px 3px rgba(0,0,0,.55),inset 0 -2px 3px rgba(0,0,0,.3)}
-  .pawn.active{animation:pawnBounce .55s ease-in-out infinite;width:14px;height:14px}
+  .pawn.active{animation:pawnBounce .55s ease-in-out infinite;width:15px;height:15px}
   @keyframes pawnBounce{0%,100%{transform:rotate(-45deg) translate(0,0)}50%{transform:rotate(-45deg) translate(-2.5px,-2.5px)}}
-  #legend{display:flex;flex-wrap:wrap;gap:2px 7px;font-size:9.5px;line-height:1.7;white-space:nowrap;padding-top:1px;font-weight:800;color:#ffeec0;
-    margin-top:6px;justify-content:center;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  #legend{display:flex;gap:2px 7px;font-size:9px;line-height:1.6;white-space:nowrap;overflow-x:auto;
+    scrollbar-width:none;padding-top:3px;font-weight:800;color:#ffeec0;justify-content:flex-start;
+    text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  #legend::-webkit-scrollbar{display:none}
+  /* compact player chips, tap for detail */
+  .pcard{cursor:pointer;padding:4px 8px 5px}
+  .pcard .pmoney{font-size:14.5px;display:inline}
+  .pcard .pdiff{font-size:9.5px;white-space:nowrap;font-weight:900;color:#b00020;margin-left:5px}
+  .pcard .pdiff.top{color:#14802a}
+  /* player detail overlay */
+  #detailoverlay{position:fixed;inset:0;background:rgba(40,24,0,.5);display:none;place-items:center;
+    padding:16px;z-index:26}
+  #detailoverlay.show{display:grid}
+  #detailcard{width:min(100%,400px);max-height:88dvh;overflow-y:auto;position:relative;
+    background:linear-gradient(180deg,#fffbe8,#ffeec0);border:3.5px solid #b8860b;border-radius:22px;
+    padding:16px 15px 13px;box-shadow:0 18px 40px rgba(0,0,0,.5);animation:cardIn .32s cubic-bezier(.2,1.5,.4,1)}
+  #detailcard h3{margin:0 0 8px;font-size:19px}
+  #detailcard .drow{display:flex;justify-content:space-between;gap:10px;padding:5px 2px;
+    border-top:1px dashed rgba(138,90,0,.4);font-size:13.5px;font-weight:700;color:#5c3d00;line-height:1.5}
+  #detailcard .drow b{text-align:right;font-variant-numeric:tabular-nums}
+  #detailclose{display:block;width:100%;margin-top:12px;padding:12px;border-radius:15px;font-weight:900;font-size:16px;
+    background:linear-gradient(180deg,#ffe98a,#e8b93b);border:2.5px solid #8a5a00;color:#4a3000;box-shadow:0 4px 0 #8a5a00}
 
+
+  /* compact game chrome so the map field gets the height */
+  body.playing header{padding:0}
+  body.playing .kicker,body.playing .sub{display:none}
+  body.playing h1{font-size:19px}
+  #players{gap:5px}
+  .pcard{padding:3px 8px 4px}
+  .pname{font-size:12.5px}
+  .pcard .pmoney{font-size:13.5px}
+  .pmeta{font-size:10px;line-height:1.35}
+  .moodbar{height:7px;margin-top:2px}
+  .moodlabel{font-size:9.5px}
+  #stage{min-height:56px}
+  #stagechar{width:56px}
+  #stageline{font-size:13.5px}
+  #legend{display:none}
+  #log{min-height:46px;padding:5px 11px}
+  #log div:first-child{font-size:13px;-webkit-line-clamp:1}
+  #destbanner{max-width:47%;font-size:10.5px;padding:3px 8px}
+  #destbanner small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #minimap{width:78px;height:96px}
+  #homebtn{bottom:12px}
+  #boardpos{bottom:12px}
+  #rollbtn{padding:11px 8px;font-size:18px}
+  #dice{width:58px}
   /* log + action */
   #log{background:linear-gradient(180deg,rgba(74,44,0,.95),rgba(46,28,0,.95));color:#ffeec0;
     border:2px solid rgba(255,217,59,.65);border-radius:13px;
@@ -464,8 +519,7 @@
     .pcard{padding:3px 8px 4px}.pmoney{font-size:14.5px}.pname{font-size:12.5px}
     .moodlabel{margin-top:0}.moodbar{height:7px}
     #stageline{font-size:13px}
-    .cell{aspect-ratio:2.15;font-size:10.5px}
-    #board{grid-template-rows:47px 31px}
+    #boardwrap{min-height:196px}#boardscroll{min-height:158px}
     #stage{min-height:46px}#stagechar{width:44px}
     #debtbtn{padding:6px;font-size:12.5px}
     #stage{min-height:54px}#stagechar{width:50px}
@@ -540,7 +594,7 @@
       ・無視し続けると<b>爆発</b>して大損。機嫌100で<b>👑スーパーフレネミー</b>になり、資産トップから金を奪ってくる。
       <details>
         <summary>くわしいルール</summary>
-        最初に職業ルーレットで職業が決まる。給料日マスは通り過ぎても給料がもらえ、🔀分岐では近道か安全な道を選べる。🛑節目・⬆️出世マスは全員必ず止まる（出世はルーレットで出世・そのまま・転職・失業）。<br>
+        最初に職業ルーレットで職業が決まる。給料日マスは通り過ぎても給料がもらえ、🔀分岐では💰お金・✚安全・😊フレネミー・♥人生の4ルートから選べる（長さと効果が違う）。🛑節目・⬆️出世マスは全員必ず止まる（出世はルーレットで出世・そのまま・転職・失業）。<br>
         🏠家は現金購入・保有1つまで・清算で2倍。🛍️お土産は清算で1.5倍。📈株価変動マスで全員の株価が0.5／1.5／3倍になり、株は清算で株価の1.5倍（1回30株まで）。🛡️保険、💍結婚・👶子ども（ご祝儀あり）もある。現金が足りないと約束手形（借金）になり、自分の番に🧾ボタンで元金だけ途中返済できる。お金は1万円単位。<br>
         ゴール直前の10マスは大変動ゾーン。💰大儲け（+30〜45%）・💸大損失（−22〜32%）・🎡大変動ルーレット（+50%〜−30%）が並ぶ逆転ゾーンで、通り過ぎることもある。<br>
         たかりはもらった額の1割前後（機嫌がいいと多めにねだる）。連続で奢る「奢りコンボ」や🌟ご機嫌マスで機嫌100にするとスーパーフレネミー化し、資産トップの総資産の10%を奪う（半分は自分のもの。機嫌が100未満に戻るまで続く）。
@@ -559,12 +613,17 @@
       </div>
     </div>
     <div id="boardwrap">
-      <div id="boardhead"><span id="poslabel">📍 スタート</span><span id="stocklabel">📈株価8万円</span></div>
+      <div id="boardhead"><span id="poslabel">📍 スタート</span><span id="turninfo"></span><span id="stocklabel">📈株価8万円</span></div>
       <div id="boardscroll"><div id="board"></div></div>
+      <div id="destbanner">🏁 目的地 ゴール<small></small></div>
       <div id="minimap" aria-label="全体マップ"></div>
-        <div id="legend">
-        <span>💰給料日</span><span>⭐人生🛑</span><span>🏠家</span><span>🛍️資産</span><span>📈株価変動</span><span>🛡️保険</span>
-        <span>💥事故</span><span>⬆️出世🛑</span><span>👶子ども</span><span>🔀分岐</span><span>😊機嫌↑</span><span>😤機嫌↓</span><span>🌟ご機嫌</span><span>💰大儲け</span><span>💸大損失</span><span>🎡大変動ルーレット</span><span>🏁老後</span>
+      <div id="boardpos"></div>
+      <button id="homebtn" title="現在地へ戻る" aria-label="現在地へ戻る">◎</button>
+      <div id="legend">
+        <span>💰給料日</span><span>⭐人生🛑</span><span>🏠家</span><span>🛍️お土産</span><span>📈株価変動</span><span>🛡️保険</span>
+        <span>💥事故</span><span>⬆️出世🛑</span><span>👶子ども</span><span>🔀分岐</span><span>💰お金ルート</span><span>✚安全ルート</span>
+        <span>😊フレネミールート</span><span>♥人生ルート</span><span>😊機嫌↑</span><span>😤機嫌↓</span><span>🌟ご機嫌</span>
+        <span>💰大儲け</span><span>💸大損失</span><span>🎡大変動</span><span>🏁老後</span>
       </div>
     </div>
     <div id="log"></div>
@@ -589,6 +648,7 @@
   </section>
 </div>
 
+<div id="detailoverlay"><div id="detailcard"><h3 id="detailtitle"></h3><div id="detailbody"></div><button id="detailclose">閉じる</button></div></div>
 <div id="moodpops"></div>
 <div id="boomfx"><div class="boom-inner"><div class="boom-face" id="boomface"></div><div class="boom-title">💥 爆発！</div><div class="boom-line" id="boomline"></div></div></div>
 <div id="cutin"><div class="cutin-band"><div class="cutin-face" id="cutinface"></div><div class="cutin-text"><div class="cutin-title" id="cutintitle"></div><div class="cutin-line" id="cutinline"></div></div></div></div>
@@ -1213,37 +1273,37 @@ function finaleAmount(p,pct){
   }
   return 0;
 }
-/* ---------- branch (risky shortcut) routes ---------- */
-/* ---------- branch (risky shortcut) routes ---------- */
-const BRANCH_EVENTS={
-  A:[
-    {icon:"🎰",title:"近道で大博打",text:"近道の裏路地で一発勝負に勝った！",amount:900000,mood:-4},
-    {icon:"💥",title:"近道で事故",text:"狭い近道で事故に遭った。修理と治療で大出費。",amount:-300000,mood:-6,accident:"auto"},
-    {icon:"💎",title:"近道でお宝発見",text:"誰も知らない近道でお宝を見つけた。",amount:1000000,mood:-7},
-    {icon:"🌋",title:"近道で大損",text:"近道の投資話に乗って大損した。",amount:-400000,mood:-7},
-    {icon:"🏆",title:"近道で大成功",text:"近道の先で大きな仕事を掴んだ！",amount:1100000,mood:-8},
-    {icon:"💰",title:"近道で給料日",text:"近道の先で給料が振り込まれた。",amount:0,mood:-4,salary:true},
-    {icon:"🎁",title:"近道のご褒美",text:"近道を抜けた先で臨時収入。",amount:800000,mood:-3},
-    {icon:"🧾",title:"近道で税務調査",text:"近道の稼ぎに税務調査が入った。追徴課税で大出費。",amount:-100000,mood:-6},
-    {icon:"💎",title:"近道でお宝発見",text:"誰も知らない近道でお宝を見つけた。",amount:1000000,mood:-6},
-    {icon:"💸",title:"近道で詐欺被害",text:"うまい話に乗って大金を失った。",amount:-500000,mood:-7},
-    {icon:"🎰",title:"近道でジャックポット",text:"近道のカジノで大当たり！",amount:1200000,mood:-5},
-    {icon:"😤",title:"近道で大喧嘩",text:"疲れが溜まってフレネミーと大喧嘩。",amount:-200000,mood:-14},
-  ],
-  B:[
-    {icon:"📈",title:"近道で株が大当たり",text:"近道の情報で株が跳ねた！",amount:1100000,mood:-4},
-    {icon:"🔥",title:"近道で火事",text:"近道の宿で火事に遭い、荷物が燃えた。",amount:-400000,mood:-5,accident:"fire"},
-    {icon:"👑",title:"近道で大出世",text:"近道の先でヘッドハンティングされた！",amount:1200000,mood:-7},
-    {icon:"💸",title:"近道で詐欺被害",text:"うまい話に乗って大金を失った。",amount:-500000,mood:-6},
-    {icon:"🎰",title:"近道でジャックポット",text:"近道のカジノで大当たり！",amount:1300000,mood:-5},
-    {icon:"💰",title:"近道で給料日",text:"近道の先で給料が振り込まれた。",amount:0,mood:-4,salary:true},
-    {icon:"💰",title:"近道の出口で臨時収入",text:"近道を抜けて臨時収入を得た。",amount:600000,mood:-2},
-    {icon:"🏆",title:"近道で大成功",text:"近道の先で大きな仕事を掴んだ！",amount:1100000,mood:-7},
-    {icon:"🌋",title:"近道で大損",text:"近道の投資話に乗って大損した。",amount:-600000,mood:-6},
-    {icon:"🎁",title:"近道のご褒美",text:"近道を抜けた先で臨時収入。",amount:700000,mood:-3},
-    {icon:"🧾",title:"近道で税務調査",text:"近道の稼ぎに税務調査が入った。追徴課税で大出費。",amount:-300000,mood:-6},
-  ],
+/* ---------- branch routes: 4 ways at each fork ----------
+   safe = the main road (salary / house / life stops, stable).
+   money = longer detour, salary/stock/asset chances but expense/accident risk.
+   frenemy = shorter, mood rises but money leaks out on treats.
+   life = marriage/children/career chances concentrated. */
+const ROUTES={
+  safe:{icon:"✚",name:"安全ルート",color:"#2ea86a",offset:0,
+    desc:"本線。給料日・家・人生の節目を通る安定ルート"},
+  money:{icon:"💰",name:"お金ルート",color:"#e8a93b",offset:118,
+    desc:"遠回り。給料・株・お土産のチャンス多め、出費と事故も多め"},
+  frenemy:{icon:"😊",name:"フレネミールート",color:"#f04a7a",offset:-118,
+    desc:"近回り。機嫌は上がるが、奢りで金が減る"},
+  life:{icon:"♥",name:"人生ルート",color:"#8e44ad",offset:-62,
+    desc:"結婚・子ども・出世のチャンスが集中"},
 };
+const ROUTE_KEYS=["money","safe","frenemy","life"];
+const FRENEMY_ROUTE_EVENTS=[
+  {icon:"🍜",title:"一緒にラーメン",text:"フレネミーとラーメンを食べた。奢ったけど、なんだか楽しかった。",amount:-30000,mood:12},
+  {icon:"🎮",title:"ゲームで遊んだ",text:"フレネミーとゲームで盛り上がった。ソフト代はこっち持ち。",amount:-45000,mood:14},
+  {icon:"🍻",title:"飲みに行った",text:"フレネミーと飲みに行った。会計はもちろんこっち。でも機嫌は最高。",amount:-60000,mood:16},
+  {icon:"🎁",title:"誕生日プレゼント",text:"フレネミーの誕生日にプレゼントを買った。泣いて喜んでいた。",amount:-50000,mood:18},
+  {icon:"🚗",title:"ドライブ",text:"フレネミーとドライブ。ガソリン代と高速代はこっち持ち。",amount:-40000,mood:12},
+  {icon:"🍰",title:"ケーキを奢った",text:"フレネミーにケーキを奢った。甘いもので機嫌が直った。",amount:-25000,mood:10},
+  {icon:"🎤",title:"カラオケ",text:"フレネミーとカラオケで熱唱。料金はこっち持ち。",amount:-35000,mood:13},
+  {icon:"♨️",title:"温泉旅行",text:"フレネミーと温泉へ。宿代はこっち持ちだが、機嫌は絶好調。",amount:-90000,mood:20},
+  {icon:"🍣",title:"寿司を奢った",text:"フレネミーに寿司を奢った。回らない寿司に感動していた。",amount:-75000,mood:17},
+  {icon:"🎬",title:"映画に行った",text:"フレネミーと映画を見た。ポップコーン代までこっち持ち。",amount:-30000,mood:11},
+];
+/* cell-type patterns for the money / life routes (existing event types) */
+const MONEY_PATTERN=["salary","stock","expense","asset","salary","accident","small","house","expense","stock","salary","asset","accident","small"];
+const LIFE_PATTERN=["child","salary","jobChange","asset","career","salary","child","salary","house","jobChange"];
 /* ---------- board layouts per length (40 / 80 / 120) ----------
    Stop cells (life milestones + career) are spaced at least 3 apart on
    every length, so two stop cells never come consecutively. Branch
@@ -1270,7 +1330,7 @@ const BASE_CELLS={
 };
 const CELL_PHASE={house:.35,asset:.2,insurance:.15,stock:.25,accident:.3,child:.45,
   jobChange:.5,moodRare:.3,salary:.1,moodUp:.18,moodDown:.55,expense:.65};
-let FORKS=[26,54],BRANCH_JOIN={A:41,B:68},BRANCH_ACTIVE={A:[],B:[]};
+let FORKS=[26,54],FORK_JOIN=[41,68],ROUTE_CELLS={}; // ROUTE_CELLS[forkPos][routeKey]=[cells]
 let BOARD=[],NODES={};
 function buildBoard(){
   const L=LAYOUTS[GOAL];
@@ -1314,34 +1374,83 @@ function buildBoard(){
   }
   return cells;
 }
-function branchSubset(key){
-  const pool=BRANCH_EVENTS[key];
-  const count=key==="A"?GOAL/10:Math.round(GOAL*0.0875);
-  if(count>=pool.length)return pool.slice(0,count);
-  // 40-board: pick a subset whose total is near zero (not a trap, not a jackpot)
-  const idx=key==="A"?[0,2,4,7]:[0,2,3,6];
-  return idx.map(i=>pool[i]);
+function routeLength(routeKey,fork,join){
+  const L=join-fork; // safe route steps
+  if(routeKey==="safe")return L;
+  if(routeKey==="money")return L+2;
+  if(routeKey==="frenemy")return Math.max(5,L-4);
+  return L-1; // life
 }
 function rebuildBoard(){
   const L=LAYOUTS[GOAL];
-  FORKS=L.forks;BRANCH_JOIN={A:L.joins[0],B:L.joins[1]};
-  BOARD=buildBoard();NODES={};
+  FORKS=L.forks;FORK_JOIN=L.joins;
+  BOARD=buildBoard();NODES={};ROUTE_CELLS={};
   BOARD.forEach(c=>NODES[c.id]=c);
-  for(const key of ["A","B"]){
-    const fork=key==="A"?FORKS[0]:FORKS[1], join=BRANCH_JOIN[key];
-    const evs=branchSubset(key);
-    for(let i=evs.length-1;i>0;i--){const j=Math.floor(rnd01()*(i+1));[evs[i],evs[j]]=[evs[j],evs[i]]}
-    BRANCH_ACTIVE[key]=evs;
-    evs.forEach((ev,idx)=>{
-      const id=key+(idx+1);
-      NODES[id]={id,prog:Math.round(fork+(join-fork)*(idx+1)/(evs.length+1)),
-        type:"branch",branch:key,idx,event:ev,stop:false};
-    });
+  FORKS.forEach((fork,forkIdx)=>{
+    const join=FORK_JOIN[forkIdx];
+    ROUTE_CELLS[fork]={};
+    for(const routeKey of ["money","frenemy","life"]){
+      const steps=routeLength(routeKey,fork,join), n=steps-1, cells=[];
+      for(let idx=0;idx<n;idx++){
+        const id=`r${forkIdx}${routeKey}${idx+1}`;
+        const prog=Math.round(fork+(join-fork)*(idx+1)/(n+1));
+        let cell;
+        if(routeKey==="frenemy"&&(idx===2||idx===n-3)){
+          cell={id,prog,pos:prog,type:"salary",route:routeKey,forkPos:fork,joinPos:join,idx,stop:false};
+        }else if(routeKey==="frenemy"&&idx===Math.floor(n/2)){
+          cell={id,prog,pos:prog,type:"asset",route:routeKey,forkPos:fork,joinPos:join,idx,stop:false};
+        }else if(routeKey==="frenemy"){
+          const ev=FRENEMY_ROUTE_EVENTS[(idx+forkIdx*3)%FRENEMY_ROUTE_EVENTS.length];
+          cell={id,prog,pos:prog,type:"route",route:routeKey,forkPos:fork,joinPos:join,idx,event:ev,stop:false};
+        }else{
+          const pattern=routeKey==="money"?MONEY_PATTERN:LIFE_PATTERN;
+          let type=pattern[(idx+forkIdx*2)%pattern.length];
+          // one marriage / childbirth life cell on the life route
+          if(routeKey==="life"&&idx===Math.floor(n/2))type="life";
+          cell={id,prog,pos:prog,type,route:routeKey,forkPos:fork,joinPos:join,idx,
+            stop:type==="career"||type==="life"};
+          if(type==="small")cell.event=SMALL_EVENTS[(idx*3+forkIdx)%SMALL_EVENTS.length];
+          if(type==="life"){cell.lifeKey=forkIdx===0?24:40;cell.event=LIFE_EVENTS[cell.lifeKey]}
+        }
+        cells.push(cell);NODES[id]=cell;
+      }
+      ROUTE_CELLS[fork][routeKey]=cells;
+    }
+  });
+  computeLayout();
+}
+/* ---------- flat-map geometry ---------- */
+const WORLD_W=780,CELL_DY=46;
+let WORLD_H=0;
+function mainCoord(pos){
+  return {x:390+Math.sin(pos*0.42)*135+Math.sin(pos*0.13+1.2)*35,
+          y:96+(GOAL-pos)*CELL_DY};
+}
+function areaOf(prog){
+  return prog<GOAL/3?{name:"🌾 田舎エリア",color:"#cdeeb4"}
+    :prog<GOAL*2/3?{name:"🏙️ 都会エリア",color:"#d8dde8"}
+    :{name:"🌅 老後エリア",color:"#e6d4f2"};
+}
+function computeLayout(){
+  WORLD_H=96+GOAL*CELL_DY+96;
+  BOARD.forEach(c=>{const q=mainCoord(c.pos);c.x=q.x;c.y=q.y});
+  for(const fork of FORKS){
+    const join=BOARD[FORK_JOIN[FORKS.indexOf(fork)]];
+    const a=BOARD[fork],b=join;
+    for(const routeKey of ["money","frenemy","life"]){
+      const cells=ROUTE_CELLS[fork][routeKey],off=ROUTES[routeKey].offset;
+      cells.forEach((c,idx)=>{
+        const t=(idx+1)/(cells.length+1);
+        const base=mainCoord(fork+(FORK_JOIN[FORKS.indexOf(fork)]-fork)*t);
+        c.x=base.x+Math.sin(Math.PI*t)*off;
+        c.y=base.y;
+      });
+    }
   }
 }
 rebuildBoard();
 const cellOf=p=>NODES[p.node||("m"+p.pos)];
-let stockPrice=80000;
+let stockPrice=80000,stockTrend=0;
 
 /* ---------- state ---------- */
 let players=[],current=0,busy=false,gameOver=false,finishCount=0;
@@ -1462,21 +1571,25 @@ function assetRanks(){
 function renderPlayers(){
   const wrap=$("#players");wrap.innerHTML="";
   const ranks=assetRanks();
+  const topTotal=Math.max(...players.map(totalAssets));
   players.forEach((p,i)=>{
     const d=document.createElement("div");
     d.className="pcard"+(i===current&&!gameOver?" turn":"")+(p.finished?" done":"");
     d.style.setProperty("--pc",p.color);
+    d.title="タップで詳細";
     const total=totalAssets(p);
     const delta=total-(prevMoney[i]??total);
     const rank=ranks.get(p);
+    const icons=[p.house?"🏠":"",p.assets.length?`🛍️×${p.assets.length}`:"",
+      p.stocks?`📈×${p.stocks}`:"",p.insurance&&(p.insurance.fire||p.insurance.auto)?"🛡️":"",
+      p.spouse?"💍":"",p.children?`👶×${p.children}`:"",p.debt?"🧾":""].filter(Boolean).join(" ");
     d.innerHTML=`
       <div class="pname"><span class="dot" style="background:${p.color}"></span>${escapeHtml(p.name)}
         <span class="ptag">${p.cpu?"CPU":"人間"}</span>
         ${rank===1&&players.length>1?'<span class="ptag crown">👑資産1位</span>':`<span class="ptag">資産${rank}位</span>`}
         ${p.finished?'<span class="ptag">🏁'+p.rank+'着</span>':""}${p.skip?'<span class="ptag">💤休み</span>':""}</div>
-      <div class="pmoney${total<0?" neg":""}">総資産 ${fmt(total)}</div>
-      <div class="pmeta">${p.job?`${p.job.icon}${p.job.name} 月給${Math.round(p.job.salary[0]/10000)}〜${Math.round(p.job.salary[1]/10000)}万`:""}${p.spouse?"💍":""}${p.children?`👶×${p.children}`:""}${p.insurance&&(p.insurance.fire||p.insurance.auto)?`🛡️${p.insurance.fire?"火":""}${p.insurance.auto?"車":""}`:""}</div>
-      <div class="pmeta">現金${fmtMan(p.money)}${assetValue(p)?`｜🛍️${fmtMan(assetValue(p))}`:""}${p.stocks?`｜📈${p.stocks}株${fmtMan(stockValue(p))}`:""}${p.house?`｜🏠${p.house.name}`:""}${p.debt?`｜🧾−${fmtMan(p.debt)}`:""}</div>
+      <div><span class="pmoney${total<0?" neg":""}">総資産 ${fmt(total)}</span><span class="pdiff${rank===1?" top":""}">${rank===1?"👑トップ":"1位と −"+fmtMan(topTotal-total)}</span></div>
+      <div class="pmeta">${p.job?`${p.job.icon}${p.job.name} 月給${Math.round(p.job.salary[0]/10000)}〜${Math.round(p.job.salary[1]/10000)}万`:""}｜📍${p.pos}マス${icons?"｜"+icons:""}</div>
       <div class="moodbar${p.mood<25?" low":""}"><div class="moodfill" data-mood="${p.mood}" style="width:${prevMood[i]??p.mood}%;background:${moodColor(p.mood)}"></div></div>
       <div class="moodlabel"><span>機嫌 ${moodFace(p.mood)} ${moodWord(p.mood)}</span><span>${p.mood}</span></div>`;
     if(delta!==0&&prevMoney.length){
@@ -1486,6 +1599,7 @@ function renderPlayers(){
       f.textContent=(delta>0?"+":"−")+fmtMan(Math.abs(delta));
       d.appendChild(f);
     }
+    d.addEventListener("click",()=>showPlayerDetail(i));
     wrap.appendChild(d);
   });
   prevMoney=players.map(p=>totalAssets(p));
@@ -1494,92 +1608,193 @@ function renderPlayers(){
     wrap.querySelectorAll(".moodfill").forEach(el=>{el.style.width=el.dataset.mood+"%"});
   }));
 }
-const CELL_ICON={salary:"💰",expense:"💸",life:"⭐",moodUp:"😊",moodDown:"😤",moodRare:"🌟",goal:"🏁",start:"START",house:"🏠",asset:"🛍️",small:"✨",insurance:"🛡️",stock:"📈",accident:"💥",child:"👶",jobChange:"🔄",fork:"🔀",branch:"⚡",career:"⬆️",finaleWin:"💰",finaleLose:"💸",finaleRoulette:"🎡"};
-const CELL_LABEL={salary:"給料日",expense:"出費",life:"人生",moodUp:"機嫌↑",moodDown:"機嫌↓",moodRare:"ご機嫌",goal:"老後",start:"START",house:"家",asset:"資産",small:"",insurance:"保険",stock:"株",accident:"事故",child:"子ども",jobChange:"転職",fork:"分岐",career:"出世",finaleWin:"大儲け",finaleLose:"大損失",finaleRoulette:"ルーレット"};
-const SEG_COLOR={salary:"#8fd97a",expense:"#f09a9a",life:"#f5b921",moodUp:"#f49ac4",moodDown:"#a394e8",moodRare:"#ffc400",goal:"#ffd93b",start:"#ffffff",house:"#7ec8f2",asset:"#f7a8d8",small:"#ffd98a",insurance:"#7ad9a8",stock:"#8ab8f0",accident:"#f09a5a",child:"#f7b8d8",jobChange:"#a8d97a",fork:"#f07d12",career:"#a8d97a",branch:"#f07d12",finaleWin:"#2ea86a",finaleLose:"#4a2a9a",finaleRoulette:"#f04a7a"};
+/* tap a player card for the full breakdown (separate overlay, so it never
+   fights the event modal for ownership) */
+function showPlayerDetail(i){
+  const p=players[i];if(!p)return;
+  const rank=assetRanks().get(p),total=totalAssets(p);
+  const routeCell=cellOf(p).route?ROUTES[cellOf(p).route]:null;
+  const rows=[
+    ["順位",`資産${rank}位 / ${players.length}人${p.finished?`・🏁${p.rank}着でゴール済み`:""}`],
+    ["現在位置",`${p.pos}マス目（ゴールまであと${Math.max(0,GOAL-p.pos)}マス）${routeCell?`・${routeCell.icon}${routeCell.name}中`:""}`],
+    ["職業",p.job?`${p.job.icon} ${p.job.name}`:"なし"],
+    ["月給",p.job?`${fmtMan(p.job.salary[0])}〜${fmtMan(p.job.salary[1])}円`:"-"],
+    ["現金",fmt(p.money)],
+    ["総資産",fmt(total)],
+    ["家",p.house?`${p.house.icon} ${p.house.name}（購入${fmt(p.house.price)}→清算${fmt(houseSaleValue(p))}）`:"なし"],
+    ["お土産",p.assets.length?p.assets.map(a=>`${a.icon}${a.name}`).join("、")+`（清算${fmt(assetSaleValue(p))}）`:"なし"],
+    ["株",p.stocks?`${p.stocks}株（評価${fmt(stockValue(p))}・清算${fmt(stockSaleValue(p))}）`:"なし"],
+    ["保険",[p.insurance.fire?"🔥火災":"",p.insurance.auto?"🚗自動車":""].filter(Boolean).join("＋")||"未加入"],
+    ["借金（約束手形）",p.debt?fmt(p.debt)+"（清算時利息2割）":"なし"],
+    ["家族",`${p.spouse?"💍配偶者あり":"配偶者なし"}${p.children?`・👶子ども${p.children}人`:""}`],
+    ["フレネミーの機嫌",`${moodFace(p.mood)} ${p.mood}（${moodWord(p.mood)}）`],
+    ["奢った回数 / 無視",`${p.paidCount}回 / ${p.ignored}回（貢ぎ合計${fmt(p.contributed)}）`],
+    ["爆発 / スーパーフレネミー",`${p.explosions}回 / ${p.perfectCount||0}回`],
+  ];
+  $("#detailtitle").innerHTML=`<span class="dot" style="display:inline-block;background:${p.color};vertical-align:-3px"></span> ${escapeHtml(p.name)}の詳細`;
+  $("#detailbody").innerHTML=rows.map(([k,v])=>`<div class="drow"><span>${k}</span><b>${escapeHtml(v)}</b></div>`).join("");
+  $("#detailoverlay").classList.add("show");
+}
+$("#detailclose").addEventListener("click",()=>$("#detailoverlay").classList.remove("show"));
+$("#detailoverlay").addEventListener("click",e=>{
+  if(e.target.id==="detailoverlay")$("#detailoverlay").classList.remove("show");
+});
+const CELL_ICON={salary:"💰",expense:"💸",life:"⭐",moodUp:"😊",moodDown:"😤",moodRare:"🌟",goal:"🏁",start:"START",house:"🏠",asset:"🛍️",small:"✨",insurance:"🛡️",stock:"📈",accident:"💥",child:"👶",jobChange:"🔄",fork:"🔀",route:"😊",career:"⬆️",finaleWin:"💰",finaleLose:"💸",finaleRoulette:"🎡"};
+const CELL_LABEL={salary:"給料日",expense:"出費",life:"人生",moodUp:"機嫌↑",moodDown:"機嫌↓",moodRare:"ご機嫌",goal:"老後",start:"START",house:"家",asset:"お土産",small:"",insurance:"保険",stock:"株価",accident:"事故",child:"子ども",jobChange:"転職",fork:"分岐",route:"奢り",career:"出世",finaleWin:"大儲け",finaleLose:"大損失",finaleRoulette:"ルーレット"};
+function pathPoints(cells){return cells.map(c=>`${Math.round(c.x)},${Math.round(c.y)}`).join(" ")}
+function routePathCells(fork,routeKey){
+  const join=FORK_JOIN[FORKS.indexOf(fork)];
+  if(routeKey==="safe")return BOARD.slice(fork,join+1);
+  return [BOARD[fork],...ROUTE_CELLS[fork][routeKey],BOARD[join]];
+}
+function focusBoard(smooth=true){
+  const cur=players[current],sc=$("#boardscroll");
+  if(!cur||!sc)return;
+  const c=cellOf(cur);
+  sc.scrollTo({left:Math.max(0,c.x-sc.clientWidth/2),
+               top:Math.max(0,c.y-sc.clientHeight/2),
+               behavior:(FAST||!smooth)?"auto":"smooth"});
+  updateMinimapView();
+}
+function updateMinimapView(){
+  const sc=$("#boardscroll"),rect=$("#mmview");
+  if(!sc||!rect)return;
+  rect.setAttribute("x",sc.scrollLeft);rect.setAttribute("y",sc.scrollTop);
+  rect.setAttribute("width",sc.clientWidth);rect.setAttribute("height",sc.clientHeight);
+}
 function renderBoard(){
   const board=$("#board");board.innerHTML="";
   const cur=players[current];
-  board.style.gridTemplateColumns=`repeat(${GOAL+1},52px)`;
-  const pawnHtml=nodeId=>players.map((pl,i)=>pl.node===nodeId
-    ?`<span class="pawn${i===current&&!gameOver?" active":""}" style="background:${pl.color}" title="${escapeHtml(pl.name)}"></span>`:"").join("");
-  for(let pos=0;pos<=GOAL;pos++){
-    const cell=BOARD[pos];
-    const d=document.createElement("div");
-    d.className="cell "+cell.type+(cell.stop?" stop":"")
-      +(FORKS.includes(pos)?" forkcell":"")
-      +(Object.values(BRANCH_JOIN).includes(pos)?" joincell":"")
-      +(cur&&cur.node===cell.id&&!gameOver?" here":"")
-      +(cur&&pos<cur.pos?" passed":"");
-    d.dataset.pos=pos;d.dataset.node=cell.id;
-    d.style.gridColumn=(pos+1);d.style.gridRow=1;
-    const icon=cell.type==="life"?cell.event.icon:cell.type==="small"?cell.event.icon:CELL_ICON[cell.type];
-    d.innerHTML=`<span class="num">${pos===0?"":pos}</span>${cell.stop?'<span class="stopmark">止</span>':""}<span class="ic">${icon}</span><span class="clabel">${CELL_LABEL[cell.type]||""}</span><span class="pawns">${pawnHtml(cell.id)}</span>`;
-    board.appendChild(d);
+  board.style.width=WORLD_W+"px";board.style.height=WORLD_H+"px";
+  let svg=`<svg class="mapbg" width="${WORLD_W}" height="${WORLD_H}" viewBox="0 0 ${WORLD_W} ${WORLD_H}">`;
+  const bands=[[0,GOAL/3],[GOAL/3,GOAL*2/3],[GOAL*2/3,GOAL]];
+  for(const [a,b] of bands){
+    const yTop=mainCoord(b).y-70,yBot=mainCoord(a).y+70;
+    svg+=`<rect x="0" y="${yTop}" width="${WORLD_W}" height="${yBot-yTop}" fill="${areaOf(a+0.1).color}"/>`;
   }
-  // shortcut lanes live in the same board: row 2, spanning fork -> join
-  for(const key of ["A","B"]){
-    const fork=key==="A"?FORKS[0]:FORKS[1], join=BRANCH_JOIN[key];
-    const evs=BRANCH_ACTIVE[key];
-    const track=document.createElement("div");
-    track.className="branchtrack";
-    track.style.gridColumn=`${fork+1} / ${join+2}`;
-    track.textContent=`⚡近道${key} ${fork}→${join}マス`;
-    board.appendChild(track);
-    evs.forEach((ev,idx)=>{
-      const id=key+(idx+1);
-      const col=Math.round(fork+(join-fork)*(idx+1)/(evs.length+1));
-      const d=document.createElement("div");
-      d.className="cell branchcell"+(cur&&cur.node===id&&!gameOver?" here":"");
-      d.dataset.node=id;
-      d.style.gridColumn=(col+1);d.style.gridRow=2;
-      d.innerHTML=`<span class="num">⚡${idx+1}</span><span class="ic">${NODES[id].event.icon}</span><span class="clabel">近道${key}</span><span class="pawns">${pawnHtml(id)}</span>`;
-      board.appendChild(d);
-    });
+  const river=BOARD.filter((_,i)=>i%2===0).map(c=>`${Math.round(c.x-235)},${Math.round(c.y)}`).join(" ");
+  svg+=`<polyline points="${river}" fill="none" stroke="#7ec8f2" stroke-width="20" stroke-linecap="round" opacity=".55"/>`;
+  const river2=BOARD.filter((_,i)=>i%2===0).map(c=>`${Math.round(c.x+250)},${Math.round(c.y)}`).join(" ");
+  svg+=`<polyline points="${river2}" fill="none" stroke="#a8dcf7" stroke-width="12" stroke-linecap="round" opacity=".4"/>`;
+  for(const fork of FORKS)for(const rk of ["money","frenemy","life"]){
+    const pts=pathPoints(routePathCells(fork,rk));
+    svg+=`<polyline points="${pts}" fill="none" stroke="${ROUTES[rk].color}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`;
+    svg+=`<polyline points="${pts}" fill="none" stroke="#fff8dc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+    svg+=`<polyline points="${pts}" fill="none" stroke="${ROUTES[rk].color}" stroke-width="2" stroke-dasharray="7 7" opacity=".8"/>`;
   }
-  // minimap: main route on top, shortcut lanes underneath fork -> join
-  const mm=$("#minimap");mm.innerHTML="";
-  for(let pos=0;pos<=GOAL;pos++){
-    const seg=document.createElement("span");seg.className="seg";
-    seg.style.left=(pos/(GOAL+1)*100)+"%";seg.style.width=(100/(GOAL+1))+"%";
-    seg.style.background=SEG_COLOR[BOARD[pos].type]||"#ffd98a";
-    mm.appendChild(seg);
-  }
-  for(const key of ["A","B"]){
-    const fork=key==="A"?FORKS[0]:FORKS[1], join=BRANCH_JOIN[key];
-    const seg=document.createElement("span");seg.className="branchseg";
-    seg.style.left=(fork/(GOAL+1)*100)+"%";
-    seg.style.width=((join-fork)/(GOAL+1)*100)+"%";
-    mm.appendChild(seg);
-    const lab=document.createElement("span");lab.className="branchlabel";
-    lab.style.left=((fork+join)/2/(GOAL+1)*100)+"%";
-    lab.textContent=`⚡近道${key}`;
-    mm.appendChild(lab);
-  }
-  players.forEach((pl,i)=>{
-    const m=document.createElement("span");
-    const onBranch=cellOf(pl).type==="branch";
-    m.className="mpawn"+(i===current&&!gameOver?" active":"");
-    m.style.left=((pl.pos+0.5)/(GOAL+1)*100)+"%";m.style.background=pl.color;
-    m.style.top=onBranch?"78%":"28%";
-    m.title=pl.name;mm.appendChild(m);
+  const mainPts=pathPoints(BOARD);
+  svg+=`<polyline points="${mainPts}" fill="none" stroke="#8a5a00" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`;
+  svg+=`<polyline points="${mainPts}" fill="none" stroke="#fff8dc" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
+  svg+=`<polyline points="${mainPts}" fill="none" stroke="#c99a2e" stroke-width="2" stroke-dasharray="8 8"/>`;
+  svg+="</svg>";
+  board.innerHTML=svg;
+  bands.forEach(([a,b])=>{
+    const lab=document.createElement("div");lab.className="arealabel";
+    lab.textContent=areaOf(a+0.1).name;
+    lab.style.left=Math.max(10,mainCoord((a+b)/2).x-165)+"px";lab.style.top=(mainCoord((a+b)/2).y-10)+"px";
+    board.appendChild(lab);
   });
-  const sl=$("#stocklabel");if(sl)sl.textContent=`📈株価${fmt(stockPrice)}`;
-  if(cur){
-    $("#poslabel").textContent=cur.finished?`🏁 ${cur.name}は老後に到着`
-      :`📍 ${cur.name} ${cur.pos}マス目・ゴールまであと${GOAL-cur.pos}マス${cellOf(cur).type==="branch"?"（⚡近道中）":""}`;
+  const terrainByArea=[["🌲","🌾","⛰️","🏠","🌳"],["🏢","🏬","🌳","🏭","🏥"],["🌅","🌸","🏡","⛩️","🌳"]];
+  for(let i=2;i<GOAL;i+=3){
+    const c=BOARD[i],seed=Math.sin(i*127.1)*43758.5,frac=seed-Math.floor(seed);
+    const side=frac<0.5?-1:1,off=120+frac*190;
+    const t=document.createElement("div");t.className="terrain";
+    const areaIdx=c.prog<GOAL/3?0:c.prog<GOAL*2/3?1:2;
+    t.textContent=terrainByArea[areaIdx][i%terrainByArea[areaIdx].length];
+    t.style.left=clamp(c.x+side*off,26,WORLD_W-26)+"px";
+    t.style.top=(c.y+((i*37)%41)-20)+"px";
+    board.appendChild(t);
   }
-  // centre the zoom view on the current player (camera follow)
-  const sc=$("#boardscroll");
-  if(cur&&sc){
-    const tile=board.querySelector(`[data-node="${cur.node}"]`);
-    if(tile){
-      const target=tile.offsetLeft-sc.clientWidth/2+tile.clientWidth/2;
-      sc.scrollTo({left:Math.max(0,target),behavior:FAST?"auto":"smooth"});
+  for(const fork of FORKS){
+    const join=FORK_JOIN[FORKS.indexOf(fork)];
+    for(const rk of ROUTE_KEYS){
+      const cells=routePathCells(fork,rk),mid=cells[Math.floor(cells.length/2)];
+      const lab=document.createElement("div");lab.className="routelabel";
+      lab.textContent=`${ROUTES[rk].icon}${ROUTES[rk].name.replace("ルート","")} ${routeLength(rk,fork,join)}`;
+      lab.style.background=ROUTES[rk].color;
+      lab.style.left=(mid.x+(rk==="safe"?64:0))+"px";
+      lab.style.top=(mid.y-30)+"px";
+      board.appendChild(lab);
     }
   }
+  const pawnHtml=nodeId=>players.map((pl,i)=>pl.node===nodeId
+    ?`<span class="pawn${i===current&&!gameOver?" active":""}" style="background:${pl.color}" title="${escapeHtml(pl.name)}"></span>`:"").join("");
+  const allCells=[...BOARD];
+  for(const fork of FORKS)for(const rk of ["money","frenemy","life"])allCells.push(...ROUTE_CELLS[fork][rk]);
+  for(const cell of allCells){
+    const d=document.createElement("div");
+    d.className="cell "+cell.type+(cell.stop?" stop":"")
+      +(cell.route?" routecell":"")
+      +(cur&&cur.node===cell.id&&!gameOver?" here":"")
+      +(cur&&cell.prog<cur.pos&&!cell.route?" passed":"");
+    d.dataset.pos=cell.pos;d.dataset.node=cell.id;
+    d.style.left=cell.x+"px";d.style.top=cell.y+"px";
+    if(cell.route)d.style.borderColor=ROUTES[cell.route].color;
+    const icon=(cell.type==="life"||cell.type==="small"||cell.type==="route")&&cell.event?cell.event.icon:CELL_ICON[cell.type];
+    const label=cell.type==="small"?"":(CELL_LABEL[cell.type]||"");
+    d.innerHTML=`<span class="num">${cell.route?"":cell.pos===0?"":cell.pos}</span>${cell.stop?'<span class="stopmark">止</span>':""}<span class="ic">${icon}</span><span class="clabel">${label}</span><span class="pawns">${pawnHtml(cell.id)}</span>`;
+    board.appendChild(d);
+  }
+  if(cur&&!gameOver){
+    const c=cellOf(cur),lab=document.createElement("div");
+    lab.className="pawnlabel";lab.textContent=`▼ ${cur.name} 現在地`;
+    lab.style.background=cur.color;lab.style.left=c.x+"px";lab.style.top=(c.y-24)+"px";
+    board.appendChild(lab);
+  }
+  const mm=$("#minimap");
+  let msvg=`<svg viewBox="0 0 ${WORLD_W} ${WORLD_H}" preserveAspectRatio="none">`;
+  msvg+=`<rect x="0" y="0" width="${WORLD_W}" height="${WORLD_H}" fill="#eaf5dc"/>`;
+  for(const fork of FORKS)for(const rk of ["money","frenemy","life"])
+    msvg+=`<polyline points="${pathPoints(routePathCells(fork,rk))}" fill="none" stroke="${ROUTES[rk].color}" stroke-width="16" opacity=".8"/>`;
+  msvg+=`<polyline points="${mainPts}" fill="none" stroke="#8a5a00" stroke-width="18"/>`;
+  const goal=BOARD[GOAL];
+  msvg+=`<text x="${goal.x}" y="${goal.y-26}" font-size="64" text-anchor="middle">🏁</text>`;
+  players.forEach((pl,i)=>{
+    const c=cellOf(pl);
+    msvg+=`<circle cx="${c.x}" cy="${c.y}" r="${i===current?40:30}" fill="${pl.color}" stroke="#fff" stroke-width="12"/>`;
+  });
+  msvg+=`<rect id="mmview" x="0" y="0" width="360" height="300" fill="none" stroke="#c40000" stroke-width="10" stroke-dasharray="26 16"/></svg>`;
+  mm.innerHTML=msvg;
+  const sl=$("#stocklabel");
+  if(sl)sl.textContent=`📈株価${fmt(stockPrice)}${stockTrend>1?" ↑"+stockTrend+"倍":stockTrend&&stockTrend<1?" ↓"+stockTrend+"倍":""}`;
+  const alive=players.filter(p=>!p.finished);
+  const round=alive.length?Math.min(...alive.map(p=>p.turns))+1:1;
+  const ti=$("#turninfo");if(ti)ti.textContent=`${round}ターン・${GOAL}マス`;
+  if(cur){
+    const rc=cellOf(cur).route?ROUTES[cellOf(cur).route]:null;
+    $("#poslabel").textContent=cur.finished?`🏁 ${cur.name}は老後に到着`
+      :`📍 ${cur.name} ${cur.pos}マス目${rc?`（${rc.icon}${rc.name}）`:""}`;
+    $("#boardpos").textContent=`📍 ${cur.pos}マス目・ゴールまで${Math.max(0,GOAL-cur.pos)} ↕スクロール可`;
+    const rankScale=GOAL===40?0.5:GOAL===120?1.5:1;
+    const firstPrize=fmt(roundMoney(2800000*rankScale));
+    const nextFork=FORKS.find(f=>cur.pos<f);
+    $("#destbanner").innerHTML=cur.finished?`🏁 老後に到着<small>清算済み</small>`
+      :`🏁 目的地 ゴール あと${Math.max(0,GOAL-cur.pos)}マス<small>1着ボーナス${firstPrize}${nextFork?`・🔀分岐まであと${nextFork-cur.pos}マス`:""}</small>`;
+  }
+  focusBoard();
 }
 function render(){if(FAST)return;renderPlayers();renderBoard();renderStage()}
+/* map scrolling: native touch scroll + mouse drag; minimap frame follows */
+(function(){
+  const sc=$("#boardscroll");let drag=null;
+  sc.addEventListener("scroll",updateMinimapView,{passive:true});
+  sc.addEventListener("pointerdown",e=>{
+    if(e.pointerType!=="mouse")return;
+    drag={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop};
+  });
+  sc.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    sc.scrollLeft=drag.l-(e.clientX-drag.x);
+    sc.scrollTop=drag.t-(e.clientY-drag.y);
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>sc.addEventListener(ev,()=>drag=null));
+  $("#homebtn").addEventListener("click",()=>focusBoard());
+  $("#minimap").addEventListener("click",e=>{
+    const r=e.currentTarget.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width*WORLD_W,y=(e.clientY-r.top)/r.height*WORLD_H;
+    sc.scrollTo({left:Math.max(0,x-sc.clientWidth/2),top:Math.max(0,y-sc.clientHeight/2),behavior:"smooth"});
+  });
+})();
 function log(msg){if(FAST)return;
   const el=$("#log");
   const d=document.createElement("div");d.textContent=msg;
@@ -1795,12 +2010,12 @@ async function startGameInner(){
       insurance:{fire:false,auto:false},stocks:0,stockCost:0,insurancePaid:0,insurancePayout:0,debtRepaid:0,
     });
   }
-  current=0;busy=true;gameOver=false;finishCount=0;stockPrice=80000;
+  current=0;busy=true;gameOver=false;finishCount=0;stockPrice=80000;stockTrend=0;
   prevMoney=players.map(p=>totalAssets(p));prevAssetRank=[];prevMood=players.map(p=>p.mood);
   stageMoodKey=null;
   $("#setup").style.display="none";
   $("#result").style.display="none";
-  $("#game").style.display="flex";
+  $("#game").style.display="flex";document.body.classList.add("playing");
   $("#log").innerHTML="";
   $("#dice").innerHTML='<span class="dice-emoji">🎲</span>';
   log(`人生スタート！ ${GOAL}マスの盤面。隣には金欠フレネミーがついてきた。`);
@@ -1863,40 +2078,52 @@ function leaderGap(p){
 function nextNodeId(p){
   const cell=cellOf(p);
   if(cell.type==="fork"){
-    const key=cell.pos===FORKS[0]?"A":"B";
-    return p.route[cell.pos]==="risk"?key+"1":"m"+(cell.pos+1);
+    const chosen=p.route[cell.pos]||"safe";
+    if(chosen==="safe")return "m"+(cell.pos+1);
+    return ROUTE_CELLS[cell.pos][chosen][0].id;
   }
-  if(cell.type==="branch"){
-    return cell.idx<BRANCH_ACTIVE[cell.branch].length-1
-      ?cell.branch+(cell.idx+2):"m"+BRANCH_JOIN[cell.branch];
+  if(cell.route){
+    const cells=ROUTE_CELLS[cell.forkPos][cell.route];
+    return cell.idx<cells.length-1?cells[cell.idx+1].id:"m"+cell.joinPos;
   }
   return "m"+Math.min(GOAL,cell.pos+1);
 }
+function cpuRouteChoice(p,forkPos){
+  if(p.routeChoice){
+    const v=p.routeChoice==="risk"?"money":p.routeChoice;
+    if(ROUTES[v])return v;
+  }
+  const w={safe:3,money:2.2,frenemy:1.6,life:2};
+  if(p.mood<35)w.frenemy+=3.2;
+  if(p.mood>=85)w.money+=1.2;
+  if(isLastPlace(p)){w.money+=1.6;w.frenemy+=1}
+  if(assetRanks().get(p)===1)w.safe+=1.8;
+  if(!p.spouse||p.children<2)w.life+=1.2;
+  if(p.money<400000)w.money-=1;
+  let roll=rnd01()*Object.values(w).reduce((a,b)=>a+b,0);
+  for(const k of ROUTE_KEYS){if(roll<w[k])return k;roll-=w[k]}
+  return "safe";
+}
 async function chooseBranch(p,forkPos){
   if(p.route[forkPos])return;
-  const key=forkPos===FORKS[0]?"A":"B", join=BRANCH_JOIN[key];
-  say("分岐だ！ 近道は俺の奢りが増えるかもよ");
+  const join=FORK_JOIN[FORKS.indexOf(forkPos)];
+  say("分岐だ！ どのルートで行く？ 奢りはどの道でも頼むね");
   intrudeStage();await sleep(400);
-  let cpuChoice="safe";
-  if(p.cpu&&p.routeChoice){cpuChoice=p.routeChoice}
-  else if(p.cpu){
-    let riskProb=0.42;
-    if(isLastPlace(p))riskProb+=0.25;
-    if(assetRanks().get(p)===1)riskProb-=0.2;
-    if(p.mood<30)riskProb-=0.15;
-    cpuChoice=rnd01()<riskProb?"risk":"safe";
-  }
+  const cpuChoice=p.cpu?cpuRouteChoice(p,forkPos):"safe";
+  const choices=ROUTE_KEYS.map(k=>{
+    const r=ROUTES[k];
+    return {label:`${r.icon} ${r.name}（${routeLength(k,forkPos,join)}マス）<br><small>${r.desc}</small>`,
+      value:k,cls:k==="money"?"btn-pay":k==="safe"?"btn-ok":"btn-buy"};
+  });
   const v=await chooseModal(p,{
-    icon:"🔀",title:`${p.name}、分岐！ どっちの人生？`,
-    text:`⚡近道${key}: ${BRANCH_ACTIVE[key].length}マスで${join}マスへ一気に進む。大きな収入が狙えるが、損と機嫌悪化も待っている。給料日や家マスは通らない。\n🛣️安全な道: ${join-forkPos}マスかけて安定して進む。給料日や家・資産マスも通る。`,
-    charKey:moodStage(p.mood),
-    choices:[
-      {label:`⚡ 近道${key}を行く<br><small>ハイリスク・ハイリターン</small>`,value:"risk",cls:"btn-pay"},
-      {label:`🛣️ 安全な道を行く<br><small>安定して進む</small>`,value:"safe",cls:"btn-ok"},
-    ]},cpuChoice,cpuChoice==="risk"?`⚡ 近道${key}を選んだ！`:"🛣️ 安全な道を選んだ");
+    icon:"🔀",title:`${p.name}、分岐！ どの人生ルート？`,
+    text:`${forkPos}マス目から${join}マス目へ、4つのルートに分かれている。長さも中身も違う。選んだルートは最後まで進む。`,
+    charKey:moodStage(p.mood),choices},
+    cpuChoice,`${ROUTES[cpuChoice].icon} ${ROUTES[cpuChoice].name}を選んだ！`);
   p.route[forkPos]=v;
-  log(v==="risk"?`⚡ ${p.name}は近道${key}を選んだ！`:`🛣️ ${p.name}は安全な道を選んだ`);
-  say(v==="risk"?"近道だ！ 奢りも近道で頼むね":"安全第一だね。奢りは安全に頼むね");
+  log(`${ROUTES[v].icon} ${p.name}は${ROUTES[v].name}を選んだ`);
+  say({money:"お金ルートだ！ 稼いだら奢ってね",safe:"安全第一だね。奢りは安全に頼むね",
+       frenemy:"俺と一緒のルートだ！ 奢り放題だね",life:"人生ルートか。結婚したらご祝儀で奢ってね"}[v]);
   render();
 }
 async function moveSteps(p,steps){
@@ -1908,7 +2135,7 @@ async function moveSteps(p,steps){
     p.pos=cellOf(p).prog;
     render();await sleep(165);
     const landed=cellOf(p);
-    if(landed.type==="salary"||(landed.type==="branch"&&landed.event.salary))
+    if(landed.type==="salary"||(landed.type==="route"&&landed.event.salary))
       (p.pendingSalary=p.pendingSalary||[]).push(landed);
     if(landed.type==="fork"&&!p.route[landed.pos])await chooseBranch(p,landed.pos);
     if(landed.stop&&s<steps-1){
@@ -2303,7 +2530,7 @@ async function resolveCell(p,depth=0){
     return;
   }
   if(cell.type==="fork")return; // route choice already happened while moving
-  if(cell.type==="branch"){if(cell.event.salary){if(!salaryAlready)await salaryEvent(p);return}await branchEvent(p,cell);return}
+  if(cell.type==="route"){if(cell.event.salary){if(!salaryAlready)await salaryEvent(p);return}await routeEvent(p,cell);return}
   if(cell.type==="insurance"){await insuranceEvent(p);return}
   if(cell.type==="stock"){await stockEvent(p);return}
   if(cell.type==="accident"){await accidentEvent(p);return}
@@ -2531,12 +2758,11 @@ async function careerEvent(p){
   if(rnd01()<0.3)await begEvent(p,"「大変だね。でも、ちょっとだけ奢って…」",rand(2,3)*10000);
 }
 
-/* ---------- branch / insurance / stock / accident / child ---------- */
-async function branchEvent(p,cell){
-  const ev=cell.event;
-  const scale=GOAL===40?3.6:GOAL===120?3.4:4.2;
+/* ---------- route / insurance / stock / accident / child ---------- */
+async function routeEvent(p,cell){
+  const ev=cell.event,r=ROUTES[cell.route];
+  const scale=GOAL===40?0.7:GOAL===120?1.25:1;
   let amount=roundMoney(ev.amount*scale);
-  // insurance softens branch accidents too
   if(ev.accident&&p.insurance[ev.accident]){
     amount=INS_PAYOUT;p.insurancePayout=(p.insurancePayout||0)+amount;
     p.money+=amount;p.income+=amount;
@@ -2551,15 +2777,13 @@ async function branchEvent(p,cell){
   }
   p.money+=amount;if(amount>0)p.income+=amount;
   changeMood(p,ev.mood,ev.title);
-  log(`${p.name}: ⚡${ev.title} ${amount>=0?"+":"−"}${fmt(Math.abs(amount))}（機嫌${p.mood}）`);
-  render();say(amount>0?pick(LINES.goodCell):pick(LINES.badCell));
-  await showModal({icon:ev.icon,title:`${p.name}: ⚡${ev.title}`,text:ev.text+" 近道は大きな損得と引き換えだ。",
-    amount,charKey:moodStage(p.mood),choices:okChoice});
+  log(`${p.name}: ${r.icon}${ev.title} ${amount>=0?"+":"−"}${fmt(Math.abs(amount))}（機嫌${p.mood}）`);
+  render();say(pick(LINES.moodUpCell),"happy");
+  await showModal({icon:ev.icon,title:`${p.name}: ${ev.title}`,text:ev.text,
+    amount:amount||null,charKey:"happy",
+    frenemy:`<span class="who">フレネミーの機嫌</span> ▲${ev.mood} → ${p.mood} ${moodFace(p.mood)}`,
+    choices:okChoice});
   if(amount>0)await maybeBegFromIncome(p,amount);
-  else if(ev.mood<=-20){
-    const chance=explosionChance(p.mood,0.08);
-    if(chance>0&&rnd01()<chance)await explosion(p);
-  }
 }
 async function insuranceEvent(p){
   const missing=[];
@@ -2604,7 +2828,7 @@ async function stockEvent(p){
   const roll=rnd01();
   const mult=roll<0.50?0.5:roll<0.82?1.5:3;
   const before=stockPrice;
-  stockPrice=clamp(roundMoney(stockPrice*mult),10000,1000000);
+  stockPrice=clamp(roundMoney(stockPrice*mult),10000,1000000);stockTrend=mult;
   const holders=players.filter(x=>x.stocks>0);
   const holderText=holders.length
     ?holders.map(x=>`${x.name}: ${x.stocks}株 ${fmt(x.stocks*before)}→${fmt(x.stocks*stockPrice)}`).join("\n")
@@ -3060,7 +3284,7 @@ function showResult(){
         ${st.items.length?`<div class="sitems">${st.items.map(escapeHtml).join("<br>")}</div>`:""}
       </details>`:""}
     </div>`}).join("");
-  $("#game").style.display="none";
+  $("#game").style.display="none";document.body.classList.remove("playing");
   $("#result").style.display="block";
   window.scrollTo(0,0);
   confetti(110);
@@ -3099,7 +3323,8 @@ window.__sugoroku={
   setMood(v){const p=players[current];if(p){p.mood=clamp(v,0,100);stageMoodKey=null;render()}},
   setPos(v){const p=players[current];if(p){p.pos=clamp(v,0,GOAL);p.node="m"+p.pos;render()}},
   get stockPrice(){return stockPrice},
-  get nodes(){return NODES},resolveCell,moveSteps,ensureSolvent,
+  get nodes(){return NODES},resolveCell,moveSteps,ensureSolvent,showPlayerDetail,focusBoard,
+  get routes(){return ROUTES},get routeCells(){return ROUTE_CELLS},get forks(){return FORKS},
 };
 </script>
 </body>
