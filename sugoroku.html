@@ -1487,7 +1487,7 @@ const ROUTES={
   money:{icon:"💰",name:"お金ルート",color:"#e8a93b",offset:152,
     desc:"遠回り。給料・株・お土産のチャンス多め、出費と事故も多め"},
   frenemy:{icon:"😊",name:"フレネミールート",color:"#f04a7a",offset:-186,
-    desc:"近回り。機嫌は上がるが、奢りで金が減る"},
+    desc:"近回り。🌟ご機嫌マスあり。機嫌は上がるが、奢りで金が減る"},
   life:{icon:"♥",name:"人生ルート",color:"#8e44ad",offset:-100,
     desc:"結婚・子ども・出世のチャンスが集中"},
 };
@@ -1606,7 +1606,10 @@ function rebuildBoard(){
         const id=`r${forkIdx}${routeKey}${idx+1}`;
         const prog=Math.round(fork+(join-fork)*(idx+1)/(n+1));
         let cell;
-        if(routeKey==="frenemy"&&idx===3&&n>=6){
+        if(routeKey==="frenemy"&&idx===1){
+          // one 🌟 lucky square per frenemy route (mood +70), same as main road
+          cell={id,prog,pos:prog,type:"moodRare",route:routeKey,forkPos:fork,joinPos:join,idx,stop:false};
+        }else if(routeKey==="frenemy"&&idx===3&&n>=6){
           cell={id,prog,pos:prog,type:"house",route:routeKey,forkPos:fork,joinPos:join,idx,stop:false};
         }else if(routeKey==="frenemy"&&idx===n-2&&n>=8){
           cell={id,prog,pos:prog,type:"stock",route:routeKey,forkPos:fork,joinPos:join,idx,stop:false};
