@@ -784,7 +784,7 @@
         最初に職業ルーレットで職業が決まる。給料日マスは通り過ぎても給料がもらえ、🔀分岐では💰お金・✚安全・😊フレネミー・♥人生の4ルートから選べる（長さと効果が違う）。🛑節目・⬆️出世マスは全員必ず止まる（出世はルーレットで出世・そのまま・転職・失業）。<br>
         🏠家は現金購入・保有1つまで・清算で2倍。🛍️お土産は清算で1.5倍。📈株価変動マスで全員の株価が0.5／1.5／3倍になり、株は清算で株価の1.5倍（1回50株まで）。🛡️保険、💍結婚・👶子ども（ご祝儀あり）もある。現金が足りないと約束手形（借金）になり、自分の番に🧾ボタンで元金だけ途中返済できる。お金は1万円単位。<br>
         ゴール直前の10マスは大変動ゾーン。💰大儲け（+26〜38%）・💸大損失（−19〜27%）・🎡大変動ルーレット（+42%〜−25%）が並ぶ逆転ゾーンで、通り過ぎることもある。<br>
-        たかりはもらった額の2〜3割前後（機嫌がいいと多めにねだる）。連続で奢る「奢りコンボ」や🌟ご機嫌マス（機嫌+70）で機嫌95以上にするとスーパーフレネミー化し、自分の番のたびに資産トップの総資産の10%（上限140万円・盤面長で変動）を奪う（半分は自分のもの）。ただし維持中はおねだりが8倍（40マスでは4倍、120マスでは9倍）に跳ね上がる。機嫌が95未満に戻るまで続く。
+        たかりはもらった額の2〜3割前後（機嫌がいいと多めにねだる）。連続で奢る「奢りコンボ」や🌟ご機嫌マス（機嫌+70）で機嫌95以上にするとスーパーフレネミー化し、自分の番のたびに資産トップの総資産の10%（上限70万円・盤面長で変動）を奪う（半分は自分のもの）。ただし維持中はおねだりが3倍に跳ね上がる。機嫌が95未満に戻るまで続く。
       </details>
     </div>
   </section>
@@ -801,7 +801,7 @@
       </div>
     </div>
     <div id="boardwrap">
-      <div id="boardhead"><span id="poslabel">📍 スタート</span><span id="turninfo"></span><span id="stocklabel">📈株価8万円</span></div>
+      <div id="boardhead"><span id="poslabel">📍 スタート</span><span id="turninfo"></span><span id="stocklabel">📈株価10万円</span></div>
       <div id="boardscroll"><div id="board"></div></div>
       <div id="destbanner">🏁 目的地 ゴール<small></small></div>
       <div id="minimap" aria-label="全体マップ"></div>
@@ -1350,8 +1350,8 @@ const EXPLODE_MOOD_RESET=45;
    balanced/pay/ignore win split near 40/30/30. */
 const SUPER_MOOD=95;
 const SUPER_STEAL_PCT=0.10;
-const SUPER_BEG_MULT={40:4,80:8,120:9};
-const SUPER_STEAL_CAP={40:800000,80:1400000,120:2000000};
+const SUPER_BEG_MULT={40:3,80:3,120:3};
+const SUPER_STEAL_CAP={40:400000,80:700000,120:600000};
 /* insurance: premium vs payout tuned so joining is worth it (accident swing ~1.1M) */
 const INS_PREMIUM=260000, INS_BOTH=460000, INS_PAYOUT=1250000;
 const GOOD_THINGS=[
@@ -1677,7 +1677,7 @@ function computeLayout(){
 }
 rebuildBoard();
 const cellOf=p=>NODES[p.node||("m"+p.pos)];
-let stockPrice=80000,stockTrend=0;
+let stockPrice=100000,stockTrend=0;
 
 /* ---------- state ---------- */
 let players=[],current=0,busy=false,gameOver=false,finishCount=0;
@@ -2262,7 +2262,7 @@ async function startGameInner(){
       insurance:{fire:false,auto:false},stocks:0,stockCost:0,insurancePaid:0,insurancePayout:0,debtRepaid:0,ledger:{},
     });
   }
-  current=0;busy=true;gameOver=false;finishCount=0;stockPrice=80000;stockTrend=0;
+  current=0;busy=true;gameOver=false;finishCount=0;stockPrice=100000;stockTrend=0;
   prevMoney=players.map(p=>totalAssets(p));prevAssetRank=[];prevMood=players.map(p=>p.mood);
   stageMoodKey=null;
   $("#setup").style.display="none";
@@ -3313,7 +3313,7 @@ async function maybeBegFromIncome(p,income,text){
 }
 async function begEvent(p,begText,amount){p.begCount++;
   // a happy frenemy gets cocky and asks for more; a desperate one asks for less
-  const moodMult=p.mood>=SUPER_MOOD?(SUPER_BEG_MULT[GOAL]||4):p.mood>=65?1.5:p.mood>=50?1.25:p.mood<30?0.8:1;
+  const moodMult=p.mood>=SUPER_MOOD?(SUPER_BEG_MULT[GOAL]||3):p.mood>=65?2:p.mood>=50?1.5:p.mood<30?0.8:1;
   amount=Math.max(10000,roundMoney(amount*moodMult*((p.job&&p.job.begMult)||1)));
   // late-game drama: near the goal the frenemy asks for more
   if(p.pos>=GOAL*0.85)amount=roundMoney(amount*1.5);
@@ -3358,7 +3358,7 @@ async function begEvent(p,begText,amount){p.begCount++;
     p.payStreak=(p.payStreak||0)+1;
     // ogori combo: consecutive paying recovers more (reset by ignoring).
     // No diminishing at high mood, so mood 95 is reachable by keeping the combo.
-    const gain=3+Math.round(Math.min(p.payStreak,6)*0.9)+((p.job&&p.job.payBonus)||0);
+    const gain=2+Math.round(Math.min(p.payStreak,6)*0.6)+((p.job&&p.job.payBonus)||0);
     changeMood(p,gain,`奢った（奢りコンボ${p.payStreak}回）`);
     log(`${p.name}は${fmt(amount)}奢った（奢りコンボ${p.payStreak}回・機嫌${p.mood}）`);
     render();
