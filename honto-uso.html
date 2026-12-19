@@ -131,6 +131,13 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 12px cal
 .stamp{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}
 .stamp div{font-size:54px;white-space:nowrap;font-weight:1000;color:#ffd95e;-webkit-text-stroke:3px #2b1b4d;text-shadow:0 6px 0 #2b1b4d,0 14px 34px rgba(0,0,0,.55);transform:rotate(-7deg);animation:stampin .45s cubic-bezier(.2,2.2,.4,1)}
 @keyframes stampin{from{transform:scale(2.6) rotate(6deg);opacity:0}to{transform:scale(1) rotate(-7deg);opacity:1}}
+.panel>.bigbtn:last-child{margin-top:auto}
+.panel>.btnrow:last-child{margin-top:auto;padding-top:10px}
+.panel .bigbtn{position:sticky;bottom:0;z-index:2}
+.panel .hand{margin-top:auto}
+.setup .startbtn{position:sticky;bottom:8px;z-index:2}
+.pcard.act .big{font-size:34px}
+.pickwarn{text-align:center;font-weight:900;font-size:13px;color:#b5172e;background:#ffe3e3;border-radius:12px;padding:8px;margin-top:8px}
 .modal{position:fixed;inset:0;background:rgba(20,10,4,.72);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .modal .sheet{background:var(--paper);color:var(--ink);width:min(520px,100%);max-height:88dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
 .modal h2{margin:0 0 10px}.modal h3{margin:16px 0 5px;font-size:15.5px}
@@ -144,7 +151,9 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 12px cal
  .panel{padding:10px}.panel .sub{font-size:12px;line-height:1.4}.log{padding:5px 9px}.colorbtn{padding:8px 2px}.kindseg button{padding:7px}.valgrid button{padding:8px 2px}
  .picker .bubble{font-size:16px!important;padding:8px;margin-top:8px!important}
  .scoretable td,.scoretable th{padding:6px 5px;font-size:13px;white-space:nowrap}
- .bigbtn{padding:12px}.decrow{padding:6px 9px;margin-top:6px}
+ .bigbtn{padding:12px}.decrow{padding:5px 9px;margin-top:5px}.decrow .avatar{width:30px;height:30px;font-size:17px}
+ .decrow .mini button{padding:8px 10px}.tell{padding:6px;margin-bottom:6px;font-size:12.5px}
+ .colorbtn{padding:7px 2px}.valgrid button{padding:7px 2px}.kindseg{margin:6px 0}.picker .prow2{margin:6px 0}
 }
 </style>
 </head>
@@ -276,7 +285,8 @@ function executePlay(idx,card,declared,faceDown,einsDeclared){
  p.hand=p.hand.filter(c=>c.id!==card.id);
  S.pending={actor:idx,card,declared,faceDown,eins:einsDeclared,inTransit:true};
  S.selectedId=null;S.drawnId=null;S.picker=null;
- if(einsDeclared&&p.hand.length===1){log(p.name+'「Eins!」🎉');showStamp('Eins!');}
+ const einsStamp=einsDeclared&&p.hand.length===1;
+ if(einsStamp)log(p.name+'「Eins!」🎉');
  if(faceDown){
   p.declaredCount++;
   const lie=!sameIdentity(card,declared);
@@ -284,9 +294,11 @@ function executePlay(idx,card,declared,faceDown,einsDeclared){
   S.challenge={actor:idx,declared,tell,lie,decisions:{}};
   for(const o of othersOf(idx))S.challenge.decisions[o]=null;
   log(p.name+'が伏せて「'+identityLabel(declared)+'」と宣言');
-  S.phase='challenge';render();
+  S.phase='challenge';
+  if(einsStamp)showStamp('Eins!');else render();
   scheduleCpuDecisions(S.challenge.decisions,othersOf(idx),o=>cpuChallengeDecision(o,idx,declared,tell),()=>resolveChallenge());
  }else{
+  if(einsStamp)showStamp('Eins!');
   log(p.name+'が'+identityLabel(declared)+'を出した');
   setField(card,declared,false);
   S.pending.inTransit=false;
@@ -358,7 +370,7 @@ function finishReveal(){
 }
 function applyEffect(identity,actor){
  const ap=S.players[actor];
- if(identity.type==='wildChallenge'){startWildChallenge(actor,identity.color);return;}
+ if(identity.type==='wildChallenge'){startWildChallenge(actor,identity.color,S.pending?S.pending.eins:false);return;}
  let next;
  if(identity.type==='num'){next=step(actor,1);}
  else if(identity.type==='reverse'){S.direction*=-1;next=step(actor,1);log('進行方向が反転！⇄');}
@@ -390,8 +402,8 @@ function resolveLastPhase(){
  advance(lp.next);
 }
 /* ===== wild challenge ===== */
-function startWildChallenge(actor,color){
- S.wc={actor,color,order:othersOf(actor),pos:0,submissions:{},stage:'submit',lastResult:null};
+function startWildChallenge(actor,color,einsDeclared){
+ S.wc={actor,color,eins:!!einsDeclared,order:othersOf(actor),pos:0,submissions:{},stage:'submit',lastResult:null};
  log(S.players[actor].name+'の挑戦ワイルド！色は'+colorOf(color).name+'。みんな伏せて出してね 🎭');
  S.pending=null;
  nextSubmitter();
@@ -442,8 +454,10 @@ function finalizeWildChallenge(){
   }
  }
  const next=step(wc.actor,1);
+ const actorHand=S.players[wc.actor].hand.length,actorEins=wc.eins;
  S.wc=null;
  if(finishers.length){finishRound(finishers);return;}
+ if(actorHand===1&&!actorEins){startLastPhase(wc.actor,next);return;}
  advance(next);
 }
 function cpuAccuse(){
@@ -604,13 +618,14 @@ function cardHTML(card,opts){
  else{glyph='🎭';corner='✦挑戦';}
  const wm=c?c.shape:'✦';
  const seal=card&&card.bluff&&opts.showSeal?'<div class="bluffseal">🎭伏せ</div>':'';
- return '<div class="pcard '+cls+(opts.cls?' '+opts.cls:'')+'" '+(opts.onclick?'onclick="'+opts.onclick+'"':'')+'>'+
+ return '<div class="pcard '+cls+(ACTIONS[idn.type]?' act':'')+(opts.cls?' '+opts.cls:'')+'" '+(opts.onclick?'onclick="'+opts.onclick+'"':'')+'>'+
   '<div class="wm">'+wm+'</div><div class="corner">'+corner+'</div><div class="big">'+glyph+'</div>'+
   '<div class="corner br">'+corner+'</div>'+seal+'</div>';
 }
 function seatsHTML(){
+ const active=(S.wc&&S.wc.stage==='submit')?S.wc.order[S.wc.pos]:S.current;
  return '<div class="seats">'+S.players.map((p,i)=>
-  '<div class="seat'+(i===S.current&&S.phase!=='roundEnd'?' current':'')+'"><div class="avatar">'+p.emoji+'</div>'+
+  '<div class="seat'+(i===active&&S.phase!=='roundEnd'?' current':'')+'"><div class="avatar">'+p.emoji+'</div>'+
   '<div style="min-width:0"><b>'+esc(p.name)+'</b><span>手札 '+p.hand.length+(p.human?'':'・'+PERSONALITIES[p.personality].name)+'</span></div>'+
   '<div class="score">'+p.score+'<small>点</small></div></div>').join('')+'</div>';
 }
@@ -624,12 +639,12 @@ function centerHTML(){
    '<div class="cap">'+(f.faceDown?'伏せ：'+esc(identityLabel(f.identity)):esc(identityLabel(f.identity)))+'</div></div></div>';
 }
 function logHTML(){return '<div class="log">'+S.log.slice(0,3).map(m=>'<div>'+esc(m)+'</div>').join('')+'</div>';}
-function handHTML(idx,selectableIds){
+function handHTML(idx,selectableIds,wcColor){
  const p=S.players[idx];
  const cards=p.hand.map(card=>{
-  const playable=isPlayable(card,S.field.identity);
+  const playable=wcColor?card.color===wcColor:isPlayable(card,S.field.identity);
   const selectable=!selectableIds||selectableIds.includes(card.id);
-  const cls=(card.id===S.selectedId?'sel ':'')+(playable&&selectable?'playable ':'')+(!selectable||!playable?'dim':'');
+  const cls=(card.id===S.selectedId?'sel ':'')+(playable&&selectable?'playable ':'')+(!wcColor&&(!selectable||!playable)?'dim':'');
   return cardHTML(card,{showSeal:true,cls,onclick:'selectCard('+card.id+')'});
  }).join('');
  return '<div class="hand">'+cards+'</div>';
@@ -653,7 +668,8 @@ function pickerHTML(context){
  }).join('')+'</div>';
  const chosen={color:pk.color,type:pk.type,value:pk.value};
  const legal=context==='wcSubmit'||isLegalIdentity(chosen,S.field.identity);
- h+='<div class="bubble" style="font-size:18px;margin-top:12px">「<span class="decl">'+esc(identityLabel(chosen))+'</span>」と宣言</div>';
+ h+='<div class="bubble" style="font-size:16px;padding:8px 12px;margin-top:10px">「<span class="decl">'+esc(identityLabel(chosen))+'</span>」と宣言</div>';
+ if(!legal)h+='<div class="pickwarn">この宣言は場に出せないよ。場は'+esc(identityLabel(S.field.identity))+'。色か数字・記号を合わせるか、ワイルド宣言にしてね</div>';
  h+='<button class="bigbtn" '+(legal?'':'disabled')+' onclick="confirmPicker()">この宣言で伏せて出す 🎭</button>';
  h+='<button class="ghostbtn" onclick="cancelPicker()">やめる</button></div>';
  return h;
@@ -701,12 +717,19 @@ function panelHTML(){
   }else{
    const canPlay=sel&&isPlayable(sel,S.field.identity);
    h+='<button class="bigbtn" '+(canPlay?'':'disabled')+' onclick="playSelected()">'+
-    (sel?(sel.bluff?'伏せて宣言する 🎭':'このカードを出す'):'カードを選んでね')+'</button>';
+    (sel?(canPlay?(sel.bluff?'伏せて宣言する 🎭':'このカードを出す'):'そのカードは出せないよ'):'カードを選んでね')+'</button>';
   }
   return h+'</div>';
  }
+ case 'drawnPass':{
+  const p=cur;
+  let h='<div class="panel"><h2>'+esc(p.name)+'の手札</h2><div class="sub">引いたカードは出せないので、このターンはパス。引いたカードを確認してね。</div>';
+  h+=handHTML(S.current,[S.drawnId]);
+  h+='<button class="bigbtn" onclick="passDrawn()">次の人へ</button>';
+  return h+'</div>';
+ }
  case 'declare':
-  return '<div class="panel"><h2>何のカードだと宣言する？</h2><div class="sub">本当でも、うそでもOK。ただし宣言は場に出せるカードでないとダメ。</div>'+pickerHTML('declare')+'</div>';
+  return '<div class="panel"><h2>何のカードだと宣言する？</h2><div class="sub">本当でもうそでもOK。宣言は場に出せるカードでね。</div>'+pickerHTML('declare')+'</div>';
  case 'challenge':{
   const ch=S.challenge,ap=S.players[ch.actor];
   let h='<div class="panel"><div class="bubble">'+esc(ap.name)+'「<span class="decl">'+esc(identityLabel(ch.declared))+'</span>です！」</div>';
@@ -747,7 +770,7 @@ function panelHTML(){
   const hasColor=p.hand.some(c=>c.color===S.wc.color);
   let h='<div class="panel"><h2>'+esc(p.name)+'：1枚伏せて出す</h2><div class="sub">宣言は'+colorOf(S.wc.color).name+'のカード。'+
    (hasColor?'本当の'+colorOf(S.wc.color).name+'を出しても、うそをついてもOK。':colorOf(S.wc.color).name+'を持っていないので、どれを出しても宣言はうそになるよ。')+'</div>';
-  h+=handHTML(idx,null);
+  h+=handHTML(idx,null,S.wc.color);
   h+='<button class="bigbtn" '+(S.selectedId?'':'disabled')+' onclick="startWcDeclare()">このカードを伏せて出す 🎭</button>';
   return h+'</div>';
  }
@@ -763,7 +786,7 @@ function panelHTML(){
    if(sub.status==='pending'){
     right=ap.human?'<div class="mini"><button class="btn-challenge" onclick="accuse('+idx+')">告発！</button></div>':'<div class="st">告発するか考え中…</div>';
    }else if(sub.status==='liar')right='<div class="st">うそだった 🎯</div>';
-   else right='<div class="st">'+esc(sub.status)+'</div>';
+   else right='<div class="st">'+(sub.status==='truthful'?'本当だった':'提出済み')+'</div>';
    h+='<div class="decrow"><div class="avatar">'+p.emoji+'</div><div><b>'+esc(p.name)+'</b><div style="font-size:12px;opacity:.7;font-weight:800">「'+esc(identityLabel(sub.declared))+'」'+(sub.tell?'・'+esc(sub.tell.text):'')+'</div></div>'+right+'</div>';
   }
   if(ap.human)h+='<button class="ghostbtn" onclick="finalizeWildChallenge()">告発をやめて終了</button>';
@@ -814,9 +837,13 @@ function helpHTML(){
  '<h3>得点</h3><p>上がった人は、他の人の残り手札の合計点をもらいます（数字はその数、記号は20点、ワイルド系は50点）。同時上がりの場合は山分けです。500点マッチでは先に500点に届いた人の優勝です。</p>'+
  '<button class="bigbtn" onclick="toggleHelp()">閉じる</button></div></div>';
 }
+let lastRenderPhase=null,scrollHandToEnd=false;
 function render(){
  if(S.fast&&S.phase!=='roundEnd')return;
  const app=document.getElementById('app');
+ const oldHand=app.querySelector('.hand'),oldPanel=app.querySelector('.panel');
+ const keepHandLeft=oldHand?oldHand.scrollLeft:null;
+ const keepPanelTop=(oldPanel&&lastRenderPhase===S.phase)?oldPanel.scrollTop:null;
  let h='<div class="bunting"></div><header><h1>ほんと？うそ？<small>〜ミュンヘン心理戦〜</small></h1>'+
   '<div class="pill">'+(S.screen==='game'?'第'+S.round+'ラウンド・'+(S.mode==='match'?'500点先取':'1ラウンド'):'4人対戦')+'</div>'+
   '<button class="iconbtn" onclick="toggleHelp()" aria-label="遊び方">?</button></header><div class="rauten"></div>';
@@ -825,6 +852,13 @@ function render(){
  if(S.stamp)h+='<div class="stamp"><div>'+esc(S.stamp)+'</div></div>';
  h+=helpHTML();
  app.innerHTML=h;
+ lastRenderPhase=S.phase;
+ const newHand=app.querySelector('.hand'),newPanel=app.querySelector('.panel');
+ if(newPanel&&keepPanelTop!==null)newPanel.scrollTop=keepPanelTop;
+ if(newHand){
+  if(scrollHandToEnd){newHand.scrollLeft=newHand.scrollWidth;scrollHandToEnd=false;}
+  else if(keepHandLeft!==null)newHand.scrollLeft=keepHandLeft;
+ }
 }
 /* ===== UI actions ===== */
 function setHumans(n){S.humans=n;render();}
@@ -834,7 +868,10 @@ function revealHand(){S.phase='hand';render();}
 function revealWcHand(){S.phase='wcHand';render();}
 function toggleEins(){S.einsToggle=!S.einsToggle;render();}
 function selectCard(id){
- if(S.phase==='hand'&&S.drawnId!==null&&id!==S.drawnId)return;
+ if((S.phase==='hand'||S.phase==='drawnPass')&&S.drawnId!==null){
+  if(id!==S.drawnId)return;
+  S.selectedId=id;render();return;
+ }
  S.selectedId=S.selectedId===id?null:id;render();
 }
 function currentHandPlayer(){
@@ -843,7 +880,7 @@ function currentHandPlayer(){
 }
 function playSelected(){
  const idx=S.current,p=S.players[idx];
- const card=p.hand.find(c=>c.id===S.selectedId);
+ const card=p.hand.find(c=>c.id===S.selectedId)||(S.drawnId!==null?p.hand.find(c=>c.id===S.drawnId):null);
  if(!card||!isPlayable(card,S.field.identity))return;
  if(card.bluff){
   const actual=identityOf(card);
@@ -855,37 +892,40 @@ function playSelected(){
  }else executePlay(idx,card,identityOf(card),false,S.einsToggle);
 }
 function humanDraw(){
+ if(S.phase!=='hand'||S.drawnId!==null)return;
  const idx=S.current;
  const drawn=drawCards(idx,1);
  log(S.players[idx].name+'は出せるカードがなく1枚引いた');
- if(drawn.length&&isPlayable(drawn[0],S.field.identity)){
-  S.drawnId=drawn[0].id;S.selectedId=drawn[0].id;render();
- }else{
-  render();
-  later(()=>advance(step(idx,1)),900);
- }
+ if(!drawn.length){advance(step(idx,1));return;}
+ S.drawnId=drawn[0].id;S.selectedId=drawn[0].id;scrollHandToEnd=true;
+ if(!isPlayable(drawn[0],S.field.identity))S.phase='drawnPass';
+ render();
 }
+function passDrawn(){advance(step(S.current,1));}
 function keepDrawn(){log(S.players[S.current].name+'は引いたカードを持っておいた');advance(step(S.current,1));}
 function startWcDeclare(){
  const idx=S.wc.order[S.wc.pos];
  S.picker={context:'wcSubmit',cardId:S.selectedId,color:S.wc.color,kind:'num',type:'num',value:1};
  S.phase='wcDeclare';render();
 }
-function pickerColor(c){S.picker.color=c;render();}
+function pickerColor(c){if(!S.picker)return;S.picker.color=c;render();}
 function pickerKind(k){
+ if(!S.picker)return;
  S.picker.kind=k;
- if(k==='num'){S.picker.type='num';S.picker.value=1;}
- else if(k==='action'){S.picker.type='draw2';S.picker.value=null;}
+ const f=S.field.identity;
+ if(k==='num'){S.picker.type='num';S.picker.value=(f.type==='num'&&S.picker.color!==f.color)?f.value:1;}
+ else if(k==='action'){S.picker.type=ACTIONS[f.type]?f.type:'draw2';S.picker.value=null;}
  else{S.picker.type='wild';S.picker.value=null;}
  render();
 }
-function pickerValue(type,value){S.picker.type=type;S.picker.value=value;render();}
+function pickerValue(type,value){if(!S.picker)return;S.picker.type=type;S.picker.value=value;render();}
 function cancelPicker(){
+ if(!S.picker)return;
  const ctx=S.picker.context;S.picker=null;
  S.phase=ctx==='wcSubmit'?'wcHand':'hand';render();
 }
 function confirmPicker(){
- const pk=S.picker;
+ const pk=S.picker;if(!pk)return;
  const declared={color:pk.color,type:pk.type,value:pk.value};
  if(pk.context==='declare'){
   const idx=S.current,card=S.players[idx].hand.find(c=>c.id===pk.cardId);
