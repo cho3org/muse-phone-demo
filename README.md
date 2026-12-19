@@ -26,6 +26,12 @@
 
 - 公開ページ: https://cho3org.github.io/muse-phone-demo/sugoroku.html
 
+## ほんと？うそ？
+
+スマホを回して遊ぶ4人対戦の心理戦カードゲームです。人間1〜4人で、足りない人数はCPUが参加します。伏せカードを宣言して出し、本当かうそかを読み合います。残り1枚になったら「Eins!」と宣言します。
+
+- 公開ページ: https://cho3org.github.io/muse-phone-demo/honto-uso.html
+
 ## 英単語 友情崩壊特急 金欠フレネミー
 
 全体が金色の英単語学習アプリです。単語カード、クイズ、リスニング、復習、記録つき。非公式ファンアプリです。
@@ -39,6 +45,7 @@
 - `suika.html` — すいかゲーム
 - `math-puzzle.html` — Mathパズルクエスト
 - `sugoroku.html` — 人生すごろく 隣の金欠フレネミー
+- `honto-uso.html` — ほんと？うそ？
 - `frenemy.html` — 英単語 友情崩壊特急 金欠フレネミー
 - 外部ライブラリやビルド工程はありません
 
