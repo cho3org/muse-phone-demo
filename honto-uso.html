@@ -128,6 +128,10 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 10px 10p
 #hand .card.ng{opacity:.68;filter:grayscale(.35) brightness(.92)}
 #hand .card.drawn{box-shadow:0 0 0 3px #2fa84f,0 10px 16px rgba(0,0,0,.35)}
 #hand .card.sel{transform:translateY(-24px);z-index:4;box-shadow:0 0 0 3px #2fa84f,0 0 0 6px #ffd23f,0 12px 18px rgba(0,0,0,.4)}
+#hand .card.multiok{transform:translateY(-8px);z-index:2;opacity:.92;filter:none;box-shadow:0 0 0 3px #fff,0 0 0 5px #2fa84f,0 8px 14px rgba(0,0,0,.3);cursor:pointer}
+#hand .card.anchor{box-shadow:0 0 0 3px #ffd23f,0 0 0 6px #e63946,0 10px 16px rgba(0,0,0,.35)}
+.card .selorder{position:absolute;left:3px;bottom:3px;z-index:5;width:20px;height:20px;border-radius:50%;background:#177a3c;color:#fff;border:2px solid #fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+#btnrow button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
 .setupscroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:6px;scrollbar-width:none}
 .setupscroll::-webkit-scrollbar{display:none}
 .rulerow{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:7px 12px;margin-top:6px;width:100%;border:2px solid transparent;cursor:pointer;font-family:inherit;text-align:left}
@@ -214,7 +218,7 @@ const HUMAN_AV=['😀','😎','🤠','🥳'];
 const ANIM=2; /* animation duration multiplier (2 = half speed) */
 const RULE_DEFS=[
  {id:'stack',name:'重ねがけ',desc:'+2には+2/+4、+4には+4を重ねて回避。引く枚数が積み上がる'},
- {id:'multi',name:'同じ数字まとめ出し',desc:'同じ数字のカードを何枚でもまとめて出せる'},
+ {id:'multi',name:'同じ数字まとめ出し',desc:'同じ数字なら他の色もまとめて出せる（場に出せる1枚を含むこと。最後に出した色が場の色になる）'},
  {id:'noSymbolFinish',name:'記号で上がれない',desc:'最後の1枚が記号・ワイルドでは上がれず、引くしかない'}];
 function loadRules(){
   const base={master:false,stack:false,multi:false,noSymbolFinish:false};
@@ -491,6 +495,25 @@ function showFx(text,seat,floatText){
 }
 
 function humanPlayable(){return S.players[S.current].hand.filter(c=>playableFor(c,S.current));}
+function isMultiAnchor(c,idx){
+  return !!c&&c.type==='num'&&!S.pendingDraw&&isPlayable(c,S.field);
+}
+function multiGroup(p,value){return p.hand.filter(c=>c.type==='num'&&c.value===value);}
+function canStartMulti(card,idx){
+  if(!ruleOn('multi')||!card||card.type!=='num'||S.drawnId!==null||S.pendingDraw)return false;
+  const p=S.players[idx===undefined?S.current:idx];
+  const group=multiGroup(p,card.value);
+  return group.length>1&&group.some(c=>isMultiAnchor(c,idx));
+}
+function multiSelectionValid(){
+  if(!S.multiSel||!S.multiSel.length)return false;
+  const p=S.players[S.current];
+  return S.multiSel.some(id=>isMultiAnchor(p.hand.find(c=>c.id===id),S.current));
+}
+function humanHasPlay(){
+  const p=S.players[S.current];
+  return humanPlayable().length>0||p.hand.some(c=>canStartMulti(c,S.current));
+}
 function tapCard(id){
   if(S.phase!=='hand')return;
   const p=S.players[S.current];
@@ -504,21 +527,20 @@ function tapCard(id){
     render();return;
   }
   if(S.drawnId!==null&&id!==S.drawnId)return;
+  if(canStartMulti(card,S.current)){
+    S.multiSel=[id];S.multiValue=card.value;render();return;
+  }
   if(!playableFor(card,S.current)){
     if(ruleOn('noSymbolFinish')&&p.hand.length===1&&card.type!=='num'&&isPlayable(card,S.field)){
       showFx('記号では上がれないよ！引いてね',S.current,'');render();
     }
     return;
   }
-  if(ruleOn('multi')&&card.type==='num'&&S.drawnId===null&&
-     p.hand.filter(c=>c.type==='num'&&c.value===card.value).length>1){
-    S.multiSel=[id];S.multiValue=card.value;render();return;
-  }
   if(isWild(card)){S.pendingWildId=id;S.phase='colorPick';render();return;}
   executePlay(S.current,card,null,S.einsArmed);
 }
 function confirmMulti(){
-  if(!S.multiSel||!S.multiSel.length)return;
+  if(!S.multiSel||!S.multiSel.length||!multiSelectionValid())return;
   const p=S.players[S.current];
   const cards=S.multiSel.map(id=>p.hand.find(c=>c.id===id)).filter(Boolean);
   if(!cards.length){S.multiSel=null;render();return;}
@@ -537,7 +559,7 @@ function cancelColorPick(){S.pendingWildId=null;S.phase='hand';render();}
 function armEins(){
   if(S.phase!=='hand')return;
   const p=S.players[S.current];
-  const leaves1=p.hand.length===2||(S.multiSel&&p.hand.length-S.multiSel.length===1);
+  const leaves1=(S.multiSel?p.hand.length-S.multiSel.length===1&&multiSelectionValid():p.hand.length===2);
   if(!leaves1)return;
   S.einsArmed=!S.einsArmed;render();
 }
@@ -655,7 +677,7 @@ async function cpuAct(idx,tok){
   await executePlay(idx,cards[cards.length-1],color,willEins,{cards:cards});
 }
 
-function cardHTML(c,cls,extra){
+function cardHTML(c,cls,extra,badge){
   let glyph,corner,wm='';
   if(c.type==='num'){glyph=c.value;corner=c.value;wm=colorOf(c.color).shape;}
   else if(ACTIONS[c.type]){glyph=ACTIONS[c.type].glyph;corner=ACTIONS[c.type].label;wm=colorOf(c.color).shape;}
@@ -665,7 +687,7 @@ function cardHTML(c,cls,extra){
     (wm?'<span class="wm">'+wm+'</span>':'')+
     '<span class="corner tl">'+corner+'</span>'+
     '<span class="glyph">'+glyph+'</span>'+
-    '<span class="corner br">'+corner+'</span></div>';
+    '<span class="corner br">'+corner+'</span>'+(badge?'<span class="selorder">'+badge+'</span>':'')+'</div>';
 }
 function seatsHTML(){
   const nextIdx=S.phase==='roundEnd'?-1:stepA(S.current,1);
@@ -684,7 +706,7 @@ function seatsHTML(){
 }
 function tableHTML(){
   const fc=colorOf(S.field.color);
-  const drawMe=S.phase==='hand'&&humanPlayable().length===0&&S.drawnId===null&&!S.multiSel;
+  const drawMe=S.phase==='hand'&&!humanHasPlay()&&S.drawnId===null&&!S.multiSel;
   return '<div id="table">'+
     '<div class="pile"><div class="card deck'+(drawMe?' drawme':'')+'" onclick="humanDraw()">'+
       '<span class="pretzel">🥨</span></div>'+
@@ -708,10 +730,10 @@ function instructionText(){
   if(S.phase==='cpu'||S.phase==='fx')return{main:p.name+'の番…',sub:''};
   if(S.pendingDraw)return{main:'+'+S.pendingDraw.amount+'枚が迫ってる！',sub:''};
   if(S.multiSel)return{main:'同じ数字「'+S.multiValue+'」をまとめて出す？',
-    sub:S.multiSel.length+'枚選択中'};
+    sub:multiSelectionValid()?S.multiSel.length+'枚選択中・最後の色が場になるよ':'場に出せる「'+S.multiValue+'」も選んでね'};
   if(S.drawnId!==null)return{main:'引いたカード、出せるよ！',sub:''};
   const ok=humanPlayable();
-  if(!ok.length){
+  if(!humanHasPlay()){
     if(ruleOn('noSymbolFinish')&&p.hand.length===1&&p.hand[0].type!=='num')
       return{main:'記号では上がれないよ',sub:''};
     return{main:'出せるカードがないよ',sub:''};
@@ -728,19 +750,23 @@ function actionHTML(){
     '<span class="sub">'+ins.sub+'</span></div>';
   if(S.phase==='hand'||S.phase==='colorPick'){
     h+='<div id="hand">'+p.hand.map(c=>{
-      let ok,cls='';
+      let ok,cls='',badge=0;
       if(S.multiSel){
         ok=c.type==='num'&&c.value===S.multiValue;
-        cls=S.multiSel.includes(c.id)?'sel':(ok?'ok':'ng');
+        const selIdx=S.multiSel.indexOf(c.id);
+        badge=selIdx>=0?selIdx+1:0;
+        cls=selIdx>=0?'sel':(ok?(isMultiAnchor(c,S.current)?'ok anchor':'multiok'):'ng');
+        if(selIdx>=0&&isMultiAnchor(c,S.current))cls+=' anchor';
       }else{
         ok=S.phase==='hand'&&playableFor(c,S.current)&&(S.drawnId===null||c.id===S.drawnId);
-        cls=ok?'ok':'ng';
+        const multiStart=S.phase==='hand'&&canStartMulti(c,S.current);
+        cls=ok?'ok'+(multiStart?' anchor':''):(multiStart?'multiok':'ng');
       }
       return cardHTML(c,cls+(c.id===S.drawnId?' drawn':''),
-        'data-card="'+c.id+'" onclick="tapCard('+c.id+')"');
+        'data-card="'+c.id+'" onclick="tapCard('+c.id+')"',badge);
     }).join('')+'</div>';
-    const leaves1=p.hand.length===2||(S.multiSel&&p.hand.length-S.multiSel.length===1);
-    if(leaves1&&S.drawnId===null&&(humanPlayable().length>0||S.multiSel)){
+    const leaves1=S.multiSel?p.hand.length-S.multiSel.length===1&&multiSelectionValid():p.hand.length===2;
+    if(leaves1&&S.drawnId===null&&(humanHasPlay()||S.multiSel)){
       h+='<button id="einsbtn" class="'+(S.einsArmed?'armed':'')+'" onclick="armEins()">'+
         (S.einsArmed?'✓ Eins! 宣言済み':'📣 Eins!')+'</button>';
     }
@@ -750,13 +776,15 @@ function actionHTML(){
           c.shape+' '+c.name+'</button>').join('')+'</div>'+
         '<div id="btnrow"><button class="btn-sub" onclick="cancelColorPick()">やめる</button></div>';
     }else if(S.multiSel){
-      h+='<div id="btnrow"><button class="btn-main" onclick="confirmMulti()">まとめて出す（'+S.multiSel.length+'枚）</button>'+
+      const multiOk=multiSelectionValid();
+      h+='<div id="btnrow"><button class="btn-main" onclick="confirmMulti()"'+(multiOk?'':' disabled')+'>'+
+        (multiOk?'まとめて出す（'+S.multiSel.length+'枚）':'出せる'+S.multiValue+'を含めてね')+'</button>'+
         '<button class="btn-sub" onclick="cancelMulti()">やめる</button></div>';
     }else if(S.pendingDraw){
       h+='<div id="btnrow"><button class="btn-danger" onclick="humanDraw()">'+S.pendingDraw.amount+'枚引く（パス）</button></div>';
     }else if(S.drawnId!==null){
       h+='<div id="btnrow"><button class="btn-sub" onclick="keepDrawn()">持っておく（パス）</button></div>';
-    }else if(humanPlayable().length===0){
+    }else if(!humanHasPlay()){
       h+='<div id="btnrow"><button class="btn-main" onclick="humanDraw()">'+
         '山札から1枚引く'+'</button></div>';
     }
@@ -900,7 +928,7 @@ window.__game={state:()=>S,start:(humans,mode)=>startMatch(humans,mode||'quick')
   setFast:v=>{S.fast=!!v;},setSeed:n=>{rngState=n||1;},
   buildDeck,conservation,isPlayable,humanPlayable,
   tapCard,pickColor,humanDraw,keepDrawn,armEins,confirmCover,humanPointOut,startRound,
-  setRules:r=>{Object.assign(S.rules,r);render();},toggleRule,confirmMulti,cancelMulti,
+  setRules:r=>{Object.assign(S.rules,r);render();},toggleRule,confirmMulti,cancelMulti,canStartMulti,multiSelectionValid,humanHasPlay,isMultiAnchor,
   toggleMaster,executePlay,beginTurn,render,ANIM};
 </script>
 </body>
