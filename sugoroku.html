@@ -784,7 +784,7 @@
         最初に職業ルーレットで職業が決まる。給料日マスは通り過ぎても給料がもらえ、🔀分岐では💰お金・✚安全・😊フレネミー・♥人生の4ルートから選べる（長さと効果が違う）。🛑節目・⬆️出世マスは全員必ず止まる（出世はルーレットで出世・そのまま・転職・失業）。<br>
         🏠家は現金購入・保有1つまで・清算で2倍。🛍️お土産は清算で1.5倍。📈株価変動マスで全員の株価が0.5／1.5／3倍になり、株は清算で株価の1.5倍（1回50株まで）。🛡️保険、💍結婚・👶子ども（ご祝儀あり）もある。現金が足りないと約束手形（借金）になり、自分の番に🧾ボタンで元金だけ途中返済できる。お金は1万円単位。<br>
         ゴール直前の10マスは大変動ゾーン。💰大儲け（+26〜38%）・💸大損失（−19〜27%）・🎡大変動ルーレット（+42%〜−25%）が並ぶ逆転ゾーンで、通り過ぎることもある。<br>
-        たかりはもらった額の2〜3割前後（機嫌がいいと多めにねだる）。連続で奢る「奢りコンボ」や🌟ご機嫌マス（機嫌+70）で機嫌95以上にするとスーパーフレネミー化し、自分の番のたびに資産トップの総資産の10%（上限70万円・盤面長で変動）を奪う（半分は自分のもの）。ただし維持中はおねだりが3倍に跳ね上がる。機嫌が95未満に戻るまで続く。
+        たかりはもらった額の10〜25%（機嫌がいいと多めにねだる）。連続で奢る「奢りコンボ」や🌟ご機嫌マス（機嫌+70）で機嫌95以上にするとスーパーフレネミー化し、自分の番のたびに資産トップの総資産の10%（上限50万円・盤面長で変動）を奪う（半分は自分のもの）。ただし維持中はおねだりが2倍に跳ね上がる。機嫌が95未満に戻るまで続く。
       </details>
     </div>
   </section>
@@ -1350,8 +1350,8 @@ const EXPLODE_MOOD_RESET=45;
    balanced/pay/ignore win split near 40/30/30. */
 const SUPER_MOOD=95;
 const SUPER_STEAL_PCT=0.10;
-const SUPER_BEG_MULT={40:3,80:3,120:3};
-const SUPER_STEAL_CAP={40:400000,80:700000,120:600000};
+const SUPER_BEG_MULT={40:2,80:2,120:2};
+const SUPER_STEAL_CAP={40:300000,80:500000,120:400000};
 /* insurance: premium vs payout tuned so joining is worth it (accident swing ~1.1M) */
 const INS_PREMIUM=260000, INS_BOTH=460000, INS_PAYOUT=1250000;
 const GOOD_THINGS=[
@@ -3307,19 +3307,17 @@ function explosionChance(mood,boost=0){
   if(mood>=32)return 0;
   return Math.min(0.95,(32-mood)/32*0.4+boost); // mood 0 -> 40%
 }
-/* income events: 70% chance the frenemy begs 10-20% of the amount gained */
+/* income events: 70% chance the frenemy begs 10-25% of the amount gained, no cap */
 async function maybeBegFromIncome(p,income,text){
   if(income<=0)return;
   if(rnd01()>=0.7){changeMood(p,-3,"収入への嫉妬");render();return}
-  const amount=clamp(roundMoney(income*(0.085+rnd01()*0.36)),10000,900000);
+  const amount=roundMoney(income*(0.10+rnd01()*0.15));
   await begEvent(p,text||pick(BEG_EXTRA),amount);
 }
 async function begEvent(p,begText,amount){p.begCount++;
   // a happy frenemy gets cocky and asks for more; a desperate one asks for less
-  const moodMult=p.mood>=SUPER_MOOD?(SUPER_BEG_MULT[GOAL]||3):p.mood>=65?2:p.mood>=50?1.5:p.mood<30?0.8:1;
+  const moodMult=p.mood>=SUPER_MOOD?(SUPER_BEG_MULT[GOAL]||2):p.mood>=65?1.5:p.mood>=50?1.25:1;
   amount=Math.max(10000,roundMoney(amount*moodMult*((p.job&&p.job.begMult)||1)));
-  // late-game drama: near the goal the frenemy asks for more
-  if(p.pos>=GOAL*0.85)amount=roundMoney(amount*1.5);
   const chanceAfter=explosionChance(clamp(p.mood-Math.round(IGNORE_MOOD*((p.job&&p.job.ignoreMult)||1)),0,100));
   const risk=chanceAfter>0?`⚠️ 無視すると爆発確率 約${Math.round(chanceAfter*100)}%`:"";
   say(pick(LINES.begIntro));intrudeStage();
@@ -3361,7 +3359,7 @@ async function begEvent(p,begText,amount){p.begCount++;
     p.payStreak=(p.payStreak||0)+1;
     // ogori combo: consecutive paying recovers more (reset by ignoring).
     // No diminishing at high mood, so mood 95 is reachable by keeping the combo.
-    const gain=2+Math.round(Math.min(p.payStreak,6)*0.6)+((p.job&&p.job.payBonus)||0);
+    const gain=1+Math.round(Math.min(p.payStreak,6)*0.5)+((p.job&&p.job.payBonus)||0);
     changeMood(p,gain,`奢った（奢りコンボ${p.payStreak}回）`);
     log(`${p.name}は${fmt(amount)}奢った（奢りコンボ${p.payStreak}回・機嫌${p.mood}）`);
     render();
