@@ -162,10 +162,11 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 10px 10p
 #cover{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
 #cover .big{font-size:34px;font-weight:900;text-shadow:0 2px 4px rgba(0,0,0,.45)}
 #cover .av{font-size:76px}
-#stamp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:30}
+#stamp{position:fixed;inset:0;max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:30}
+#stamp[hidden]{display:none}
 #stamp span{font-size:74px;font-weight:900;color:#fff;background:#d90429;border:5px solid #fff;
-  border-radius:20px;padding:8px 30px;transform:rotate(-9deg);box-shadow:0 14px 34px rgba(0,0,0,.5);
-  animation:stampin calc(.32s*var(--anim)) cubic-bezier(.2,1.6,.4,1)}
+  border-radius:20px;padding:8px 30px;transform:rotate(-9deg);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#stamp span.play{animation:stampin calc(.32s*var(--anim)) cubic-bezier(.2,1.6,.4,1)}
 @keyframes stampin{from{transform:rotate(-9deg) scale(2.4);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:1}}
 #fx{position:absolute;left:0;right:0;top:34%;display:flex;justify-content:center;pointer-events:none;z-index:29}
 #fx span{font-size:30px;font-weight:900;background:rgba(20,12,4,.82);border:2px solid #ffd23f;color:#ffe9a8;
@@ -198,6 +199,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 10px 10p
 </head>
 <body>
 <div id="app"></div>
+<div id="stamp" hidden><span></span></div>
 <script>
 "use strict";
 const COLORS=[
@@ -218,7 +220,7 @@ const HUMAN_AV=['😀','😎','🤠','🥳'];
 const ANIM=2; /* animation duration multiplier (2 = half speed) */
 const RULE_DEFS=[
  {id:'stack',name:'重ねがけ',desc:'+2には+2/+4、+4には+4を重ねて回避。引く枚数が積み上がる'},
- {id:'multi',name:'同じ数字まとめ出し',desc:'同じ数字なら他の色もまとめて出せる（場に出せる1枚を含むこと。最後に出した色が場の色になる）'},
+ {id:'multi',name:'まとめ出し',desc:'同じ数字・同じ記号・ワイルド同士をまとめて出せる（場に出せる1枚を含むこと。最後に出したカードが場になる。パスは人数分飛ばし、反転は枚数分反転、+2/+4は枚数分積み上がる）'},
  {id:'noSymbolFinish',name:'記号で上がれない',desc:'最後の1枚が記号・ワイルドでは上がれず、引くしかない'}];
 function loadRules(){
   const base={master:false,stack:false,multi:false,noSymbolFinish:false};
@@ -285,7 +287,7 @@ const S={phase:'setup',humans:1,mode:'quick',players:[],deck:[],discard:[],
   einsArmed:false,einsWindow:null,drawnId:null,lastHolder:-1,starter:0,
   stamp:null,fx:null,hitSeat:-1,floatSeat:-1,floatText:'',fast:false,
   token:0,roundResult:null,matchWinner:null,pendingWildId:null,lastPlay:'',
-  rules:loadRules(),pendingDraw:null,multiSel:null,multiValue:null};
+  rules:loadRules(),pendingDraw:null,multiSel:null,multiKey:null,pendingMulti:false};
 function sleep(ms){return S.fast?Promise.resolve():new Promise(r=>setTimeout(r,ms));}
 function sleepAnim(ms){return sleep(ms*ANIM);}
 function ruleOn(id){return !!(S.rules.master&&S.rules[id]);}
@@ -315,11 +317,11 @@ function startMatch(humans,mode){
   startRound();
 }
 function startRound(){
-  S.token++;S.round++;S.turns=0;S.direction=1;S.einsWindow=null;
+  S.token++;S.round++;S.turns=0;S.direction=1;S.einsWindow=null;hideStamp();
   S.einsArmed=false;S.drawnId=null;S.pendingWildId=null;S.roundResult=null;
-  S.pendingDraw=null;S.multiSel=null;S.multiValue=null;
+  S.pendingDraw=null;S.multiSel=null;S.multiKey=null;S.pendingMulti=false;
   S.deck=shuffle(buildDeck());S.discard=[];
-  for(const p of S.players){p.hand=[];p.rank=null;p.roundGain=0;for(let i=0;i<7;i++)p.hand.push(S.deck.pop());sortHand(p.hand);}
+  for(const p of S.players){p.hand=[];p.rank=null;p.roundGain=0;p.einsStamped=false;for(let i=0;i<7;i++)p.hand.push(S.deck.pop());sortHand(p.hand);}
   let first;
   do{first=S.deck.pop();if(first.type!=='num'){S.deck.unshift(first);first=null;}}while(!first);
   S.discard.push(first);
@@ -348,7 +350,7 @@ function drawCards(idx,n){
 async function beginTurn(idx){
   if(S.players[idx].rank)idx=stepA(idx,1);
   const tok=S.token;
-  S.current=idx;S.einsArmed=false;S.drawnId=null;S.pendingWildId=null;S.multiSel=null;S.multiValue=null;
+  S.current=idx;S.einsArmed=false;S.drawnId=null;S.pendingWildId=null;S.multiSel=null;S.multiKey=null;S.pendingMulti=false;
   const p=S.players[idx];
   if(p.human){
     if(S.humans>=2&&S.lastHolder!==idx){S.phase='cover';}
@@ -394,15 +396,16 @@ async function executePlay(idx,card,chosenColor,einsDeclared,opts){
   p.hand=p.hand.filter(c=>!ids.has(c.id));
   for(const c of cards)S.discard.push(c);
   S.field={card:top,color:chosenColor||top.color};
-  S.turns++;S.drawnId=null;S.pendingWildId=null;S.multiSel=null;S.multiValue=null;
+  S.turns++;S.drawnId=null;S.pendingWildId=null;S.multiSel=null;S.multiKey=null;S.pendingMulti=false;
   let msg=cards.length>1
-    ? p.name+'は「'+cardLabel(cards[0])+'」など同じ数字を'+cards.length+'枚まとめて出した'
+    ? p.name+'は「'+cardLabel(cards[0])+'」など'+groupLabel(groupKey(top))+'を'+cards.length+'枚まとめて出した'
     : p.name+'は「'+cardLabel(top)+'」を出した';
   if(isWild(top))msg+='（'+colorOf(S.field.color).name+'指定）';
   S.lastPlay=msg;log(msg);
   const isDrawCard=(top.type==='draw2'||top.type==='wild4');
+  const drawN=(top.type==='draw2'?2:4)*cards.length;
   if(isDrawCard&&ruleOn('stack')){
-    const n=top.type==='draw2'?2:4;
+    const n=drawN;
     const amount=(S.pendingDraw?S.pendingDraw.amount:0)+n;
     S.pendingDraw={amount:amount,kind:top.type,target:stepA(idx,1)};
   }
@@ -413,16 +416,16 @@ async function executePlay(idx,card,chosenColor,einsDeclared,opts){
     for(const pl of S.players)if(!pl.rank)gained+=pl.hand.reduce((sum,c)=>sum+cardPoints(c),0);
     p.roundGain=gained;p.score+=gained;
     log(p.name+'が'+rank+'位で上がり！ +'+gained+'点 🎉');
-    if(rank>=3){await finishRound(idx,top,tok);return;}
+    if(rank>=3){await finishRound(idx,top,tok,cards.length);return;}
     showStamp(rank+'位上がり！');
     S.phase='fx';render();
     await sleepAnim(680);if(tok!==S.token)return;
-    S.stamp=null;
+    hideStamp();
     /* fall through: last-card effect applies to next active player */
   }
   let next=stepA(idx,1),fxText=null,fxSeat=-1,fxFloat='';
   if(isDrawCard){
-    const n=top.type==='draw2'?2:4,v=stepA(idx,1);
+    const n=drawN,v=stepA(idx,1);
     if(ruleOn('stack')){
       fxText=S.players[v].name+'、重ねるか'+S.pendingDraw.amount+'枚引くか！';fxSeat=v;fxFloat='+'+S.pendingDraw.amount+'?';
       log(S.players[v].name+'は重ねるか'+S.pendingDraw.amount+'枚引くか選ぶ');
@@ -434,38 +437,52 @@ async function executePlay(idx,card,chosenColor,einsDeclared,opts){
       next=stepA(idx,2);
     }
   }else if(top.type==='skip'){
+    const skipped=[];
+    for(let k=1;k<=cards.length;k++)skipped.push(S.players[stepA(idx,k)].name);
     const v=stepA(idx,1);
-    fxText=S.players[v].name+' パス ⊘';fxSeat=v;fxFloat='パス';
-    log(S.players[v].name+'はパス');
-    next=stepA(idx,2);
+    fxText=skipped.join('・')+' パス ⊘';fxSeat=v;fxFloat='パス×'+cards.length;
+    log(skipped.join('・')+'はパス'+(cards.length>1?'（パス'+cards.length+'枚）':''));
+    next=stepA(idx,cards.length+1);
   }else if(top.type==='reverse'){
-    S.direction*=-1;
-    fxText='方向反転 ⇄ '+(S.direction>0?'時計回り':'反時計回り');
-    log('方向が反転した ⇄');
-    next=(activeCount()===2&&!p.rank)?idx:stepA(idx,1);
+    if(cards.length%2===1)S.direction*=-1;
+    fxText=(cards.length>1?'反転×'+cards.length+' ⇄ ':'方向反転 ⇄ ')+(S.direction>0?'時計回り':'反時計回り');
+    log(cards.length>1
+      ? '反転'+cards.length+'枚で'+(cards.length%2===1?'方向が反転した':'方向は元通り')+' ⇄'
+      : '方向が反転した ⇄');
+    next=(cards.length%2===1&&activeCount()===2&&!p.rank)?idx:stepA(idx,1);
   }
+  let einsFx=null;
   if(p.hand.length===1&&handBefore-cards.length===1){
-    if(einsDeclared){log(p.name+'「Eins!」🎉');showStamp('Eins!');}
+    if(einsDeclared){
+      log(p.name+'「Eins!」🎉');
+      /* Full stamp: humans every time, CPU only first time each round.
+         Later CPU Eins! calls use a small banner (badge + log still show). */
+      if(p.human||!p.einsStamped){showStamp('Eins!');p.einsStamped=true;}
+      else einsFx=p.name+'「Eins!」';
+    }
     else{S.einsWindow={player:idx,id:Date.now()+rnd()};
       const wid=S.einsWindow.id;
       setTimeout(()=>{if(S.einsWindow&&S.einsWindow.id===wid&&tok===S.token){
         cpuPointOutCheck();render();}},S.fast?0:1600*ANIM);}
   }
   S.phase='fx';render();
-  if(fxText){showFx(fxText,fxSeat,fxFloat);render();await sleepAnim(680);}
+  if(fxText||einsFx){
+    showFx(einsFx&&fxText?einsFx+' / '+fxText:(einsFx||fxText),
+      einsFx&&!fxText?idx:fxSeat,fxFloat);
+    render();await sleepAnim(680);}
   else await sleepAnim(p.human?220:360);
   if(tok!==S.token)return;
   S.fx=null;S.hitSeat=-1;S.floatSeat=-1;
   beginTurn(next);
 }
-async function finishRound(thirdIdx,lastCard,tok){
+async function finishRound(thirdIdx,lastCard,tok,lastCount){
   if(S.pendingDraw){
     const v=S.pendingDraw.target,n=S.pendingDraw.amount;
     S.pendingDraw=null;
     drawCards(v,n);
     log(S.players[v].name+'は最後に'+n+'枚引いた');
   }else if(lastCard.type==='draw2'||lastCard.type==='wild4'){
-    const n=lastCard.type==='draw2'?2:4,v=stepA(thirdIdx,1);
+    const n=(lastCard.type==='draw2'?2:4)*(lastCount||1),v=stepA(thirdIdx,1);
     drawCards(v,n);
     log(S.players[v].name+'は最後に'+n+'枚引いた');
   }
@@ -485,9 +502,26 @@ async function finishRound(thirdIdx,lastCard,tok){
   }
   S.phase='roundEnd';render();
 }
+let stampSeq=0;
 function showStamp(text){
   S.stamp=text;
-  setTimeout(()=>{if(S.stamp===text){S.stamp=null;render();}},S.fast?30:1150*ANIM);
+  const id=++stampSeq;
+  const el=document.getElementById('stamp');
+  if(el){
+    const span=el.querySelector('span');
+    span.textContent=text;
+    el.hidden=false;
+    span.classList.remove('play');
+    void span.offsetWidth; /* restart animation exactly once for this stamp */
+    span.classList.add('play');
+  }
+  setTimeout(()=>{if(id===stampSeq)hideStamp();},S.fast?30:1150*ANIM);
+}
+function hideStamp(){
+  stampSeq++;
+  S.stamp=null;
+  const el=document.getElementById('stamp');
+  if(el){el.hidden=true;el.querySelector('span').classList.remove('play');}
 }
 function showFx(text,seat,floatText){
   S.fx=text;S.hitSeat=seat;S.floatSeat=seat;S.floatText=floatText||'';
@@ -495,18 +529,30 @@ function showFx(text,seat,floatText){
 }
 
 function humanPlayable(){return S.players[S.current].hand.filter(c=>playableFor(c,S.current));}
-function isMultiAnchor(c,idx){
-  return !!c&&c.type==='num'&&!S.pendingDraw&&isPlayable(c,S.field);
+function groupKey(c){return c.type==='num'?'num:'+c.value:c.type;}
+function groupLabel(key){
+  if(key.indexOf('num:')===0)return '同じ数字「'+key.slice(4)+'」';
+  if(ACTIONS[key])return '同じ記号「'+ACTIONS[key].name+'」';
+  return key==='wild'?'ワイルド':'ワイルド+4';
 }
-function multiGroup(p,value){return p.hand.filter(c=>c.type==='num'&&c.value===value);}
+function sameGroup(c,key){return !!c&&groupKey(c)===key;}
+function isMultiAnchor(c,idx){
+  return !!c&&!S.pendingDraw&&isPlayable(c,S.field);
+}
+function multiGroup(p,key){return p.hand.filter(c=>sameGroup(c,key));}
 function canStartMulti(card,idx){
-  if(!ruleOn('multi')||!card||card.type!=='num'||S.drawnId!==null||S.pendingDraw)return false;
+  if(!ruleOn('multi')||!card||S.drawnId!==null||S.pendingDraw)return false;
   const p=S.players[idx===undefined?S.current:idx];
-  const group=multiGroup(p,card.value);
+  const group=multiGroup(p,groupKey(card));
   return group.length>1&&group.some(c=>isMultiAnchor(c,idx));
 }
+function multiFinishBanned(){
+  if(!ruleOn('noSymbolFinish')||!S.multiSel||!S.multiKey)return false;
+  const p=S.players[S.current];
+  return S.multiKey.indexOf('num:')!==0&&S.multiSel.length>=p.hand.length;
+}
 function multiSelectionValid(){
-  if(!S.multiSel||!S.multiSel.length)return false;
+  if(!S.multiSel||!S.multiSel.length||multiFinishBanned())return false;
   const p=S.players[S.current];
   return S.multiSel.some(id=>isMultiAnchor(p.hand.find(c=>c.id===id),S.current));
 }
@@ -520,15 +566,15 @@ function tapCard(id){
   const card=p.hand.find(c=>c.id===id);
   if(!card)return;
   if(S.multiSel){
-    if(card.type!=='num'||card.value!==S.multiValue)return;
+    if(!sameGroup(card,S.multiKey))return;
     if(S.multiSel.includes(id))S.multiSel=S.multiSel.filter(x=>x!==id);
     else S.multiSel.push(id);
-    if(!S.multiSel.length){S.multiSel=null;S.multiValue=null;}
+    if(!S.multiSel.length){S.multiSel=null;S.multiKey=null;}
     render();return;
   }
   if(S.drawnId!==null&&id!==S.drawnId)return;
   if(canStartMulti(card,S.current)){
-    S.multiSel=[id];S.multiValue=card.value;render();return;
+    S.multiSel=[id];S.multiKey=groupKey(card);render();return;
   }
   if(!playableFor(card,S.current)){
     if(ruleOn('noSymbolFinish')&&p.hand.length===1&&card.type!=='num'&&isPlayable(card,S.field)){
@@ -543,19 +589,28 @@ function confirmMulti(){
   if(!S.multiSel||!S.multiSel.length||!multiSelectionValid())return;
   const p=S.players[S.current];
   const cards=S.multiSel.map(id=>p.hand.find(c=>c.id===id)).filter(Boolean);
-  if(!cards.length){S.multiSel=null;render();return;}
+  if(!cards.length){S.multiSel=null;S.multiKey=null;render();return;}
+  if(isWild(cards[0])){S.pendingMulti=true;S.phase='colorPick';render();return;}
   executePlay(S.current,cards[cards.length-1],null,S.einsArmed,{cards:cards});
 }
-function cancelMulti(){S.multiSel=null;S.multiValue=null;render();}
-function cancelColorPick(){S.pendingWildId=null;S.phase='hand';render();}
+function cancelMulti(){S.multiSel=null;S.multiKey=null;S.pendingMulti=false;render();}
+function cancelColorPick(){
+  S.pendingWildId=null;S.pendingMulti=false;
+  S.phase='hand';render();
+}
 function pickColor(colorId){
   if(S.phase!=='colorPick')return;
   const p=S.players[S.current];
+  if(S.pendingMulti){
+    const cards=(S.multiSel||[]).map(id=>p.hand.find(c=>c.id===id)).filter(Boolean);
+    S.pendingMulti=false;S.phase='hand';
+    if(cards.length)executePlay(S.current,cards[cards.length-1],colorId,S.einsArmed,{cards:cards});
+    return;
+  }
   const card=p.hand.find(c=>c.id===S.pendingWildId);
   S.phase='hand';
   if(card)executePlay(S.current,card,colorId,S.einsArmed);
 }
-function cancelColorPick(){S.pendingWildId=null;S.phase='hand';render();}
 function armEins(){
   if(S.phase!=='hand')return;
   const p=S.players[S.current];
@@ -668,9 +723,23 @@ async function cpuAct(idx,tok){
   }
   const card=cpuPick(p,playable);
   let cards=[card];
-  if(ruleOn('multi')&&card.type==='num'&&rnd()<.85){
-    cards=p.hand.filter(c=>c.type==='num'&&c.value===card.value);
-    if(!cards.includes(card))cards=[card];
+  if(ruleOn('multi')){
+    const group=multiGroup(p,groupKey(card));
+    if(group.length>1){
+      const st=p.style.style;
+      let prob=.85;
+      if(card.type==='skip'||card.type==='draw2')prob={attack:.85,careful:.55,easy:.5,power:.8}[st];
+      else if(card.type==='reverse')prob={attack:.7,careful:.5,easy:.45,power:.75}[st];
+      else if(card.type==='wild')prob={attack:.35,careful:.15,easy:.3,power:.5}[st];
+      else if(card.type==='wild4')prob={attack:.6,careful:.25,easy:.4,power:.7}[st];
+      if(group.length>=p.hand.length-1)prob=1;
+      if(rnd()<prob){
+        cards=group.slice();
+        if(ruleOn('noSymbolFinish')&&card.type!=='num'&&cards.length>=p.hand.length)
+          cards=cards.slice(0,-1);
+        if(!cards.length)cards=[card];
+      }
+    }
   }
   const willEins=p.hand.length-cards.length===1&&rnd()>=p.style.forget;
   const color=isWild(card)?cpuChooseColor(p):null;
@@ -729,8 +798,10 @@ function instructionText(){
   const p=S.players[S.current],fc=colorOf(S.field.color),f=S.field.card;
   if(S.phase==='cpu'||S.phase==='fx')return{main:p.name+'の番…',sub:''};
   if(S.pendingDraw)return{main:'+'+S.pendingDraw.amount+'枚が迫ってる！',sub:''};
-  if(S.multiSel)return{main:'同じ数字「'+S.multiValue+'」をまとめて出す？',
-    sub:multiSelectionValid()?S.multiSel.length+'枚選択中・最後の色が場になるよ':'場に出せる「'+S.multiValue+'」も選んでね'};
+  if(S.multiSel)return{main:groupLabel(S.multiKey)+'をまとめて出す？',
+    sub:multiFinishBanned()?'記号では上がれないよ（1枚残してね）'
+      :multiSelectionValid()?S.multiSel.length+'枚選択中・最後のカードが場になるよ'
+      :'場に出せる1枚も選んでね'};
   if(S.drawnId!==null)return{main:'引いたカード、出せるよ！',sub:''};
   const ok=humanPlayable();
   if(!humanHasPlay()){
@@ -752,7 +823,7 @@ function actionHTML(){
     h+='<div id="hand">'+p.hand.map(c=>{
       let ok,cls='',badge=0;
       if(S.multiSel){
-        ok=c.type==='num'&&c.value===S.multiValue;
+        ok=sameGroup(c,S.multiKey);
         const selIdx=S.multiSel.indexOf(c.id);
         badge=selIdx>=0?selIdx+1:0;
         cls=selIdx>=0?'sel':(ok?(isMultiAnchor(c,S.current)?'ok anchor':'multiok'):'ng');
@@ -778,7 +849,8 @@ function actionHTML(){
     }else if(S.multiSel){
       const multiOk=multiSelectionValid();
       h+='<div id="btnrow"><button class="btn-main" onclick="confirmMulti()"'+(multiOk?'':' disabled')+'>'+
-        (multiOk?'まとめて出す（'+S.multiSel.length+'枚）':'出せる'+S.multiValue+'を含めてね')+'</button>'+
+        (multiOk?'まとめて出す（'+S.multiSel.length+'枚）'
+          :multiFinishBanned()?'記号では上がれないよ':'場に出せる1枚を含めてね')+'</button>'+
         '<button class="btn-sub" onclick="cancelMulti()">やめる</button></div>';
     }else if(S.pendingDraw){
       h+='<div id="btnrow"><button class="btn-danger" onclick="humanDraw()">'+S.pendingDraw.amount+'枚引く（パス）</button></div>';
@@ -901,7 +973,8 @@ function render(){
   }
   h+='</main>';
   if(S.fx)h+='<div id="fx"><span>'+S.fx+'</span></div>';
-  if(S.stamp)h+='<div id="stamp"><span>'+S.stamp+'</span></div>';
+  /* #stamp is a persistent node outside #app: render() must not recreate it,
+     or its CSS animation restarts on every re-render. */
   h+=helpHTML();
   app.innerHTML=h;
   const nh=document.getElementById('hand');
@@ -921,15 +994,15 @@ function toggleRule(id){
 }
 function setMode(m){S.mode=m;render();}
 function toggleHelp(){S.help=!S.help;render();}
-function toSetup(){S.token++;S.phase='setup';S.einsWindow=null;S.pendingDraw=null;render();}
+function toSetup(){S.token++;S.phase='setup';S.einsWindow=null;S.pendingDraw=null;hideStamp();render();}
 render();
 
 window.__game={state:()=>S,start:(humans,mode)=>startMatch(humans,mode||'quick'),
   setFast:v=>{S.fast=!!v;},setSeed:n=>{rngState=n||1;},
   buildDeck,conservation,isPlayable,humanPlayable,
   tapCard,pickColor,humanDraw,keepDrawn,armEins,confirmCover,humanPointOut,startRound,
-  setRules:r=>{Object.assign(S.rules,r);render();},toggleRule,confirmMulti,cancelMulti,canStartMulti,multiSelectionValid,humanHasPlay,isMultiAnchor,
-  toggleMaster,executePlay,beginTurn,render,ANIM};
+  setRules:r=>{Object.assign(S.rules,r);render();},toggleRule,confirmMulti,cancelMulti,canStartMulti,multiSelectionValid,multiFinishBanned,humanHasPlay,isMultiAnchor,groupKey,groupLabel,sameGroup,multiGroup,
+  toggleMaster,executePlay,beginTurn,render,showStamp,hideStamp,ANIM};
 </script>
 </body>
 </html>
