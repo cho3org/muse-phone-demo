@@ -778,13 +778,13 @@
       <b>遊び方</b><br>
       ・サイコロを振ってゴールを目指し、清算後の<b>総資産が一番多い人</b>の勝ち。全てのマスで何か起きる。<br>
       ・お金をもらうと約7割で金欠フレネミーにたかられる。<b>払って機嫌を取るか、無視するか</b>が鍵。<br>
-      ・無視し続けると<b>爆発</b>して大損。機嫌100で<b>👑スーパーフレネミー</b>になり、資産トップから金を奪ってくる。
+      ・無視し続けると<b>爆発</b>して大損。機嫌95で<b>👑スーパーフレネミー</b>になり、資産トップから金を奪ってくる。
       <details>
         <summary>くわしいルール</summary>
         最初に職業ルーレットで職業が決まる。給料日マスは通り過ぎても給料がもらえ、🔀分岐では💰お金・✚安全・😊フレネミー・♥人生の4ルートから選べる（長さと効果が違う）。🛑節目・⬆️出世マスは全員必ず止まる（出世はルーレットで出世・そのまま・転職・失業）。<br>
         🏠家は現金購入・保有1つまで・清算で2倍。🛍️お土産は清算で1.5倍。📈株価変動マスで全員の株価が0.5／1.5／3倍になり、株は清算で株価の1.5倍（1回50株まで）。🛡️保険、💍結婚・👶子ども（ご祝儀あり）もある。現金が足りないと約束手形（借金）になり、自分の番に🧾ボタンで元金だけ途中返済できる。お金は1万円単位。<br>
         ゴール直前の10マスは大変動ゾーン。💰大儲け（+26〜38%）・💸大損失（−19〜27%）・🎡大変動ルーレット（+42%〜−25%）が並ぶ逆転ゾーンで、通り過ぎることもある。<br>
-        たかりはもらった額の1割前後（機嫌がいいと多めにねだる）。連続で奢る「奢りコンボ」や🌟ご機嫌マスで機嫌100にするとスーパーフレネミー化し、資産トップの総資産の10%を奪う（半分は自分のもの。機嫌が100未満に戻るまで続く）。
+        たかりはもらった額の2〜3割前後（機嫌がいいと多めにねだる）。連続で奢る「奢りコンボ」や🌟ご機嫌マス（機嫌+70）で機嫌95以上にするとスーパーフレネミー化し、自分の番のたびに資産トップの総資産の10%（上限140万円・盤面長で変動）を奪う（半分は自分のもの）。ただし維持中はおねだりが8倍（40マスでは4倍、120マスでは9倍）に跳ね上がる。機嫌が95未満に戻るまで続く。
       </details>
     </div>
   </section>
@@ -926,15 +926,15 @@ function charSVG(moodKey){
    </radialGradient></defs>
   </svg>`;
 }
-function moodStage(m){return m>=100?"perfect":m>=65?"happy":m>=38?"normal":m>=22?"bad":"angry"}
-function moodFace(m){return m>=100?"👑":m>=75?"😍":m>=58?"😊":m>=38?"😐":m>=22?"😤":"🤬"}
-function moodWord(m){return m>=100?"スーパーフレネミー":m>=75?"ご機嫌MAX":m>=58?"ご機嫌":m>=38?"普通":m>=22?"不機嫌":"怒り寸前"}
+function moodStage(m){return m>=SUPER_MOOD?"perfect":m>=65?"happy":m>=38?"normal":m>=22?"bad":"angry"}
+function moodFace(m){return m>=SUPER_MOOD?"👑":m>=75?"😍":m>=58?"😊":m>=38?"😐":m>=22?"😤":"🤬"}
+function moodWord(m){return m>=SUPER_MOOD?"スーパーフレネミー":m>=75?"ご機嫌MAX":m>=58?"ご機嫌":m>=38?"普通":m>=22?"不機嫌":"怒り寸前"}
 
 /* ---------- frenemy lines (situation-based, many patterns) ---------- */
 const LINES={
   perfect:[
     "調子が良くなり、正々堂々と危害を加えるようになったぞ！ スーパーフレネミー参上",
-    "機嫌100！ スーパーフレネミーになったぞ。正々堂々とライバルに危害を加えに行こう",
+    "機嫌95突破！ スーパーフレネミーになったぞ。正々堂々とライバルに危害を加えに行こう",
     "奢られ続けて覚醒したよ。資産トップのあいつから金、奪ってくる",
     "金色に光ってるでしょ。これが本当の友情だよ",
   ],
@@ -1241,9 +1241,9 @@ const MOOD_DOWN=[
   {icon:"📦",title:"フレネミーの荷物が届かない",text:"配達トラブルで八つ当たりされている。機嫌が悪い。",mood:-14,amount:0},
 ];
 const MOOD_RARE=[
-  {icon:"🌟",title:"フレネミーが宝くじ高額当選！",text:"あいつが宝くじで高額当選。機嫌が爆上がりしている。",mood:50,amount:0},
-  {icon:"💒",title:"フレネミーが結婚した！",text:"金欠フレネミーに春が来た。機嫌が爆上がりしている。",mood:50,amount:0},
-  {icon:"🏆",title:"フレネミーが大成功した！",text:"あいつの事業が大当たり。機嫌が爆上がりしている。",mood:50,amount:0},
+  {icon:"🌟",title:"フレネミーが宝くじ高額当選！",text:"あいつが宝くじで高額当選。機嫌が爆上がりしている。",mood:70,amount:0},
+  {icon:"💒",title:"フレネミーが結婚した！",text:"金欠フレネミーに春が来た。機嫌が爆上がりしている。",mood:70,amount:0},
+  {icon:"🏆",title:"フレネミーが大成功した！",text:"あいつの事業が大当たり。機嫌が爆上がりしている。",mood:70,amount:0},
 ];
 const SALARY_TEXTS=["給料日！","ボーナス支給！","副業が当たった","残業代が入った","臨時収入があった",
   "資格手当がついた","成果報酬が入った","株が少し上がった","不用品が売れた","還付金が戻ってきた",
@@ -1340,10 +1340,20 @@ const ASSET_ITEMS=[
   {icon:"🍷",name:"年代物のワイン",price:[150000,450000],resale:[0.6,2.0]},
 ];
 /* mood balance: no natural decay; mood only moves on visible events. Ignoring hurts a lot. */
-const MOOD_START=55, PAY_MOOD=14, IGNORE_MOOD=16;
+const MOOD_START=55, PAY_MOOD=14, IGNORE_MOOD=11;
 const EXPLODE_MOOD_RESET=45;
+/* super frenemy (mood 95+): steals 10% of the richest rival's total assets
+   (half is yours; cap scales with board length) at each turn start, while
+   begging asks jump as the upkeep (4x/8x/9x by board length). With the
+   95 threshold and 10% steal, lower upkeep made always-pay win ~49% of
+   mixed games on the 80 board in simulation; these values keep the
+   balanced/pay/ignore win split near 40/30/30. */
+const SUPER_MOOD=95;
+const SUPER_STEAL_PCT=0.10;
+const SUPER_BEG_MULT={40:4,80:8,120:9};
+const SUPER_STEAL_CAP={40:800000,80:1400000,120:2000000};
 /* insurance: premium vs payout tuned so joining is worth it (accident swing ~1.1M) */
-const INS_PREMIUM=200000, INS_BOTH=350000, INS_PAYOUT=700000;
+const INS_PREMIUM=260000, INS_BOTH=460000, INS_PAYOUT=1250000;
 const GOOD_THINGS=[
   {icon:"🤝",title:"フレネミーが仕事を紹介してくれた",text:"機嫌が良いあいつが、良い仕事を紹介してくれた。",amount:300000},
   {icon:"🍽️",title:"フレネミーが奢り返してくれた",text:"「いつも奢ってもらってるから」とご馳走してくれた。",amount:100000},
@@ -1365,7 +1375,7 @@ const JOBS=[
   {icon:"🎨",name:"クリエイター",salary:[30000,1000000],desc:"当たれば大きい",perk:"資産の目利き（お土産清算が割増）",assetMult:1.1,perkScore:40000},
   {icon:"🍜",name:"ラーメン屋店主",salary:[80000,750000],desc:"行列次第",perk:"飯で機嫌回復（払うと機嫌+追加）",payBonus:5,perkScore:50000},
   {icon:"🚀",name:"起業家",salary:[0,1500000],desc:"ゼロか大金か",perk:"なし（給料で勝負）",perkScore:0},
-  {icon:"📚",name:"教師",salary:[230000,300000],desc:"安定とやりがい",perk:"子どもボーナス増額",childBonus:700000,perkScore:60000},
+  {icon:"📚",name:"教師",salary:[230000,300000],desc:"安定とやりがい",perk:"子どもボーナス増額",childBonus:1000000,perkScore:60000},
   {icon:"🎤",name:"芸人",salary:[20000,900000],desc:"売れれば大金",perk:"笑いでごまかす（無視の機嫌ダウン半分）",ignoreMult:0.5,perkScore:60000},
 ];
 const jobExpected=j=>(j.salary[0]+j.salary[1])/2+(j.perkScore||0);
@@ -1400,29 +1410,29 @@ function promotedJob(job){
    total assets with a cap (win) / floor (loss) scaled by board length,
    so one square cannot decide the game on its own. */
 const FINALE_WIN_EVENTS=[
-  {icon:"🏛️",title:"遺産相続！",text:"遠い親戚から遺産が入った。人生の終盤に大きな追い風。",pct:0.38},
-  {icon:"🚀",title:"事業大成功！",text:"長年育てた事業が大当たりした。",pct:0.32},
-  {icon:"🎰",title:"宝くじ高額当選！",text:"買い続けていた宝くじが当たった！",pct:0.36},
-  {icon:"💡",title:"特許料が入った！",text:"昔の発明が採用され、特許料がまとめて入った。",pct:0.27},
-  {icon:"📈",title:"資産が大化け！",text:"昔買った資産が思わぬ高値で売れた。",pct:0.26},
-  {icon:"🌴",title:"退職金の上乗せ！",text:"長年の功績で退職金が上乗せされた。",pct:0.26},
+  {icon:"🏛️",title:"遺産相続！",text:"遠い親戚から遺産が入った。人生の終盤に大きな追い風。",pct:0.32},
+  {icon:"🚀",title:"事業大成功！",text:"長年育てた事業が大当たりした。",pct:0.27},
+  {icon:"🎰",title:"宝くじ高額当選！",text:"買い続けていた宝くじが当たった！",pct:0.31},
+  {icon:"💡",title:"特許料が入った！",text:"昔の発明が採用され、特許料がまとめて入った。",pct:0.23},
+  {icon:"📈",title:"資産が大化け！",text:"昔買った資産が思わぬ高値で売れた。",pct:0.22},
+  {icon:"🌴",title:"退職金の上乗せ！",text:"長年の功績で退職金が上乗せされた。",pct:0.22},
 ];
 const FINALE_LOSE_EVENTS=[
-  {icon:"🪤",title:"保証人トラブル！",text:"保証人になっていた借金の返済が回ってきた。",pct:-0.27},
-  {icon:"💸",title:"詐欺被害！",text:"うまい投資話に乗って大金を失った。",pct:-0.20},
-  {icon:"📉",title:"事業失敗…",text:"事業が傾いて大きな損失が出た。",pct:-0.22},
-  {icon:"🧾",title:"税務調査で追徴課税！",text:"過去の申告漏れが見つかって追徴課税された。",pct:-0.19},
-  {icon:"🏥",title:"大病を患った",text:"治療費と入院費で大きな出費になった。",pct:-0.24},
-  {icon:"🔥",title:"自宅が火事に…",text:"火事で家財が燃え、建て直しに大金がかかった。",pct:-0.22},
+  {icon:"🪤",title:"保証人トラブル！",text:"保証人になっていた借金の返済が回ってきた。",pct:-0.23},
+  {icon:"💸",title:"詐欺被害！",text:"うまい投資話に乗って大金を失った。",pct:-0.17},
+  {icon:"📉",title:"事業失敗…",text:"事業が傾いて大きな損失が出た。",pct:-0.19},
+  {icon:"🧾",title:"税務調査で追徴課税！",text:"過去の申告漏れが見つかって追徴課税された。",pct:-0.16},
+  {icon:"🏥",title:"大病を患った",text:"治療費と入院費で大きな出費になった。",pct:-0.20},
+  {icon:"🔥",title:"自宅が火事に…",text:"火事で家財が燃え、建て直しに大金がかかった。",pct:-0.19},
 ];
 /* roulette faces: pct of total assets; mood biases the weights a little */
 const FINALE_ROULETTE=[
-  {icon:"💰",label:"+42%",sub:"大当たり",pct:0.42,weight:1},
-  {icon:"📈",label:"+25%",sub:"当たり",pct:0.25,weight:2},
-  {icon:"🙂",label:"+12%",sub:"小当たり",pct:0.12,weight:3},
+  {icon:"💰",label:"+36%",sub:"大当たり",pct:0.36,weight:1},
+  {icon:"📈",label:"+21%",sub:"当たり",pct:0.21,weight:2},
+  {icon:"🙂",label:"+10%",sub:"小当たり",pct:0.10,weight:3},
   {icon:"😐",label:"±0",sub:"何もなし",pct:0,weight:2},
-  {icon:"📉",label:"−12%",sub:"はずれ",pct:-0.12,weight:2},
-  {icon:"💸",label:"−25%",sub:"大はずれ",pct:-0.25,weight:1},
+  {icon:"📉",label:"−10%",sub:"はずれ",pct:-0.10,weight:2},
+  {icon:"💸",label:"−21%",sub:"大はずれ",pct:-0.21,weight:1},
 ];
 /* last-10 pattern: win and lose alternate, roulette at the key points
    (win x4 / lose x4 / roulette x2) on every board length */
@@ -1453,8 +1463,8 @@ const FINALE_LINES={
 };
 const FINALE_TITLES={finaleWin:"💰 大儲け！",finaleLose:"💸 大損失…",finaleRoulette:"🎡 大変動ルーレット！"};
 /* cap (win) / floor (loss) for finale amounts, scaled by board length */
-function finaleCap(){return GOAL===40?3000000:GOAL===120?6000000:4700000}
-function finaleFloor(){return GOAL===40?2200000:GOAL===120?4700000:3400000}
+function finaleCap(){return GOAL===40?2750000:GOAL===120?5500000:4300000}
+function finaleFloor(){return GOAL===40?2000000:GOAL===120?4300000:3100000}
 function finaleAmount(p,pct){
   if(pct>0){
     const base=Math.max(totalAssets(p),2000000);
@@ -1716,17 +1726,17 @@ function renderStage(forceKey){
   if(key!==stageMoodKey){
     stageMoodKey=key;
     $("#stagechar").innerHTML=charSVG(key)+
-      `<span class="moodchip${p.mood<25?" low":p.mood>=100?" perfect":""}">${moodFace(p.mood)} 機嫌 ${p.mood}${p.mood>=100?" スーパーフレネミー":""}</span>`;
+      `<span class="moodchip${p.mood<25?" low":p.mood>=SUPER_MOOD?" perfect":""}">${moodFace(p.mood)} 機嫌 ${p.mood}${p.mood>=SUPER_MOOD?" スーパーフレネミー":""}</span>`;
   }else{
     const chip=$("#stagechar .moodchip");
-    if(chip){chip.textContent=`${moodFace(p.mood)} 機嫌 ${p.mood}${p.mood>=100?" スーパーフレネミー":""}`;
-      chip.classList.toggle("low",p.mood<25);chip.classList.toggle("perfect",p.mood>=100)}
+    if(chip){chip.textContent=`${moodFace(p.mood)} 機嫌 ${p.mood}${p.mood>=SUPER_MOOD?" スーパーフレネミー":""}`;
+      chip.classList.toggle("low",p.mood<25);chip.classList.toggle("perfect",p.mood>=SUPER_MOOD)}
   }
   $("#stagewho").textContent=`${p.name}の金欠フレネミー`;
   const sc=$("#stagechar");
   sc.classList.toggle("shaking",p.mood<25);
-  sc.classList.toggle("bob",p.mood>=25&&p.mood<100);
-  sc.classList.toggle("perfect",p.mood>=100);
+  sc.classList.toggle("bob",p.mood>=25&&p.mood<SUPER_MOOD);
+  sc.classList.toggle("perfect",p.mood>=SUPER_MOOD);
   document.body.classList.toggle("danger",!gameOver&&p.mood<18);
 }
 function say(line,forceKey){if(FAST)return;
@@ -1845,7 +1855,7 @@ function showPlayerDetail(i){
     ["お土産",p.assets.length?p.assets.map(a=>`${a.icon}${a.name}`).join("、")+`（清算${fmt(assetSaleValue(p))}）`:"なし"],
     ["株",p.stocks?`${p.stocks}株（評価${fmt(stockValue(p))}・清算${fmt(stockSaleValue(p))}）`:"なし"],
     ["保険",[p.insurance.fire?"🔥火災":"",p.insurance.auto?"🚗自動車":""].filter(Boolean).join("＋")||"未加入"],
-    ["借金（約束手形）",p.debt?fmt(p.debt)+"（清算時利息2割）":"なし"],
+    ["借金（約束手形）",p.debt?fmt(p.debt)+"（清算時利息5割）":"なし"],
     ["家族",`${p.spouse?"💍配偶者あり":"配偶者なし"}${p.children?`・👶子ども${p.children}人`:""}`],
     ["フレネミーの機嫌",`${moodFace(p.mood)} ${p.mood}（${moodWord(p.mood)}）`],
     ["奢った回数 / 無視",`${p.paidCount}回 / ${p.ignored}回（貢ぎ合計${fmt(p.contributed)}）`],
@@ -2050,9 +2060,9 @@ function changeMood(p,delta,reason){
   p.mood=clamp(p.mood+delta,0,100);
   const actual=p.mood-before;
   if(actual===0)return 0;
-  if(before<100&&p.mood>=100){p.perfectCount=(p.perfectCount||0)+1;
+  if(before<SUPER_MOOD&&p.mood>=SUPER_MOOD){p.perfectCount=(p.perfectCount||0)+1;
     log(`👑 ${p.name}のフレネミーがスーパーフレネミーになった！ 調子が良くなり、正々堂々と危害を加えるようになったぞ！`);}
-  if(before>=100&&p.mood<100){
+  if(before>=SUPER_MOOD&&p.mood<SUPER_MOOD){
     log(`✨ ${p.name}のフレネミーのスーパーフレネミーが終わった（機嫌${p.mood}）`);}
   log(`${actual>0?"😊":"😤"} ${p.name}の機嫌${actual>0?"+":""}${actual}（${reason}）→${p.mood}`);
   if(!FAST){
@@ -2387,18 +2397,18 @@ async function moveSteps(p,steps){
     }
   }
 }
-/* promissory notes: auto-borrow in 500k units when cash goes negative */
+/* promissory notes: auto-borrow in 1M units when cash goes negative */
 async function ensureSolvent(p){
   if(p.money>=0)return;
-  const borrow=Math.ceil(-p.money/500000)*500000;
+  const borrow=Math.ceil(-p.money/1000000)*1000000;
   p.money+=borrow;p.debt+=borrow;led(p,'debt',borrow);
   log(`🧾 ${p.name}は約束手形で${fmt(borrow)}借りた（借金合計${fmt(p.debt)}）`);
   render();say(pick(LINES.debt));
   await showModal({icon:"🧾",title:`${p.name}、約束手形を発行`,
-    text:`現金が足りなくなったので、約束手形で ${fmt(borrow)} を借りた。借金合計は ${fmt(p.debt)}。自分の番に🧾ボタンから元金だけで途中返済できる。清算時まで残すと利息2割込みになる。フレネミーは「俺にも貸して」と言っている。`,
+    text:`現金が足りなくなったので、約束手形で ${fmt(borrow)} を借りた。借金合計は ${fmt(p.debt)}。自分の番に🧾ボタンから元金だけで途中返済できる。清算時まで残すと利息5割込みになる。フレネミーは「俺にも貸して」と言っている。`,
     amount:borrow,charKey:moodStage(p.mood),choices:okChoice});
 }
-/* promissory notes can be repaid early at principal; settlement adds 20% interest */
+/* promissory notes can be repaid early at principal; settlement adds 50% interest */
 async function repayDebt(p){
   if(!p.debt||p.money<=0||busy)return;
   busy=true;updateTurnUI();
@@ -2408,7 +2418,7 @@ async function repayDebt(p){
   choices.push({label:`🧾 ${fmt(maxPay)}返す${maxPay>=p.debt?"（完済）":""}<br><small>利息を節約できる</small>`,value:maxPay,cls:"btn-ok"});
   choices.push({label:"🧾 今は返さない",value:0,cls:"btn-ignore"});
   const v=await showModal({icon:"🧾",title:`${p.name}、約束手形を返す？`,
-    text:`借金 ${fmt(p.debt)}・現金 ${fmt(p.money)}。途中返済は元金だけ。清算時まで残すと利息2割込み（${fmt(roundMoney(p.debt*1.2))}）になる。フレネミーは「返せるなら奢って」と言っている。`,
+    text:`借金 ${fmt(p.debt)}・現金 ${fmt(p.money)}。途中返済は元金だけ。清算時まで残すと利息5割込み（${fmt(roundMoney(p.debt*1.5))}）になる。フレネミーは「返せるなら奢って」と言っている。`,
     charKey:moodStage(p.mood),choices});
   if(v>0){
     p.money-=v;p.debt-=v;p.debtRepaid=(p.debtRepaid||0)+v;led(p,'debt',-v);
@@ -2423,8 +2433,8 @@ async function repayDebt(p){
 function autoRepayDebt(p){
   if(!p.debt)return;
   // CPU: repay when comfortably in cash, saving the settlement interest
-  if(p.money>p.debt+1500000||p.money>4000000){
-    const v=Math.min(p.debt,Math.max(0,p.money-1000000));
+  if(p.money>p.debt+2500000||p.money>6000000){
+    const v=Math.min(p.debt,Math.max(0,p.money-1500000));
     if(v>0){p.money-=v;p.debt-=v;p.debtRepaid=(p.debtRepaid||0)+v;led(p,'debt',-v);
       log(`🧾 ${p.name}は約束手形を${fmt(v)}返した（残り${fmt(p.debt)}）`);render()}
   }
@@ -2451,15 +2461,17 @@ async function takeTurnInner(myTurn){
   /* house value stays at purchase price; it sells for 2x at settlement */
   if(p.cpu)autoRepayDebt(p);
   render();
-  // super frenemy: while mood stays at 100, harasses the richest rival
-  // at turn start, stealing 10% of their total assets (half is yours).
-  // No turn limit and stealing does not lower own mood: it lasts until
-  // an event drops mood below 100.
-  if(p.mood>=100&&!p.finished){
+  // super frenemy: while mood stays at 95+, harasses the richest rival
+  // at turn start, stealing SUPER_STEAL_PCT of their total assets
+  // (half is yours). No turn limit and stealing does not lower own
+  // mood: it lasts until an event drops mood below 95. Upkeep is the
+  // SUPER_BEG_MULT begging multiplier in begEvent.
+  if(p.mood>=SUPER_MOOD&&!p.finished){
     const targets=players.filter(x=>x!==p&&!x.finished);
     if(targets.length){
       const target=[...targets].sort((a,b)=>totalAssets(b)-totalAssets(a))[0];
-      const steal=Math.max(10000,roundMoney(Math.max(totalAssets(target),0)*0.10));
+      const stealCap=SUPER_STEAL_CAP[GOAL]||1400000;
+      const steal=Math.min(stealCap,Math.max(10000,roundMoney(Math.max(totalAssets(target),0)*SUPER_STEAL_PCT)));
       const share=roundMoney(steal/2);
       target.money-=steal;p.money+=share;led(target,'super',-steal);led(p,'super',share);
       changeMood(target,-12,`${p.name}のスーパーフレネミーの嫌がらせ`);
@@ -2547,7 +2559,7 @@ async function salaryEvent(p){
   const job=p.job||JOBS[0];
   let amount=rand(job.salary[0]/10000,job.salary[1]/10000)*10000;
   const sr=rnd01(); // bonus month x2.5 / lean month x0.4: pay itself swings
-  if(sr<0.15)amount=roundMoney(amount*2.5);else if(sr<0.27)amount=roundMoney(amount*0.4);
+  if(sr<0.18)amount=roundMoney(amount*2.8);else if(sr<0.32)amount=roundMoney(amount*0.3);
   p.money+=amount;p.income+=amount;led(p,'salary',amount);
   log(`${p.name}: ${job.name}の給料日 +${fmt(amount)}`);
   render();say(pick(LINES.goodCell));
@@ -2568,7 +2580,7 @@ async function frenemyCutIn(p,kind){
   el.className="";void el.offsetWidth;
   el.classList.add(kind==="finaleWin"?"win":kind==="finaleLose"?"lose":"roulette");
   $("#cutinface").innerHTML=charSVG(
-    p.mood>=100?"perfect":kind==="finaleLose"?"normal":"happy");
+    p.mood>=SUPER_MOOD?"perfect":kind==="finaleLose"?"normal":"happy");
   $("#cutintitle").textContent=FINALE_TITLES[kind];
   const line=pick(FINALE_LINES[kind]);
   $("#cutinline").textContent="「"+line+"」";
@@ -2579,7 +2591,7 @@ async function frenemyCutIn(p,kind){
   await sleep(950);
   el.classList.remove("show");
 }
-/* big-swing roulette: +50% .. -30% of total assets.
+/* big-swing roulette: +36% .. -21% of total assets.
    The frenemy's mood biases the draw a little (good mood, better faces). */
 function finaleRoulette(p){
   const modalId=claimModal();
@@ -2598,7 +2610,7 @@ function finaleRoulette(p){
     const moodHint=p.mood>=65?"機嫌が良いので、良い目が出やすくなっている。"
       :p.mood<38?"機嫌が悪いので、悪い目が出やすくなっている。"
       :"機嫌は普通。目も普通に出る。";
-    $("#mtext").textContent=`ゴール直前の大変動ルーレット。総資産の+42%〜−25%が決まる。フレネミーの機嫌は${p.mood}（${moodWord(p.mood)}）。${moodHint}`;
+    $("#mtext").textContent=`ゴール直前の大変動ルーレット。総資産の+36%〜−21%が決まる。フレネミーの機嫌は${p.mood}（${moodWord(p.mood)}）。${moodHint}`;
     $("#mamount").textContent="";$("#mamount").className="amount";
     $("#mrisk").textContent="";
     const fr=$("#mfrenemy");fr.style.display="block";
@@ -2708,7 +2720,7 @@ async function resolveCell(p,depth=0){
   if(cell.type==="goal"||cell.type==="start")return;
   if(cell.type==="small"){
     const ev=cell.event;
-    const evAmount=swingAmount(ev.amount,0.3,2.5);
+    const evAmount=swingAmount(ev.amount,0.45,2.2);
     const moodDelta=ev.mood>0?Math.round(ev.mood*0.5):ev.mood!==0?ev.mood:(ev.amount<0?4:0);
     p.money+=evAmount;if(evAmount>0)p.income+=evAmount;led(p,'other',evAmount);changeMood(p,moodDelta,ev.mood===0&&ev.amount<0?"出費への同情":ev.title);
     log(`${p.name}: ${ev.title}`);
@@ -2731,7 +2743,7 @@ async function resolveCell(p,depth=0){
     return;
   }
   if(cell.type==="expense"){
-    const amount=(rnd01()<0.12?rand(14,30):rand(1,8))*50000; // sometimes a big expense
+    const amount=(rnd01()<0.12?rand(12,26):rand(1,7))*50000; // sometimes a big expense
     p.money-=amount;led(p,'other',-amount);changeMood(p,6,"出費への同情");
     const t=pick(EXPENSE_TEXTS);
     log(`${p.name}: ${t} −${fmt(amount)}`);
@@ -2750,10 +2762,10 @@ async function resolveCell(p,depth=0){
     log(`${p.name}: ${ev.title}（機嫌${moodDelta>0?"+":""}${moodDelta}）`);
     render();
     say(pick(cell.type==="moodDown"?LINES.moodDownCell:LINES.moodUpCell),
-        cell.type==="moodRare"&&p.mood>=100?"perfect":cell.type!=="moodDown"?"happy":undefined);
+        cell.type==="moodRare"&&p.mood>=SUPER_MOOD?"perfect":cell.type!=="moodDown"?"happy":undefined);
     await showModal({icon:ev.icon,title:`${p.name}: ${ev.title}`,text:ev.text,
       amount:ev.amount||null,
-      charKey:cell.type==="moodRare"&&p.mood>=100?"perfect":cell.type!=="moodDown"?"happy":moodStage(p.mood),
+      charKey:cell.type==="moodRare"&&p.mood>=SUPER_MOOD?"perfect":cell.type!=="moodDown"?"happy":moodStage(p.mood),
       frenemy:`<span class="who">フレネミーの機嫌</span> ${moodDelta>0?"▲":"▼"}${Math.abs(moodDelta)} → ${p.mood} ${moodFace(p.mood)}`,
       choices:okChoice});
     if(cell.type==="moodDown"){
@@ -2799,13 +2811,13 @@ async function resolveCell(p,depth=0){
       /* wedding gifts only once: a player who already married on a child
          cell (possible on 40/120 boards) must not collect them twice */
       if(!p.spouse){p.spouse=true;newlyMarried=true;changeMood(p,-8,"結婚への嫉妬");
-        amount=collectGifts(p,300000,"結婚のご祝儀");}
+        amount=collectGifts(p,500000,"結婚のご祝儀");}
       else amount=0;
     }else if(lifeKey===40){
       p.children++;changeMood(p,-5,"子どもへの嫉妬");
-      amount=collectGifts(p,200000,"出産祝い");
+      amount=collectGifts(p,300000,"出産祝い");
     }else{
-      amount=swingAmount(amount,amount>0?0.4:0.5,amount>0?2.2:1.9);
+      amount=swingAmount(amount,amount>0?0.7:0.75,amount>0?1.7:1.45);
       p.money+=amount;if(amount>0)p.income+=amount;led(p,'other',amount);
     }
     let jobNote="";
@@ -2944,7 +2956,7 @@ async function careerEvent(p){
   say("出世マスだよ。出世したら奢ってね");
   const outcome=await careerRoulette(p,segments);
   if(outcome==="promote"&&next){
-    const before=p.job,bonus=rand(4,26)*100000;
+    const before=p.job,bonus=rand(4,19)*100000;
     p.job=next;p.money+=bonus;p.income+=bonus;led(p,'other',bonus);
     changeMood(p,-10,"昇格への嫉妬");
     log(`⬆️ ${p.name}は${before.name}から${next.name}に昇格した`);
@@ -2956,7 +2968,7 @@ async function careerEvent(p){
     return;
   }
   if(outcome==="raise"){
-    const bonus=rand(4,32)*100000;
+    const bonus=rand(4,22)*100000;
     p.money+=bonus;p.income+=bonus;led(p,'other',bonus);
     changeMood(p,-8,"昇給への嫉妬");
     log(`💰 ${p.name}は昇給ボーナス${fmt(bonus)}をもらった`);
@@ -3033,12 +3045,12 @@ async function insuranceEvent(p){
   if(!p.insurance.auto)missing.push({key:"auto",label:"🚗 自動車保険",price:INS_PREMIUM});
   say(pick(["保険かあ。俺は無保険だよ。金欠だから","備えあれば憂いなし。奢りあれば機嫌よし","事故の前に保険、事故の後に奢り"]));
   if(!missing.length){
-    p.money+=150000;p.income+=150000;p.insurancePayout=(p.insurancePayout||0)+150000;led(p,'insurance',150000);
+    p.money+=200000;p.income+=200000;p.insurancePayout=(p.insurancePayout||0)+200000;led(p,'insurance',200000);
     log(`${p.name}: 保険の無事故割引が戻ってきた`);
     render();
     await showModal({icon:"🛡️",title:`${p.name}: 保険の見直し`,text:"火災・自動車とも加入済み。無事故割引が戻ってきた。",
-      amount:150000,choices:okChoice});
-    await maybeBegFromIncome(p,150000);
+      amount:200000,choices:okChoice});
+    await maybeBegFromIncome(p,200000);
     return;
   }
   const choices=missing.filter(m=>m.price<=p.money).map(m=>({
@@ -3047,7 +3059,7 @@ async function insuranceEvent(p){
     choices.push({label:`🛡️ 両方入る<br><small>保険料 ${fmt(INS_BOTH)}（セット割引）</small>`,value:"both",cls:"btn-buy"});
   choices.push({label:"🛡️ 入らない",value:"skip",cls:"btn-ignore"});
   let cpuValue="skip",cpuLabel="🛡️ 今回は入らないことにした";
-  if(p.money>900000&&!p.noBuy&&p.insuranceStrategy!=="never"){
+  if(p.money>700000&&!p.noBuy&&p.insuranceStrategy!=="never"){
     cpuValue=missing.length===2?"both":missing[0].key;
     cpuLabel="🛡️ 保険に入ることにした";
   }
@@ -3146,7 +3158,7 @@ async function childEvent(p){
   if(!p.spouse){
     if(rnd01()<0.55){
       p.spouse=true;changeMood(p,-8,"結婚への嫉妬");
-      const gift=collectGifts(p,300000,"結婚のご祝儀");
+      const gift=collectGifts(p,500000,"結婚のご祝儀");
       log(`${p.name}は結婚した！（フレネミーは嫉妬）`);
       render();say("結婚かあ…。俺は隣にいるのにね");
       await showModal({icon:"💍",title:`${p.name}、結婚！`,
@@ -3165,7 +3177,7 @@ async function childEvent(p){
   }
   p.children++;
   changeMood(p,-5,"子どもへの嫉妬");
-  const amount=collectGifts(p,200000,"出産祝い");
+  const amount=collectGifts(p,300000,"出産祝い");
   log(`${p.name}に子どもが生まれた（${p.children}人目）`);
   render();say("子どもかあ。俺の相手もしてね");
   await showModal({icon:"👶",title:`${p.name}: 子どもが生まれた！（${p.children}人目）`,
@@ -3199,7 +3211,7 @@ async function houseEvent(p){p.houseVisits=(p.houseVisits||0)+1;
         pickHouse=affordable[affordable.length-1];
       }else{
         // keep a cash reserve for begging / accidents instead of draining everything
-        const reserve=300000;
+        const reserve=200000;
         const safe=HOUSES.filter(h=>h.price+reserve<=p.money);
         pickHouse=safe.length?safe[safe.length-1]:null;
       }
@@ -3253,7 +3265,7 @@ async function assetEvent(p){p.assetVisits=(p.assetVisits||0)+1;
   }
   let choice;
   if(p.cpu){
-    const good=affordable.filter(o=>o.price<=p.money*0.7)
+    const good=affordable.filter(o=>o.price<=p.money*0.75)
       .sort((a,b)=>b.price-a.price)[0];
     const pickItem=(!p.noBuy&&p.assetStrategy!=="never"&&p.pos<GOAL*0.9&&good)||null;
     choice=pickItem?pickItem.name:"skip";
@@ -3289,19 +3301,19 @@ async function assetEvent(p){p.assetVisits=(p.assetVisits||0)+1;
 
 
 function explosionChance(mood,boost=0){
-  if(mood>=30)return 0;
-  return Math.min(0.95,(30-mood)/30*0.55+boost); // mood 0 -> 55%
+  if(mood>=32)return 0;
+  return Math.min(0.95,(32-mood)/32*0.4+boost); // mood 0 -> 40%
 }
 /* income events: 70% chance the frenemy begs 10-20% of the amount gained */
 async function maybeBegFromIncome(p,income,text){
   if(income<=0)return;
   if(rnd01()>=0.7){changeMood(p,-3,"収入への嫉妬");render();return}
-  const amount=clamp(roundMoney(income*(0.04+rnd01()*0.24)),10000,600000);
+  const amount=clamp(roundMoney(income*(0.085+rnd01()*0.36)),10000,900000);
   await begEvent(p,text||pick(BEG_EXTRA),amount);
 }
 async function begEvent(p,begText,amount){p.begCount++;
   // a happy frenemy gets cocky and asks for more; a desperate one asks for less
-  const moodMult=p.mood>=65?1.5:p.mood>=50?1.25:p.mood<30?0.8:1;
+  const moodMult=p.mood>=SUPER_MOOD?(SUPER_BEG_MULT[GOAL]||4):p.mood>=65?1.5:p.mood>=50?1.25:p.mood<30?0.8:1;
   amount=Math.max(10000,roundMoney(amount*moodMult*((p.job&&p.job.begMult)||1)));
   // late-game drama: near the goal the frenemy asks for more
   if(p.pos>=GOAL*0.85)amount=roundMoney(amount*1.5);
@@ -3319,7 +3331,7 @@ async function begEvent(p,begText,amount){p.begCount++;
     else if(p.mood<46)payProb=0.55;
     else if(p.mood<54)payProb=0.15;
     else if(p.mood<65)payProb=0.3;
-    else if(p.mood<100)payProb=0.55;
+    else if(p.mood<SUPER_MOOD)payProb=0.55;
     if(p.money<400000&&p.mood>=28)payProb-=0.2;
     if(p.money>6000000)payProb+=0.1;
     // balanced play: small begs are worth paying, big ones are not
@@ -3345,12 +3357,12 @@ async function begEvent(p,begText,amount){p.begCount++;
     p.money-=amount;p.contributed+=amount;p.paidCount++;led(p,'beg',-amount);
     p.payStreak=(p.payStreak||0)+1;
     // ogori combo: consecutive paying recovers more (reset by ignoring).
-    // No diminishing at high mood, so mood 100 is reachable by keeping the combo.
-    const gain=5+Math.round(Math.min(p.payStreak,6)*1.5)+((p.job&&p.job.payBonus)||0);
+    // No diminishing at high mood, so mood 95 is reachable by keeping the combo.
+    const gain=3+Math.round(Math.min(p.payStreak,6)*0.9)+((p.job&&p.job.payBonus)||0);
     changeMood(p,gain,`奢った（奢りコンボ${p.payStreak}回）`);
     log(`${p.name}は${fmt(amount)}奢った（奢りコンボ${p.payStreak}回・機嫌${p.mood}）`);
     render();
-    if(p.mood>=100)say(pick(LINES.perfect),"perfect");
+    if(p.mood>=SUPER_MOOD)say(pick(LINES.perfect),"perfect");
     else say(pick(LINES.paid),p.mood>=65?"happy":undefined);
     await sleep(380);
   }else{
@@ -3370,14 +3382,14 @@ async function begEvent(p,begText,amount){p.begCount++;
 }
 async function explosion(p){
   const ev=pick(EXPLOSIONS);
-  // penalty is a percentage of total assets (40:8-18% / 80:6-16% / 120:5-15%)
+  // penalty is a percentage of total assets (40:11-22% / 80:8-19% / 120:7-18%)
   const base=Math.max(totalAssets(p),0);
-  const pctBase=GOAL===40?8:GOAL===120?5:6, pctRange=10;
+  const pctBase=GOAL===40?5:GOAL===120?2:3, pctRange=6;
   const pct=Math.round((pctBase+rnd01()*pctRange)*10)/10;
   const penalty=Math.max(100000,
     roundMoney(base*pct/100*((p.job&&p.job.explodeMult)||1)));
   const effPct=base>0?Math.round(penalty/base*1000)/10:pct;
-  const skipNext=rnd01()<0.45;
+  const skipNext=rnd01()<0.2;
   p.money-=penalty;p.explosions++;p.explosionLoss+=penalty;led(p,'explosion',-penalty);
   if(skipNext)p.skip=true;
   changeMood(p,EXPLODE_MOOD_RESET-p.mood,"爆発してガス抜き");
@@ -3419,14 +3431,14 @@ async function finishPlayer(p){
   const rankScale=GOAL===40?0.75:GOAL===120?1.5:1;
   const rankBonus=roundMoney([2800000,1200000,300000,0][finishCount-1]*rankScale);
   const bonus=roundMoney(300000*rankScale)+rankBonus;
-  const childBonus=p.children*((p.job&&p.job.childBonus)||400000);
+  const childBonus=p.children*((p.job&&p.job.childBonus)||600000);
   const cashBefore=p.money;
   const assetSale=assetSaleValue(p);
   const assetCost=p.assets.reduce((a,x)=>a+x.price,0);
   const houseSale=houseSaleValue(p), housePrice=p.house?p.house.price:0;
   const stockSale=stockSaleValue(p), stockCost=p.stockCost;
   const loanRepay=0; // houses are cash purchases now: no loan
-  const debtRepay=p.debt?roundMoney(p.debt*1.2):0;
+  const debtRepay=p.debt?roundMoney(p.debt*1.5):0;
   const items=p.assets.map(x=>`${x.icon}${x.name} ${fmt(x.price)}→${fmt(roundMoney(x.price*1.5*((p.job&&p.job.assetMult)||1)))}`);
   if(p.house)items.push(`${p.house.icon}${p.house.name} ${fmt(p.house.price)}→${fmt(houseSale)}`);
   if(p.stocks)items.push(`📈株${p.stocks}株 ${fmt(stockCost)}→${fmt(stockSale)}（1.5倍）`);
@@ -3442,7 +3454,7 @@ async function finishPlayer(p){
   if(assetSale)lines.push(`お土産売却（${(p.job&&p.job.assetMult)?"1.65倍・目利き割増":"1.5倍"}） +${fmt(assetSale)}（購入額 ${fmt(assetCost)}）`);
   if(houseSale)lines.push(`家売却 +${fmt(houseSale)}（購入額 ${fmt(housePrice)}の2倍）`);
   if(stockSale)lines.push(`株売却（1.5倍） +${fmt(stockSale)}（購入額 ${fmt(stockCost)}）`);
-  if(debtRepay)lines.push(`約束手形返済（利息2割込み） −${fmt(debtRepay)}`);
+  if(debtRepay)lines.push(`約束手形返済（利息5割込み） −${fmt(debtRepay)}`);
   lines.push(`最終総資産 ${fmt(p.money)}`);
   await showModal({icon:"🏁",title:`${p.name}、老後に到達！`,
     text:`${finishCount}人目のゴール。家と資産を清算した。
