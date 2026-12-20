@@ -141,6 +141,77 @@ input[type=range]{width:100%;accent-color:#ff3355;height:26px;cursor:pointer}
 .score{text-align:center;margin:8px 14px 0;background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(214,51,92,.08)}
 .score .n{font-size:42px;font-weight:900;color:#ff3355}
 .score .r{font-size:15px;font-weight:900}
+/* polish v2 */
+.mf{transition:width .55s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hintbanner{margin:0 14px 10px;background:linear-gradient(135deg,#fff3cd,#ffe3ea);border:2px solid #ffd6a5;border-radius:15px;padding:10px 13px;font-size:12.5px;font-weight:800;line-height:1.6;color:#7a4a12}
+.statcard{background:#fff;border-radius:18px;margin:0 14px 10px;padding:13px 14px;box-shadow:0 4px 16px rgba(214,51,92,.08)}
+.statrow{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12.5px;font-weight:900}
+.statrow .sn{width:92px;flex:none}.statrow .mt{flex:1;height:11px;background:#f3e6ea;border-radius:99px;overflow:hidden}
+.statrow .mf{height:100%;border-radius:99px}.statrow .sv{width:76px;text-align:right;white-space:nowrap}
+.lv{display:inline-block;background:#33272b;color:#ffd23f;font-size:10px;padding:2px 7px;border-radius:999px;margin-left:4px}
+.gaprow{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12px;font-weight:800}
+.gaprow .gn{width:104px;flex:none}.gaprow .mt{flex:1;height:9px;background:#e8f8ee;border-radius:99px;overflow:hidden}
+.gaprow .mf{height:100%;background:linear-gradient(90deg,#ffb35c,#ff6b4a);border-radius:99px}
+.gaprow .gv{width:64px;text-align:right;white-space:nowrap}
+.resultbox{margin:0 14px 10px;background:#33272b;color:#fff;border-radius:16px;padding:12px 14px;font-size:13px;line-height:1.65;animation:pop .3s ease}
+.resultbox b{color:#ffd23f}
+.combo{color:#ff8fab;font-weight:900}
+.chatwrap{margin:0 14px 10px;background:linear-gradient(180deg,#fdf0f3,#fff7f8);border-radius:18px;padding:12px 12px 6px;box-shadow:inset 0 0 0 2px #ffe3ea}
+.chathead{display:flex;align-items:center;gap:9px;padding-bottom:9px;border-bottom:1px solid #ffe3ea;margin-bottom:9px}
+.chathead .avatar{width:40px;height:40px;font-size:23px}
+.chathead .cn{font-size:15px;font-weight:900}.chathead .cs{font-size:11px;color:#b08a94;font-weight:700}
+.bubrow{display:flex;flex-direction:column;margin-bottom:7px}
+.bubrow.me{align-items:flex-end}.bubrow.them{align-items:flex-start}
+.bubmeta{font-size:10px;color:#c2a3ad;font-weight:700;margin-top:2px}
+.typing{display:inline-flex;gap:4px;background:#fff;padding:11px 14px;border-radius:17px;border-bottom-left-radius:5px;box-shadow:0 3px 10px rgba(214,51,92,.07)}
+.typing i{width:7px;height:7px;border-radius:50%;background:#ff8fab;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.tone{flex:none;font-size:10px;font-weight:900;padding:4px 8px;border-radius:999px;margin-right:8px}
+.tone.sincere{background:#e8f8ee;color:#1d9d57}.tone.humor{background:#fff3cd;color:#a86a00}
+.tone.push{background:#ffe3ea;color:#d6335c}.tone.probe{background:#e6efff;color:#3563c9}
+.fbchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 14px 10px}
+.fbchip{font-size:11.5px;font-weight:900;padding:6px 10px;border-radius:999px;background:#fff;box-shadow:0 3px 10px rgba(214,51,92,.09)}
+.fbchip.up{color:#1d9d57}.fbchip.down{color:#d6335c}.fbchip.info{color:#8a5a68}
+.summary{margin:0 14px 10px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(214,51,92,.08);font-size:13px;line-height:1.75}
+.summary .st2{font-size:16px;font-weight:900;margin-bottom:6px}
+/* bundle v3 */
+.reel{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #ffe3ea;border-radius:15px;padding:6px 12px;margin:0 14px 6px}
+.reel.locked{border-color:#ff4d6d;background:#fff0f3}
+.reel .ric{font-size:22px;width:30px;text-align:center;flex:none}
+.reel .rmain{flex:1;min-width:0}
+.reel .rl{font-size:10.5px;font-weight:900;color:#b08a94}
+.reel .rv{font-size:16px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reel .rbar{height:6px;background:#f3e6ea;border-radius:99px;overflow:hidden;margin-top:4px}
+.reel .rbar i{display:block;height:100%;background:#ff8fab;border-radius:99px}
+.lockbtn{opacity:.38;flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #ffe3ea;background:#fff;font-size:17px;cursor:pointer}
+.reel.locked .lockbtn{background:#ff3355;border-color:#ff3355;opacity:1}
+.spinning .rv{animation:reelspin .12s infinite}
+@keyframes reelspin{0%{transform:translateY(-2px);opacity:.5}50%{transform:translateY(2px);opacity:1}100%{transform:translateY(-2px);opacity:.5}}
+.traitrow{display:flex;gap:9px;margin:0 14px 7px}
+.trait{flex:1;border-radius:15px;padding:9px 12px;font-size:12px;line-height:1.55}
+.trait.good{background:#e8f8ee}.trait.bad{background:#fff0e0}.trait.origin{background:#e6efff}
+.trait b{font-size:13.5px}
+.rankbox{margin:0 14px 8px;background:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:13px;align-items:center;box-shadow:0 4px 16px rgba(214,51,92,.08)}
+.rankbox .rk{font-size:38px;font-weight:900;color:#ff3355;line-height:1}
+.rankbox .rt{font-size:14.5px;font-weight:900}
+.rankbox .rd{font-size:11.5px;color:#8a737b;line-height:1.55}
+.crisis{margin:2px 14px 0;border-radius:22px;background:linear-gradient(160deg,#3a1420,#5c1a2e);color:#fff;padding:18px}
+.crisis .ct{font-size:20px;font-weight:900}
+.crisis .cd{font-size:12.5px;color:#f3cdd6;line-height:1.7;margin-top:6px}
+.sns{background:#fff;color:#33272b;border-radius:15px;padding:12px 13px;margin-top:12px;font-size:13px;line-height:1.6}
+.sns .who{font-size:11.5px;color:#8a737b;font-weight:800}
+.sns .acts{font-size:11px;color:#b08a94;margin-top:7px;font-weight:700}
+.rivalbanner{margin:0 14px 10px;border:2px dashed #ff8c42;background:#fff6ec;border-radius:15px;padding:10px 13px;font-size:12.5px;font-weight:800;line-height:1.6;color:#8a4a12}
+.rivalmeter{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:900;color:#e67e22;margin-top:3px}
+.rivalmeter .mt{height:7px;flex:1;border-radius:99px;background:#ffe8d6;overflow:hidden}
+.rivalmeter .mf{height:100%;background:#e67e22;border-radius:99px}
+.titlegrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 14px 10px}
+.titlecell{background:#fff;border-radius:13px;padding:9px 11px;font-size:12px;font-weight:800;color:#c2a3ad;line-height:1.5}
+.titlecell.got{color:#33272b;box-shadow:0 3px 10px rgba(214,51,92,.1)}
+.titlecell.got b{color:#d6335c}
+.xmas{color:#ffb3c2}
 @media (max-height:720px){
  h1{font-size:20px}.photo{height:230px}.photo .face{font-size:92px}
  .menu button{padding:10px}.log{max-height:62px}.scene .sh{font-size:18px}
@@ -159,6 +230,16 @@ function chance(p){return rnd()<p;}
 
 /* ===== Data ===== */
 const JOBS=['会社員','エンジニア','公務員','医療系','自営業','クリエイター','営業','教師'];
+const JOB_TRAITS={
+ '会社員':{note:'バランス型。特筆なしが強み',wallet:0,mental:0,clean:0,talk:0,style:0,workGain:40,match:0},
+ 'エンジニア':{note:'年収は伸びるが会話が少し苦手',wallet:2,mental:-3,clean:-3,talk:-6,style:0,workGain:55,match:1},
+ '公務員':{note:'安定感でマッチ率+。年収は伸びにくい',wallet:0,mental:4,clean:3,talk:0,style:0,workGain:18,match:6},
+ '医療系':{note:'清潔感と安定感。忙しくメンタル低め',wallet:1,mental:-6,clean:7,talk:0,style:0,workGain:30,match:5},
+ '自営業':{note:'仕事で年収が跳ねる。収入は不安定',wallet:-3,mental:-2,clean:0,talk:4,style:0,workGain:70,match:0},
+ 'クリエイター':{note:'センスと会話が武器。財布は薄め',wallet:-4,mental:0,clean:4,talk:6,style:6,workGain:35,match:2},
+ '営業':{note:'会話力が高い。メンタル消耗も早い',wallet:0,mental:-4,clean:3,talk:9,style:0,workGain:45,match:2},
+ '教師':{note:'誠実さが伝わる。収入の伸びは穏やか',wallet:-1,mental:3,clean:2,talk:5,style:0,workGain:22,match:3}};
+function jobTrait(j){return JOB_TRAITS[j]||JOB_TRAITS['会社員'];}
 const F_NAMES=['みさき','あやか','ゆい','さくら','はるか','まい','りな','かえで','のぞみ','えりか','しおり','あい','ゆうか','ももか','ちひろ','なつき'];
 const M_NAMES=['たくや','けんた','しょう','だいき','ゆうき','りょう','かずき','なおき','ひろき','たいち','しゅん','けいすけ','まさき','ゆうた','あきら','そうた'];
 const F_FACES=['👩🏻','👩🏽','👱‍♀️','👩🏻‍🦰','🙋‍♀️','👩🏻‍💼','👩🏻‍⚕️','🧏‍♀️'];
@@ -179,17 +260,17 @@ const LANDMINES=[
  {id:'pushy',name:'結婚を急かす態度',hint:'⚠️ 圧の強い人が苦手そう'}
 ];
 const IMPROVE=[
- {id:'gym',icon:'🏋️',name:'ジムで鍛える',desc:'スタイル+8。写真の盛りに体が追いつく',cost:0.6,fx:{style:8},mental:-2},
- {id:'beauty',icon:'💇',name:'美容院・スキンケア',desc:'清潔感+9。初対面の印象が上がる',cost:0.9,fx:{clean:9},mental:2},
- {id:'clothes',icon:'👔',name:'服を新調する',desc:'清潔感+6 / スタイル+4',cost:1.6,fx:{clean:6,style:4},mental:3},
- {id:'talk',icon:'🗣️',name:'会話の練習・本を読む',desc:'会話力+9。トーク選択が強くなる',cost:0.3,fx:{talk:9},mental:1},
- {id:'work',icon:'💼',name:'仕事を頑張る',desc:'実年収+30万 / 財布+2万。メンタル-6',cost:0,fx:{},mental:-6,work:true},
- {id:'rest',icon:'🛌',name:'しっかり休む',desc:'メンタル+16。婚活疲れを回復',cost:0,fx:{},mental:16}
+ {id:'gym',icon:'🏋️',name:'ジムで鍛える',desc:'スタイル+10。写真の盛りに体が追いつく',cost:0.6,fx:{style:10},mental:-2,helps:'✨清潔感重視・写真の差'},
+ {id:'beauty',icon:'💇',name:'美容院・スキンケア',desc:'清潔感+11。初対面の印象が上がる',cost:0.9,fx:{clean:11},mental:2,helps:'✨清潔感重視'},
+ {id:'clothes',icon:'👔',name:'服を新調する',desc:'清潔感+7 / スタイル+5',cost:2.2,fx:{clean:7,style:5},mental:3,helps:'✨清潔感重視'},
+ {id:'talk',icon:'🗣️',name:'会話の練習・本を読む',desc:'会話力+11。返信とデートが強くなる',cost:0.3,fx:{talk:11},mental:1,helps:'💬会話重視'},
+ {id:'work',icon:'💼',name:'仕事を頑張る',desc:'実年収+40万 / 財布+2.5万。メンタル-5',cost:0,fx:{},mental:-5,work:true,helps:'💰年収重視・年収の盛り'},
+ {id:'rest',icon:'🛌',name:'しっかり休む',desc:'メンタル+18。婚活疲れを回復',cost:0,fx:{},mental:18,helps:'継続力'}
 ];
 const VENUES=[
  {id:'cafe',icon:'☕',name:'カフェでランチ',cost:0.4,like:6,desc:'安くて無難。1回目向き'},
  {id:'izakaya',icon:'🍻',name:'居酒屋で飲み',cost:0.9,like:9,desc:'距離が縮まる。お酒が入ると本音も'},
- {id:'dinner',icon:'🌙',name:'夜景レストラン',cost:2.2,like:14,desc:'勝負どころ。財布は痛む'},
+ {id:'dinner',icon:'🌙',name:'夜景レストラン',cost:3.2,like:14,desc:'勝負どころ。財布は痛む'},
  {id:'activity',icon:'🎡',name:'水族館・散歩デート',cost:0.7,like:10,desc:'会話が途切れにくい'}
 ];
 const EVENTS=[
@@ -203,61 +284,196 @@ const EVENTS=[
  {t:'自己肯定感アップ',d:'鏡を見て「悪くない」と思えた。メンタル+8',fx:s=>{s.mental+=8;}}
 ];
 
+const SKILLS=[
+ {id:'listener',name:'聞き上手',desc:'年収探りの警戒度が半分。デートで聞き役が刺さる'},
+ {id:'photogenic',name:'写真映え',desc:'写真の盛りとの差が半分になる'},
+ {id:'cook',name:'料理上手',desc:'手料理デートが解禁される'},
+ {id:'workaholic',name:'仕事の鬼',desc:'仕事で年収が2倍伸びる。メンタル消耗も増える'},
+ {id:'band',name:'元バンドマン',desc:'音楽好きの相手に強く刺さる'}];
+const WEAKNESSES=[
+ {id:'drunk',name:'酒癖が悪い',desc:'居酒屋デートで暴走確率。でも本音トークが刺さることも'},
+ {id:'vain',name:'見栄っ張り',desc:'盛り合計が4未満だと毎週メンタル-4'},
+ {id:'mom',name:'母と同居',desc:'生活費が安い。結婚真剣な相手には少しマイナス'},
+ {id:'direction',name:'方向音痴',desc:'デートに遅刻することがある'},
+ {id:'ignore',name:'既読無視癖',desc:'放置した相手の冷めが速い'}];
+const ORIGINS=[
+ {id:'local',name:'地方出身',desc:'誠実さが伝わりやすい。聞き役・誠実トーク強化'},
+ {id:'tokyo',name:'東京出身',desc:'マッチ率+3%'},
+ {id:'returnee',name:'帰国子女',desc:'会話力+5でスタート'},
+ {id:'rich',name:'実家が太い',desc:'毎週仕送り+1万円。ケチ地雷の相手に弱い'}];
+function skillOf(id){return SKILLS.find(x=>x.id===id)||SKILLS[0];}
+function weakOf(id){return WEAKNESSES.find(x=>x.id===id)||WEAKNESSES[0];}
+function originOf(id){return ORIGINS.find(x=>x.id===id)||ORIGINS[0];}
+const TITLES=[
+ {id:'zero',name:'盛りゼロ誠実婚',cond:'盛り合計0で告白成功'},
+ {id:'barewin',name:'バレても惚れられた',cond:'バレ度40以上で告白成功'},
+ {id:'mutual',name:'お互い様カップル',cond:'相手の盛りを許して告白成功'},
+ {id:'bottom',name:'どん底からの逆転',cond:'人生ランクDで告白成功'},
+ {id:'god',name:'神引き婚活',cond:'人生ランクSで告白成功'},
+ {id:'xmas',name:'クリスマスの奇跡',cond:'11週目以降に告白成功'},
+ {id:'real',name:'盛りを本物にした恋',cond:'告白成功'},
+ {id:'enjou',name:'炎上インフルエンサー',cond:'バレ度100で終了'},
+ {id:'wallet',name:'財布が尽きた婚活戦士',cond:'財布0で終了'},
+ {id:'mental',name:'メンタルブレイク',cond:'メンタル0で終了'},
+ {id:'stolen',name:'ライバルに奪われた者',cond:'相手をライバルに奪われて終了'},
+ {id:'xmaslonely',name:'クリスマスぼっち',cond:'12週間終了'}];
+function loadTitles(){try{return JSON.parse(localStorage.getItem('konkatsu-titles-v1')||'[]');}catch(e){return[];}}
+function saveTitle(id){try{const a=loadTitles();if(!a.includes(id)){a.push(id);localStorage.setItem('konkatsu-titles-v1',JSON.stringify(a));}}catch(e){}}
+const WEEK_LABELS=['10月・第1週','10月・第2週','10月・第3週','10月・第4週','11月・第1週','11月・第2週','11月・第3週','11月・第4週','12月・第1週','12月・第2週','12月・第3週','🎄クリスマス週'];
+function weekLabel(w){return WEEK_LABELS[clamp(w,1,12)-1];}
+
 /* ===== State ===== */
 let S=null;
-function defaultSetup(){return{gender:'male',name:'津田圭介',nameTouched:false,job:'エンジニア',income:550,exIncome:2,exPhoto:2,exStyle:1,exText:1};}
+function defaultSetup(){return{gender:'male',name:'津田圭介',nameTouched:false,job:'エンジニア',income:550,clean:45,talk:45,style:45,savings:20,skill:'listener',weakness:'drunk',origin:'local',exIncome:2,exPhoto:2,exStyle:1,exText:1};}
 let setup=defaultSetup();
+let setupStage='identity'; /* identity -> roulette -> exaggerate */
+let roulette={rerolls:2,locks:{},spinning:false,rolled:false};
+function rollLifeItem(key){
+  if(key==='job')setup.job=pick(JOBS);
+  else if(key==='income')setup.income=ri(28,95)*10;
+  else if(key==='clean')setup.clean=ri(25,75);
+  else if(key==='talk')setup.talk=ri(25,75);
+  else if(key==='style')setup.style=ri(25,75);
+  else if(key==='savings')setup.savings=ri(3,60);
+  else if(key==='skill')setup.skill=pick(SKILLS).id;
+  else if(key==='weakness')setup.weakness=pick(WEAKNESSES).id;
+  else if(key==='origin')setup.origin=pick(ORIGINS).id;
+}
+const ROULETTE_KEYS=['job','income','clean','talk','style','savings','skill','weakness','origin'];
+function rollLife(respectLocks){
+  ROULETTE_KEYS.forEach(k=>{if(!(respectLocks&&roulette.locks[k]))rollLifeItem(k);});
+  roulette.rolled=true;
+}
+function lifeScore(st){
+  const n=(v,a,b)=>clamp((v-a)/(b-a),0,1);
+  return (n(st.income,280,950)+n(st.clean,25,75)+n(st.talk,25,75)+n(st.style,25,75)+n(st.savings,3,60))/5;
+}
+function lifeRank(st){
+  const v=lifeScore(st);
+  return v>=0.76?'S':v>=0.64?'A':v>=0.51?'B':v>=0.37?'C':'D';
+}
+function rankMultiplier(r){return{D:1.8,C:1.4,B:1.15,A:1,S:0.85}[r]||1;}
+function lifeType(st){
+  const arr=[['清潔感で勝負するタイプ',st.clean],['会話で勝負するタイプ',st.talk],['スタイルで勝負するタイプ',st.style],['年収で勝負するタイプ',30+st.income/14],['貯金で勝負するタイプ',30+st.savings]];
+  arr.sort((a,b)=>b[1]-a[1]);return arr[0][0];
+}
+function lifeWeakPoint(st){
+  const arr=[['清潔感',st.clean],['会話力',st.talk],['スタイル',st.style],['貯金',30+st.savings],['年収',30+st.income/14]];
+  arr.sort((a,b)=>a[1]-b[1]);return arr[0][0];
+}
 function exTotal(st){return st.exIncome+st.exPhoto+st.exStyle+st.exText;}
 function displayIncome(st){return st.income+st.exIncome*80;}
 function matchRate(st){
-  const base=8+displayIncome(st)/55+st.exPhoto*4.5+st.exStyle*2.5+st.exText*2+(st.job==='公務員'||st.job==='医療系'?4:0);
-  return clamp(Math.round(base),3,72);
+  let base=2+displayIncome(st)/42+st.exPhoto*7+st.exStyle*3.2+st.exText*2.6+jobTrait(st.job).match;
+  base+=((st.clean||45)-45)*0.14+((st.talk||45)-45)*0.10+((st.style||45)-45)*0.12;
+  if(st.origin==='tokyo')base+=3;
+  return clamp(Math.round(base),3,85);
 }
 function bareRisk(st){return clamp(Math.round(exTotal(st)*6.2),0,95);}
 function newGame(st){
-  S={phase:'hub',week:1,ap:5,wallet:30,mental:85,bare:bareRisk(st)*0.3,
+  const jt=jobTrait(st.job);
+  const rank=lifeRank(st);
+  const startWallet=Math.max(2,Math.round(((st.savings!==undefined?st.savings:20)+jt.wallet)*10)/10);
+  const startMental=clamp(Math.round(92-(st.income-300)/19+jt.mental),55,98);
+  S={phase:'hub',week:1,ap:5,wallet:startWallet,mental:startMental,bare:bareRisk(st)*0.20,
     me:{gender:st.gender,name:st.name||(st.gender==='male'?'津田圭介':'佐藤美咲'),job:st.job,income:st.income,
       exIncome:st.exIncome,exPhoto:st.exPhoto,exStyle:st.exStyle,exText:st.exText,
-      clean:45,talk:45,style:45},
+      clean:clamp((st.clean!==undefined?st.clean:45)+jt.clean,5,100),
+      talk:clamp((st.talk!==undefined?st.talk:45)+jt.talk+(st.origin==='returnee'?5:0),5,100),
+      style:clamp((st.style!==undefined?st.style:45)+jt.style,5,100),
+      skill:st.skill||'listener',weakness:st.weakness||'drunk',origin:st.origin||'local',
+      rank,incomeGain:0,counts:{},milestones:{}},
     partners:[],deck:[],likes:5,superLikes:1,log:[],toast:null,
     swipeCard:null,msgPartner:null,msgChoices:null,datePartner:null,dateStep:null,venue:null,
-    contacted:{},stats:{matches:0,dates:0,messages:0,confessions:0},over:null,seed:rngState};
-  log('婚活スタート。12週間で3回目デート→告白成功を目指そう。');
+    crisis:null,crisisDone:{},enjouIgnore:false,rivalTargetId:null,stolenCount:0,mutualCount:0,titleAwarded:false,awardTitleId:null,
+    contacted:{},weekActions:[],combosDone:{},lastImprove:null,lastFeedback:null,weekSummary:null,fast:false,stats:{matches:0,dates:0,messages:0,confessions:0},over:null,seed:rngState};
+  log('🎰 人生ランク'+rank+'「'+lifeType(st)+'」で婚活スタート。クリスマスまで12週間。');
+  log('特技「'+skillOf(S.me.skill).name+'」/ 弱点「'+weakOf(S.me.weakness).name+'」/ '+originOf(S.me.origin).name+'。');
   log('プロフィール表示年収 '+displayIncome(st)+'万円（実際 '+st.income+'万円）。盛りの分だけバレ度がついてくる。');
   return S;
 }
 function log(t){if(S){S.log.push(t);if(S.log.length>40)S.log.shift();}}
-function gapScore(){
+function gapParts(){
   const m=S.me;
-  const photoGap=Math.max(0,m.exPhoto*14-(m.clean-45)*0.7-(m.style-45)*0.5);
-  const styleGap=Math.max(0,m.exStyle*12-(m.style-45)*0.8);
-  const incomeGap=Math.max(0,m.exIncome*11);
-  const textGap=Math.max(0,m.exText*9-(m.talk-45)*0.6);
-  return photoGap+styleGap+incomeGap+textGap;
+  return{
+   photo:Math.max(0,(m.exPhoto*14-(m.clean-45)*0.75-(m.style-45)*0.55)*(m.skill==='photogenic'?0.5:1)),
+   style:Math.max(0,m.exStyle*12-(m.style-45)*0.85),
+   income:Math.max(0,(m.exIncome*80-(m.incomeGain||0))/80*11),
+   text:Math.max(0,m.exText*9-(m.talk-45)*0.65)};
 }
+function gapScore(){const g=gapParts();return g.photo+g.style+g.income+g.text;}
+function statLevel(v){return v>=88?5:v>=75?4:v>=62?3:v>=50?2:1;}
+function statName(k){return{clean:'清潔感',talk:'会話力',style:'スタイル'}[k]||k;}
+const PERSONALITIES=[
+ {id:'bright',name:'明るい',emoji:'🌞',open:'はじめまして！プロフィール見て、話してみたいなと思いました☺️',react:'えー！それ面白いですね😂'},
+ {id:'calm',name:'穏やか',emoji:'🍵',open:'はじめまして。穏やかに話せる方だと嬉しいです。',react:'そうなんですね。なんだか安心します。'},
+ {id:'smart',name:'知的',emoji:'📚',open:'はじめまして。趣味の欄が気になって、いいねしました。',react:'なるほど、その視点は面白いですね。'},
+ {id:'mypace',name:'マイペース',emoji:'🐢',open:'はじめまして〜。のんびり話せたら嬉しいです。',react:'へ〜、いいですね。マイペースにいきましょう。'}];
 function genPartner(){
   const female=S.me.gender==='male';
   const name=pick(female?F_NAMES:M_NAMES);
   const age=ri(25,36);
   const job=pick(JOBS);
-  const income=ri(32,95)*10;
-  const weights={};CRITERIA.forEach(c=>weights[c.id]=ri(1,3));
+  const income=ri(32,95)*10+Math.min(90,exTotal(S.me)*9);
+  const weights={};CRITERIA.forEach(c=>weights[c.id]=ri(1,3));if(exTotal(S.me)>=8)weights.marriage=Math.min(3,weights.marriage+1);
   const top=CRITERIA.slice().sort((a,b)=>weights[b.id]-weights[a.id])[0];
   const hobbies=[];while(hobbies.length<4){const h=pick(HOBBIES);if(!hobbies.includes(h))hobbies.push(h);}
-  return{id:Math.random().toString(36).slice(2,9),name,age,job,income,
-    incomeHint:'年収 '+(Math.floor(income/200)*200)+'万円台？',
+  const pexType=pick(['photo','income','age','photo','income','none']);
+  const pexLevel=pexType==='none'?0:ri(1,3);
+  const dispIncome=income+(pexType==='income'?pexLevel*90:0);
+  const dispAge=Math.max(22,age-(pexType==='age'?pexLevel*2:0));
+  return{id:Math.random().toString(36).slice(2,9),name,age:dispAge,realAge:age,job,income,dispIncome,
+    pex:{type:pexType,level:pexLevel,revealed:false,resolved:false},
+    incomeHint:'年収 '+(Math.floor(dispIncome/200)*200)+'万円台？',
     face:pick(female?F_FACES:M_FACES),hobbies,weights,topId:top.id,
-    landmine:pick(LANDMINES),known:1,heat:0,like:0,guard:ri(28,48),dates:0,
-    status:'candidate',lastMsg:'',lastDateWeek:0,dist:ri(1,12),marriage:weights.marriage};
+    landmine:pick(LANDMINES),known:1,heat:0,like:0,guard:ri(36,58),dates:0,
+    status:'candidate',lastMsg:'',lastDateWeek:0,dist:ri(1,12),marriage:weights.marriage,personality:pick(PERSONALITIES),chat:[],replyWeek:0,replyCount:0,probeIdx:0,honestDone:false,topicIdx:0,rival:0};
 }
 function ensureDeck(){while(S.deck.length<3)S.deck.push(genPartner());}
 function activePartners(){return S.partners.filter(p=>p.status==='active');}
 function spendAP(n){if(S.ap<n)return false;S.ap-=n;return true;}
+function awardTitle(){
+  if(!S.over||S.titleAwarded)return;
+  S.titleAwarded=true;
+  const o=S.over;let id='real';
+  if(o.win){
+    if(exTotal(S.me)===0)id='zero';
+    else if(S.me.rank==='D')id='bottom';
+    else if(S.me.rank==='S')id='god';
+    else if(S.mutualCount>0&&S.bare>=40)id='barewin';
+    else if(S.mutualCount>0)id='mutual';
+    else if(S.bare>=40)id='barewin';
+    else if(S.week>=11)id='xmas';
+    else id='real';
+  }else if(S.bare>=100)id='enjou';
+  else if(S.wallet<=0)id='wallet';
+  else if(S.mental<=0)id='mental';
+  else if(S.stolenCount>0)id='stolen';
+  else id='xmaslonely';
+  S.awardTitleId=id;
+  if(!S.fast)saveTitle(id);
+}
+function maybeTriggerCrisis(){
+  if(!S||S.over||S.crisis)return false;
+  let lv=0;
+  if(S.bare>=75&&!S.crisisDone[2])lv=2;
+  else if(S.bare>=50&&!S.crisisDone[1])lv=1;
+  if(!lv)return false;
+  if(!['hub','date','message','improve','summary'].includes(S.phase))return false;
+  S.crisisDone[lv]=true;
+  S.crisisReturn={phase:S.phase,dateStep:S.dateStep,
+    datePartnerId:S.datePartner?S.datePartner.id:null,
+    msgPartnerId:S.msgPartner?S.msgPartner.id:null};
+  S.crisis={level:lv};S.phase='crisis';
+  log('🚨 SNS炎上危機 Lv.'+lv+'！無加工写真が拡散し始めた。');
+  return true;
+}
 function checkOver(){
-  if(S.over)return true;
-  if(S.wallet<=0){S.over={win:false,title:'財布が尽きた…',reason:'婚活費用で貯金が底をついた。'};S.phase='end';return true;}
-  if(S.mental<=0){S.over={win:false,title:'メンタルが尽きた…',reason:'婚活疲れでアプリを消した。'};S.phase='end';return true;}
-  if(S.bare>=100){S.over={win:false,title:'盛りがバレて炎上…',reason:'プロフィールと実物の差が広まり、界隈で有名になってしまった。'};S.phase='end';return true;}
+  if(S.over){awardTitle();return true;}
+  if(S.wallet<=0){S.over={win:false,title:'財布が尽きた…',reason:'婚活費用で貯金が底をついた。'};S.phase='end';awardTitle();return true;}
+  if(S.mental<=0){S.over={win:false,title:'メンタルが尽きた…',reason:'婚活疲れでアプリを消した。'};S.phase='end';awardTitle();return true;}
+  if(S.bare>=100){S.over={win:false,title:'盛りがバレて炎上…',reason:'プロフィールと実物の差が広まり、界隈で有名になってしまった。'};S.phase='end';awardTitle();return true;}
+  maybeTriggerCrisis();
   return false;
 }
 function score(){
@@ -267,20 +483,59 @@ function score(){
   sc+=Math.max(0,(13-S.week))*40+S.stats.dates*60+S.stats.matches*25;
   sc+=Math.round(S.wallet*4+S.mental*2-Math.max(0,S.bare-30));
   if(S.over&&S.over.win&&S.over.partner)sc+=S.over.partner.like*3;
-  return Math.max(0,sc);
+  return Math.max(0,Math.round(sc*rankMultiplier(S.me.rank)));
 }
 function rank(sc){return sc>=1500?'S':sc>=1200?'A':sc>=900?'B':sc>=600?'C':'D';}
 
 /* ===== Actions ===== */
+const COMBOS=[
+ {ids:['gym','clothes'],name:'🏋️👔 体×服 コンボ',fx:{style:4,clean:2},msg:'鍛えた体に新しい服が映える！'},
+ {ids:['beauty','clothes'],name:'💇👔 美容×服 コンボ',fx:{clean:6},msg:'髪と服が決まって、清潔感が跳ねた！'},
+ {ids:['beauty','talk'],name:'💇🗣️ 印象×会話 コンボ',fx:{clean:3,talk:4},msg:'見た目も話も、初対面の印象が強い！'},
+ {ids:['gym','talk'],name:'🏋️🗣️ 自信コンボ',fx:{style:2,talk:4},msg:'体が変わると、声にも自信が出る！'}];
 function doImprove(id){
-  const it=IMPROVE.find(x=>x.id===id);if(!it||S.phase!=='hub')return false;
-  if(S.wallet<it.cost){toast('財布が足りない…');return false;}
-  if(!spendAP(1)){toast('行動ポイントが足りない。週を進めよう');return false;}
-  S.wallet-=it.cost;S.mental=clamp(S.mental+it.mental,0,100);
+  const it=IMPROVE.find(x=>x.id===id);if(!it||(S.phase!=='hub'&&S.phase!=='improve'))return false;
+  const wasImprove=S.phase==='improve';
+  if(S.wallet<it.cost){toast('財布が足りない…');render();return false;}
+  if(!spendAP(1)){toast('行動ポイントが足りない。週を進めよう');render();return false;}
+  const before={clean:S.me.clean,talk:S.me.talk,style:S.me.style,income:S.me.income,gap:gapScore(),bare:S.bare};
+  S.wallet=Math.round((S.wallet-it.cost)*10)/10;S.mental=clamp(S.mental+it.mental,0,100);
   Object.keys(it.fx).forEach(k=>{S.me[k]=clamp(S.me[k]+it.fx[k],0,100);});
-  if(it.work){S.me.income+=30;S.wallet+=2;log('仕事を頑張った。実年収が'+S.me.income+'万円に近づいた。');}
-  else log(it.icon+' '+it.name+'。'+it.desc);
+  S.me.counts[id]=(S.me.counts[id]||0)+1;
+  if(!S.weekActions.includes(id))S.weekActions.push(id);
+  const lines=[];
+  Object.keys(it.fx).forEach(k=>lines.push(statName(k)+' '+Math.round(before[k])+' → <b>'+Math.round(S.me[k])+'</b>（Lv'+statLevel(S.me[k])+'）'));
+  if(it.work){const wg=jobTrait(S.me.job).workGain*(S.me.skill==='workaholic'?2:1);if(S.me.skill==='workaholic'){S.mental=clamp(S.mental-3,0,100);lines.push('🔥 仕事の鬼：年収の伸び2倍、メンタル追加-3');}S.me.income+=wg;S.me.incomeGain=(S.me.incomeGain||0)+wg;S.wallet=Math.round((S.wallet+2.5)*10)/10;
+    lines.push('実年収 '+before.income+'万 → <b>'+S.me.income+'万円</b>（表示 '+displayIncome(S.me)+'万円）');}
+  if(id==='rest')lines.push('メンタル → <b>'+Math.round(S.mental)+'</b>');
+  /* combo */
+  COMBOS.forEach(cb=>{
+    const key=cb.ids.join('+');
+    if(cb.ids.every(x=>S.weekActions.includes(x))&&!S.combosDone[key]){
+      S.combosDone[key]=true;
+      Object.keys(cb.fx).forEach(k=>{S.me[k]=clamp(S.me[k]+cb.fx[k],0,100);});
+      lines.push('<span class="combo">'+cb.name+'！</span> '+cb.msg);
+      log('🔥 '+cb.name+'発動。'+cb.msg);
+    }
+  });
+  /* milestones */
+  ['clean','talk','style'].forEach(k=>{
+    [60,75,88].forEach(th=>{
+      const key=k+th;
+      if(before[k]<th&&S.me[k]>=th&&!S.me.milestones[key]){
+        S.me.milestones[key]=true;S.mental=clamp(S.mental+5,0,100);
+        lines.push('🎉 '+statName(k)+'が節目 '+th+' 突破！メンタル+5');
+        log('🎉 '+statName(k)+' '+th+'突破。鏡の自分が変わってきた。');
+      }
+    });
+  });
   S.bare=clamp(S.bare-2,0,100);
+  const gapAfter=gapScore();
+  if(before.gap-gapAfter>=0.5)lines.push('盛りとの差 '+before.gap.toFixed(0)+' → <b>'+gapAfter.toFixed(0)+'</b>（デートでバレにくくなった）');
+  else if(gapAfter<1)lines.push('盛りとの差はほぼゼロ。本物の自分で勝負できる。');
+  S.lastImprove={title:it.icon+' '+it.name+' 完了',lines};
+  log(it.icon+' '+it.name+'。'+it.desc);
+  if(wasImprove)S.phase='improve';
   checkOver();render();return true;
 }
 function startSwipe(){
@@ -295,6 +550,7 @@ function matchChance(p,superLike){
   c+= (p.weights.clean-2)*0.03*((S.me.clean-45)/25);
   c+= (p.weights.talk-2)*0.025*((S.me.talk-45)/25);
   c+= (p.weights.sincere-2)*0.03*(exTotal(S.me)<=4?1:-0.7);
+  if(S.me.weakness==='mom'&&p.weights.marriage>=3)c-=0.05;
   if(superLike)c+=0.35;
   return clamp(c,0.04,0.92);
 }
@@ -306,8 +562,8 @@ function doSwipe(kind){
   if(kind==='super'&&S.superLikes<=0){toast('スーパーいいねは今週もうない');return false;}
   if(kind==='like')S.likes--;else S.superLikes--;
   if(chance(matchChance(p,kind==='super'))){
-    p.status='active';p.heat=ri(38,55)+(kind==='super'?10:0);p.like=ri(12,24);
-    p.lastMsg=pick(['マッチありがとうございます！','はじめまして☺️','プロフィール見て気になりました！','よろしくお願いします！']);
+    p.status='active';p.heat=ri(32,48)+(kind==='super'?10:0);p.like=ri(8,18);
+    p.lastMsg=p.personality.open;pushChat(p,'them',p.lastMsg);
     S.partners.push(p);S.stats.matches++;S.contacted[p.id]=S.week;
     log('💘 '+p.name+'さんとマッチ！熱量'+p.heat+'。');
     toast('💘 '+p.name+'さんとマッチした！');
@@ -327,54 +583,105 @@ function nextCard(){
 }
 function endSwipe(){S.swipeCard=null;S.phase='hub';render();}
 
-const MSG_POOL=[
- {id:'empathy',label:'相手の話に共感して質問を返す',fx:'安全・好印象',tag:'sincere',heat:9,like:5,guard:-3},
- {id:'hobby',label:'共通の趣味で盛り上がる',fx:'会話が弾む',tag:'talk',heat:11,like:6,guard:-1},
- {id:'sincere',label:'結婚観を正直に話す',fx:'誠実さアピール',tag:'marriage',heat:7,like:7,guard:-5},
- {id:'furusato',label:'「ふるさと納税、今年いくらやりました？」',fx:'年収推定・警戒度↑',tag:'probe',heat:4,like:2,guard:7,risk:true},
- {id:'brag',label:'仕事の武勇伝を盛って話す',fx:'刺されば大きい・バレ度↑',tag:'brag',heat:12,like:6,guard:4,risk:true},
- {id:'clean',label:'休日の過ごし方を爽やかに語る',fx:'清潔感アピール',tag:'clean',heat:8,like:5,guard:-2}
-];
+/* ===== Messaging ===== */
+const PROBES=[
+ {id:'furusato',label:'「ふるさと納税、今年いくらくらいやりました？上限まで使い切りました？」',fx:'年収推定・警戒度↑',how:'ふるさと納税の上限'},
+ {id:'juminzei',label:'「住民税って月いくら引かれてます？明細見てびっくりしません？」',fx:'年収推定・警戒度↑↑',how:'住民税の月額'},
+ {id:'ideco',label:'「iDeCoやってます？節税いくらくらいになってます？」',fx:'年収推定・警戒度↑',how:'iDeCoの節税額'}];
+function chatTime(p){const h=19+(p.chat.length%4);const m=(p.chat.length*13)%60;return h+':'+String(m).padStart(2,'0');}
+function pushChat(p,from,text){p.chat.push({from,text,time:chatTime(p),week:S.week});if(from==='them')p.lastMsg=text;}
+function hobbyName(h){return h.replace(/^\S+\s/,'');}
+function buildChoices(p){
+  const hobby=hobbyName(p.hobbies[p.topicIdx%p.hobbies.length]);
+  const probe=PROBES[p.probeIdx%PROBES.length];
+  const sincerePool=[
+   {id:'empathy',label:'「'+hobby+'、いいですね。始めたきっかけって何ですか？」',fx:'誠実・安全',tag:'sincere',heat:9,like:5,guard:-3},
+   {id:'sincere',label:'「将来のことは真剣に考えてます。まずはお互いを知れたら嬉しいです」',fx:'誠実さアピール',tag:'marriage',heat:7,like:7,guard:-5},
+   {id:'clean',label:'「休日は朝から動く派です。生活リズムは整えたいタイプで」',fx:'清潔感アピール',tag:'clean',heat:8,like:5,guard:-2}];
+  const humorPool=[
+   {id:'hobby',label:'「'+hobby+'好き同士、これは運命では…？（笑）おすすめ教えてください」',fx:'会話が弾む',tag:'talk',heat:11,like:6,guard:-1},
+   {id:'joke',label:'「返信の速さだけは自信あります。婚活界の即レス王です」',fx:'ユーモア勝負',tag:'talk',heat:10,like:5,guard:0},
+   {id:'brag',label:'「仕事は任されることが多くて、つい武勇伝を語りたくなります（笑）」',fx:'刺されば大・バレ度↑',tag:'brag',heat:12,like:6,guard:4,risk:true}];
+  const pushPool=[
+   {id:'push',label:'「話してて楽しいです。よかったら今度、軽くお茶しませんか？」',fx:'攻め・熱量次第',tag:'push',heat:10,like:6,guard:2},
+   {id:'push2',label:'「'+hobby+'の話、直接聞きたいです。今週末とか空いてますか？」',fx:'攻め・熱量次第',tag:'push',heat:10,like:6,guard:2}];
+  const probeChoice={id:probe.id,label:probe.label,fx:probe.fx,tag:'probe',heat:4,like:2,guard:probe.id==='juminzei'?9:7,risk:true,how:probe.how};
+  const pickFrom=a=>a[Math.floor(rnd()*a.length)];
+  return[
+   Object.assign({tone:'sincere',toneName:'誠実'},pickFrom(sincerePool)),
+   Object.assign({tone:'humor',toneName:'ユーモア'},pickFrom(humorPool)),
+   Object.assign({tone:'push',toneName:'攻め'},pickFrom(pushPool)),
+   Object.assign({tone:'probe',toneName:'探り'},probeChoice)];
+}
 function openMessage(pid){
   const p=S.partners.find(x=>x.id===pid);
   if(!p||p.status!=='active')return false;
-  S.msgPartner=p;
-  const pool=MSG_POOL.slice();
-  const choices=[];
-  while(choices.length<3){const c=pool.splice(Math.floor(rnd()*pool.length),1)[0];choices.push(c);}
-  if(!choices.some(c=>c.id==='furusato')&&chance(0.5))choices[2]=MSG_POOL.find(c=>c.id==='furusato');
-  S.msgChoices=choices;S.phase='message';render();return true;
+  S.msgPartner=p;S.typing=false;
+  if(!p.chat.length)pushChat(p,'them',p.personality.open);
+  else if(S.contacted[p.id]!==S.week&&p.chat[p.chat.length-1].from==='me'){
+    const hobby=hobbyName(p.hobbies[p.topicIdx%p.hobbies.length]);
+    pushChat(p,'them',pick(['お疲れさまです☺️ 今日はどんな一日でした？','そういえば、'+hobby+'の話の続きが気になってました','週末は何して過ごす予定ですか？']));
+  }
+  const key=S.week+'-'+(p.replyCount||0);
+  if(!p.choiceCache||p.choiceCache.key!==key)p.choiceCache={key,choices:buildChoices(p)};
+  S.msgChoices=p.choiceCache.choices;
+  S.phase='message';render();return true;
 }
-function replyText(p,c){
-  const map={
-   empathy:'「へえ、それ面白いですね！もっと聞きたいです」',
-   hobby:'「え、私もそれ好きです！今度おすすめ教えてください」',
-   sincere:'「そういう考え方、素敵だと思います」',
-   furusato:'「上限まで使い切りました。返礼品はお肉です🍖」',
-   brag:'「すごいですね…！お仕事充実してるんですね」',
-   clean:'「休日も充実してそうですね☺️」'
-  };
-  return map[c.id]||'「そうなんですね！」';
+function partnerReply(p,c,good){
+  const per=p.personality;
+  if(c.tag==='probe')return pick(['上限まで使い切りました。返礼品はお肉です🍖','だいたい使い切ってますね。節税は大事ですよね','計算したら思ったより枠があって、慌てて寄付しました']);
+  if(c.id==='brag')return p.landmine.id==='incomeLie'?'そうなんですね…。お仕事の話、多いですね':'すごいですね…！お仕事充実してるんですね';
+  if(c.tag==='push')return p.heat>=55?pick(['いいですね！ぜひ行きましょう☺️','実は私も会ってみたいと思ってました']):pick(['ありがとうございます。もう少し話してからでもいいですか？','嬉しいです。タイミング見て決めましょう']);
+  if(good)return per.react;
+  return pick(['そうなんですね！','へえ、なるほどです','わかります、その感じ']);
 }
 function doReply(idx){
   const p=S.msgPartner,c=S.msgChoices&&S.msgChoices[idx];
-  if(!p||!c||S.phase!=='message')return false;
-  if(!spendAP(1)){toast('行動ポイントが足りない');return false;}
-  let heat=c.heat*0.8,like=c.like*0.6,guard=c.guard;
-  if(c.tag&&p.weights[c.tag]){const w=p.weights[c.tag];heat+= (w-2)*4;like+=(w-2)*3;}
-  if(c.id==='brag'){S.bare=clamp(S.bare+4+S.me.exText*1.5,0,100);if(p.landmine.id==='incomeLie'){guard+=10;heat-=6;log('⚠️ '+p.name+'さんはお金の話にシビアだった。警戒度アップ。');}}
-  if(c.id==='furusato'){
-    p.incomeHint='年収 約'+p.income+'万円（ふるさと納税上限から推定）';p.known=Math.min(5,p.known+1);
-    log('🕵️ ふるさと納税の上限から逆算：'+p.name+'さんの年収は約'+p.income+'万円。');
-    if(p.landmine.id==='incomeLie'){guard+=8;log('⚠️ 探られてる感が出てしまった。');}
+  if(!p||!c||S.phase!=='message'||S.typing)return false;
+  if(!spendAP(1)){toast('行動ポイントが足りない');render();return false;}
+  if(p.replyWeek!==S.week){p.replyWeek=S.week;p.replyCount=0;}
+  const scale=[1,0.55,0.3,0.18][Math.min(3,p.replyCount)];
+  p.replyCount++;
+  pushChat(p,'me',c.label.replace(/^「|」$/g,''));
+  let heat=c.heat*0.65*scale,like=c.like*0.45*scale,guard=c.guard;
+  if(c.tag&&p.weights[c.tag]){const w=p.weights[c.tag];heat+=(w-2)*4*scale;like+=(w-2)*3*scale;}
+  if(c.tag==='talk')heat+=(S.me.talk-45)*0.08*scale;
+  if(S.me.skill==='band'&&p.hobbies.some(h=>h.includes('音楽'))){heat+=5*scale;like+=3*scale;log('🎸 音楽の話で'+p.name+'さんと意気投合した。');}
+  if(c.tag==='clean')like+=(S.me.clean-45)*0.06*scale;
+  if(c.tag==='push'){if(p.heat>=55){heat+=8*scale;like+=4*scale;}else{guard+=6;heat-=3;}}
+  const chips=[];
+  if(c.id==='brag'){S.bare=clamp(S.bare+4+S.me.exText*1.5,0,100);chips.push({t:'🎭 バレ度↑',cls:'down'});
+    if(p.landmine.id==='incomeLie'){guard+=10;heat-=6;chips.push({t:'⚠️ お金の話が地雷だった',cls:'down'});}}
+  if(c.tag==='probe'){
+    if(S.me.skill==='listener'){guard=Math.ceil(guard/2);chips.push({t:'🎧 聞き上手で警戒されにくい',cls:'up'});}
+    const est=p.pex.revealed?p.income:p.dispIncome;
+    p.incomeHint='年収 約'+est+'万円（'+c.how+'から推定）';p.known=Math.min(5,p.known+1);p.probeIdx++;
+    chips.push({t:'🕵️ 年収 約'+est+'万円と推定',cls:'info'});
+    log('🕵️ '+c.how+'から逆算：'+p.name+'さんの年収は約'+est+'万円。');
+    if(p.landmine.id==='incomeLie'){guard+=8;chips.push({t:'⚠️ 探られてる感が出た',cls:'down'});}
   }
-  if(c.id==='sincere'&&p.landmine.id==='pushy'&&p.weights.marriage<=1){heat-=8;guard+=6;log('⚠️ 結婚の話が重かったみたいだ。');}
+  if(c.id==='sincere'&&p.landmine.id==='pushy'&&p.weights.marriage<=1){heat-=8;guard+=6;chips.push({t:'⚠️ 結婚の話が重かった',cls:'down'});}
+  const good=heat>=7;
   p.heat=clamp(p.heat+heat,0,100);p.like=clamp(p.like+like,0,100);p.guard=clamp(p.guard+guard,0,100);
-  p.lastMsg=replyText(p,c);S.contacted[p.id]=S.week;S.stats.messages++;
+  S.contacted[p.id]=S.week;S.stats.messages++;p.topicIdx++;
   if(chance(0.45))p.known=Math.min(5,p.known+1);
-  log('💬 '+p.name+'さんに返信。熱量'+(heat>=0?'+':'')+heat+' → '+Math.round(p.heat));
-  S.phase='hub';S.msgPartner=null;S.msgChoices=null;
-  checkPartnerAlive(p);checkOver();render();return true;
+  chips.unshift({t:heat>=8?'🔥 熱量ぐっと↑':heat>=3?'💬 熱量少し↑':heat>=-2?'💬 熱量横ばい':'❄️ 熱量↓',cls:heat>=3?'up':heat<-2?'down':'info'});
+  if(guard>=6)chips.push({t:'🛡️ 警戒度↑',cls:'down'});else if(guard<=-3)chips.push({t:'🛡️ 警戒度↓',cls:'up'});
+  if(scale<1)chips.push({t:'同じ週の連投は効果が薄れる',cls:'info'});
+  if(p.heat>=50)chips.push({t:'🍽️ デートに誘える熱量',cls:'up'});
+  S.lastFeedback={pid:p.id,chips};
+  log('💬 '+p.name+'さんに返信（'+c.toneName+'）。熱量 → '+Math.round(p.heat));
+  p.choiceCache=null;
+  const finish=()=>{
+    S.typing=false;
+    pushChat(p,'them',partnerReply(p,c,good));
+    checkPartnerAlive(p);checkOver();
+    if(p.status==='active'){const key=S.week+'-'+p.replyCount;p.choiceCache={key,choices:buildChoices(p)};S.msgChoices=p.choiceCache.choices;}
+    render();
+  };
+  if(S.fast){finish();}
+  else{S.typing=true;render();setTimeout(()=>{if(S&&S.msgPartner===p)finish();},750);}
+  return true;
 }
 function checkPartnerAlive(p){
   if(p.status!=='active')return;
@@ -389,12 +696,19 @@ function inviteDate(pid){
   if(S.ap<2){toast('デートには行動ポイント2必要');return false;}
   S.datePartner=p;S.dateStep='venue';S.phase='date';render();return true;
 }
+function venueList(){
+  const list=VENUES.slice();
+  if(S&&S.me.skill==='cook')list.push({id:'home',icon:'🍳',name:'手料理デート',cost:0.3,like:13,desc:'特技「料理上手」限定。胃袋を掴む'});
+  return list;
+}
 function chooseVenue(vid){
-  const v=VENUES.find(x=>x.id===vid),p=S.datePartner;
+  const v=venueList().find(x=>x.id===vid),p=S.datePartner;
   if(!v||!p||S.dateStep!=='venue')return false;
   if(S.wallet<v.cost){toast('財布が足りない…');return false;}
   if(!spendAP(2)){toast('行動ポイントが足りない');return false;}
   S.wallet-=v.cost;S.venue=v;S.dateStep='talk';S.stats.dates++;
+  S.dateLate=(S.me.weakness==='direction'&&chance(0.35));
+  if(S.dateLate)log('🧭 方向音痴が発動。デートに15分遅刻した…。');
   log('🍽️ '+p.name+'さんと'+(p.dates+1)+'回目のデート（'+v.name+'）。');
   render();return true;
 }
@@ -411,45 +725,111 @@ function doTalk(idx){
   if(!p||S.dateStep!=='talk')return false;
   const c=TALK_POOL[idx];if(!c)return false;
   if(c.cost){if(S.wallet<c.cost){toast('財布が足りない…');return false;}S.wallet-=c.cost;}
-  let like=c.like*0.62+S.venue.like*0.35,guard=c.guard;
+  let like=c.like*0.48+S.venue.like*0.26+exTotal(S.me)*0.3,guard=c.guard;
+  if(S.dateLate){like-=5;guard+=4;S.dateLate=false;}
+  if(S.me.skill==='listener'&&c.id==='listen')like+=5;
+  if(S.me.origin==='local'&&(c.id==='listen'||c.id==='honest'))like+=3;
+  if(S.me.skill==='band'&&p.hobbies.some(h=>h.includes('音楽')))like+=4;
+  if(S.venue.id==='izakaya'&&S.me.weakness==='drunk'){
+    if(chance(0.35)){like-=6;guard+=9;log('🍺 酒癖が悪いのが出た…。少し暴走して引かれた。');}
+    else{like+=5;guard-=3;log('🍺 酒が入って本音トークが刺さった。');}
+  }
   if(c.tag&&p.weights[c.tag])like+=(p.weights[c.tag]-2)*4;
   if(c.id==='fun')like+=(S.me.talk-45)*0.12;
   if(c.id==='pay'&&p.landmine.id==='stingy')like+=7;
+  if(c.id!=='pay'&&p.landmine.id==='stingy'&&S.me.origin==='rich')like-=3;
   if(c.id==='brag'){
     S.bare=clamp(S.bare+5+S.me.exIncome*1.5,0,100);
     if(p.landmine.id==='incomeLie'){guard+=16;like-=8;log('⚠️ 年収アピールが地雷だった。警戒度が跳ね上がった。');}
   }
-  if(c.id==='honest'){S.bare=clamp(S.bare-13,0,100);if(p.landmine.id==='photo'||p.landmine.id==='incomeLie')like+=6;log('🎭 盛りを白状した。意外と笑って許してくれた。バレ度-13');}
+  if(c.id==='honest'){const first=!p.honestDone;p.honestDone=true;const cut=first?9:2;S.bare=clamp(S.bare-cut,0,100);if(first&&(p.landmine.id==='photo'||p.landmine.id==='incomeLie'))like+=5;if(!first)like-=4;log(first?'🎭 盛りを白状した。意外と笑って許してくれた。バレ度-'+cut:'🎭 また白状話…。さすがに繰り返すと重い。バレ度-'+cut);}
   if(c.id==='future'&&p.landmine.id==='pushy'&&p.weights.marriage<=1){like-=9;guard+=9;log('⚠️ 将来の話が圧になった。');}
   /* バレ判定 */
   const gap=gapScore();
-  let bareUp=gap*0.10+(p.landmine.id==='photo'?S.me.exPhoto*3:0)+(p.landmine.id==='incomeLie'?S.me.exIncome*2.4:0);
+  let bareUp=gap*0.07+(p.landmine.id==='photo'?S.me.exPhoto*3:0)+(p.landmine.id==='incomeLie'?S.me.exIncome*2.4:0);
   bareUp=Math.max(0,bareUp-(p.dates*3));
   S.bare=clamp(S.bare+bareUp,0,100);
   if(bareUp>=14){guard+=10;like-=6;log('🎭 実物との差に気づかれかけた…。バレ度+'+Math.round(bareUp));}
   else if(bareUp>=7)log('🎭 少し違和感を持たれたかも。バレ度+'+Math.round(bareUp));
   else log('✨ 盛りと実物の差は、ほぼ埋まっていた。');
   p.like=clamp(p.like+like,0,100);p.guard=clamp(p.guard+guard,0,100);
-  p.heat=clamp(p.heat+14,0,100);p.dates++;p.lastDateWeek=S.week;p.known=Math.min(5,p.known+1);
+  p.heat=clamp(p.heat+10,0,100);p.dates++;p.lastDateWeek=S.week;p.known=Math.min(5,p.known+1);
   S.contacted[p.id]=S.week;
   log('💗 '+p.name+'さん 好感度'+Math.round(p.like)+' / 警戒度'+Math.round(p.guard)+' / バレ度'+Math.round(S.bare));
   S.venue=null;
   if(S.bare>=100||p.guard>=95){checkPartnerAlive(p);S.datePartner=null;S.dateStep=null;S.phase='hub';checkOver();render();return true;}
+  if(p.pex.level>0&&!p.pex.revealed&&p.dates>=(p.pex.level>=2?1:2)){
+    p.pex.revealed=true;S.dateStep='partnerEx';
+    log('🎭 '+p.name+'さんも盛っていたことが判明した…！');
+    checkOver();render();return true;
+  }
   if(p.dates>=3){S.dateStep='confess';}
   else{S.datePartner=null;S.dateStep=null;S.phase='hub';toast('💗 デート'+p.dates+'回目終了。好感度 '+Math.round(p.like));}
   checkOver();render();return true;
 }
+function partnerExText(p){
+  if(p.pex.type==='photo')return '写真と実物がだいぶ違う。加工レベル'+p.pex.level+'相当…。本人も気まずそうに笑っている。';
+  if(p.pex.type==='income')return '年収の話の辻褄が合わない。表示は約'+p.dispIncome+'万円、実際は約'+p.income+'万円らしい。';
+  if(p.pex.type==='age')return '年齢がプロフィールと違う。表示'+p.age+'歳、実際は'+p.realAge+'歳だった。';
+  return '';
+}
+function resolvePartnerEx(choice){
+  const p=S.datePartner;if(!p||S.dateStep!=='partnerEx')return false;
+  p.pex.resolved=true;
+  if(choice==='mutual'){
+    p.like=clamp(p.like+6,0,100);p.guard=clamp(p.guard-5,0,100);S.bare=clamp(S.bare-5,0,100);S.mutualCount++;
+    log('💘 「お互い様じゃん」と笑い合った。好感度+6、バレ度-5。');
+    toast('💘 お互い様で距離が縮まった');
+  }else if(choice==='cut'){
+    p.status='cut';S.mental=clamp(S.mental-4,0,100);
+    log('💔 '+p.name+'さんの盛りに幻滅して、ここで終了にした。');
+    S.datePartner=null;S.dateStep=null;S.phase='hub';checkOver();render();return true;
+  }else{
+    p.like=clamp(p.like+3,0,100);p.guard=clamp(p.guard+3,0,100);S.bare=clamp(S.bare+2,0,100);
+    log('🙈 見て見ぬふりをした。空気は少しぎこちない。');
+  }
+  if(p.dates>=3)S.dateStep='confess';
+  else{S.datePartner=null;S.dateStep=null;S.phase='hub';toast('💗 デート'+p.dates+'回目終了。好感度 '+Math.round(p.like));}
+  checkOver();render();return true;
+}
+function resolveCrisis(choice){
+  if(!S.crisis)return false;
+  const lv=S.crisis.level;
+  if(choice==='hush'){
+    if(S.wallet<3){toast('口止め料3万円が払えない…');return false;}
+    S.wallet=Math.round((S.wallet-3)*10)/10;S.bare=clamp(S.bare-20,0,100);
+    log('🤫 友達に焼肉を奢って投稿を消してもらった。財布-3万円、バレ度-20。');
+  }else if(choice==='self'){
+    S.mental=clamp(S.mental-10,0,100);
+    if(chance(0.55)){S.bare=clamp(S.bare-25,0,100);activePartners().forEach(p=>{p.like=clamp(p.like+5,0,100);p.guard=clamp(p.guard-4,0,100);});
+      log('😂 自虐投稿がウケた。「正直で好感持てる」と逆に好感度アップ。バレ度-25。');}
+    else{S.bare=clamp(S.bare+12,0,100);activePartners().forEach(p=>p.guard=clamp(p.guard+6,0,100));
+      log('🔥 自虐投稿が燃料になった…。バレ度+12、相手の警戒度アップ。');}
+  }else{
+    S.enjouIgnore=true;S.bare=clamp(S.bare+8,0,100);activePartners().forEach(p=>p.guard=clamp(p.guard+4,0,100));
+    log('🙈 炎上を無視した。放置するほど毎週バレ度が上がる。');
+  }
+  const back=S.crisisReturn||{phase:'hub'};
+  S.crisis=null;S.crisisReturn=null;
+  S.phase=back.phase||'hub';
+  if(back.datePartnerId){S.datePartner=S.partners.find(x=>x.id===back.datePartnerId)||null;S.dateStep=back.dateStep;}
+  if(back.msgPartnerId){S.msgPartner=S.partners.find(x=>x.id===back.msgPartnerId)||null;}
+  checkOver();render();return true;
+}
 function confessRate(p){
-  let r=-4+p.like*0.8-p.guard*0.48-S.bare*0.36+(p.weights.marriage-2)*6+(p.dates-3)*6;
+  let r=-26+p.like*0.74-p.guard*0.55-S.bare*0.4+(p.weights.marriage-2)*6+(p.dates-3)*6+Math.min(13,exTotal(S.me)*1.5)*(S.bare<55?1:0.3);
+  if(S.week>=11)r+=(p.weights.marriage>=2?6:-3);
+  if(S.me.weakness==='mom'&&p.weights.marriage>=3)r-=4;
   return clamp(Math.round(r),3,94);
 }
+function openConfess(pid){const p=S.partners.find(x=>x.id===pid);if(!p||p.dates<3)return false;S.datePartner=p;S.dateStep='confess';S.phase='date';render();return true;}
 function doConfess(){
   const p=S.datePartner;if(!p||S.dateStep!=='confess')return false;
   S.stats.confessions++;
   const rate=confessRate(p);
   if(chance(rate/100)){
     S.over={win:true,title:'告白成功！💘',reason:p.name+'さんと付き合うことになった。盛りから始まった恋が、本物になった。',partner:p,rate};
-    S.phase='end';
+    S.phase='end';awardTitle();
   }else{
     p.status='gone';S.mental=clamp(S.mental-14,0,100);
     log('💔 '+p.name+'さんに告白して振られた…（成功率'+rate+'%）。メンタル-14');
@@ -472,26 +852,65 @@ function cutPartner(pid){
 }
 function endWeek(){
   if(S.phase!=='hub')return false;
+  const summary=[];
+  const actBefore=activePartners().length;
+  /* rival approach */
+  const actSorted=activePartners().slice().sort((a,b)=>b.heat-a.heat);
+  const top=actSorted[0];
+  if(top&&(top.heat>=55||top.dates>=1)){
+    S.rivalTargetId=top.id;
+    let gain=26;
+    if(S.contacted[top.id]!==S.week)gain+=14;
+    if(top.lastDateWeek===S.week)gain-=40;
+    else if(S.contacted[top.id]===S.week)gain-=8;
+    top.rival=clamp((top.rival||0)+gain,0,100);
+    if(top.rival>=100){
+      top.status='stolen';S.stolenCount++;S.mental=clamp(S.mental-10,0,100);
+      summary.push('⚔️ '+top.name+'さんはライバルに奪われた…。メンタル-10');
+      log('⚔️ '+top.name+'さんはライバルと付き合い始めた…。メンタル-10');
+    }else if(gain>0){
+      summary.push('⚔️ ライバルが'+top.name+'さんに接近中（'+Math.round(top.rival)+'%）。デートで引き離そう');
+      log('⚔️ ライバルが'+top.name+'さんに接近中（'+Math.round(top.rival)+'%）。');
+    }else if(top.rival>0){
+      summary.push('⚔️ '+top.name+'さんへのライバルの接近を退けた（'+Math.round(top.rival)+'%）');
+    }
+  }
+  /* christmas pressure */
+  if(S.week>=10){
+    activePartners().forEach(p=>{
+      if(p.dates>=2){p.heat=clamp(p.heat+5,0,100);p.like=clamp(p.like+1,0,100);}
+      else if(S.week>=11){p.heat=clamp(p.heat-9,0,100);}
+    });
+    summary.push(S.week>=11?'🎄 クリスマス目前。進んでいる相手は熱が上がり、進んでいない相手は冷めていく。':'🎄 クリスマスまであと'+(12-S.week)+'週間。相手の本気度が上がってきた。');
+  }
+  if(S.enjouIgnore){S.bare=clamp(S.bare+8,0,100);summary.push('🔥 炎上放置中。バレ度+8 → '+Math.round(S.bare));}
+  if(S.me.weakness==='vain'&&exTotal(S.me)<4){S.mental=clamp(S.mental-4,0,100);summary.push('😤 見栄っ張りなのに盛ってない自分が許せない。メンタル-4');}
   /* decay neglected */
   activePartners().forEach(p=>{
     if(S.contacted[p.id]!==S.week){
-      let decay=16+(p.landmine.id==='slowReply'?9:0);
+      let decay=18+(p.landmine.id==='slowReply'?9:0)+(S.me.weakness==='ignore'?6:0);
       p.heat=clamp(p.heat-decay,0,100);
+      summary.push('❄️ '+p.name+'さんを放置。熱量-'+decay+' → '+Math.round(p.heat));
       log('❄️ '+p.name+'さんを放置した。熱量-'+decay+' → '+Math.round(p.heat));
       checkPartnerAlive(p);
     }
   });
   /* salary / living cost */
-  const salary=Math.round(S.me.income/12*0.32*10)/10;
-  S.wallet=Math.round((S.wallet+salary-3.2)*10)/10;
-  log('💴 給料+'+salary.toFixed(1)+'万円、生活費-3.2万円。財布 '+S.wallet.toFixed(1)+'万円');
-  if(chance(0.55)){const ev=pick(EVENTS);ev.fx(S);log('🎲 '+ev.t+'：'+ev.d);}
+  const salary=Math.round(S.me.income/52*0.62*10)/10;
+  let living=Math.round((7.4+S.me.income/240)*10)/10;
+  if(S.me.weakness==='mom')living=Math.round((living-1.8)*10)/10;
+  if(S.me.origin==='rich'){S.wallet=Math.round((S.wallet+1)*10)/10;summary.push('🏠 実家から仕送り+1万円');}
+  S.wallet=Math.round((S.wallet+salary-living)*10)/10;
+  summary.push('💴 給料+'+salary.toFixed(1)+'万円 / 生活費-'+living.toFixed(1)+'万円 → 財布 '+S.wallet.toFixed(1)+'万円');
+  log('💴 給料+'+salary.toFixed(1)+'万円、生活費-'+living.toFixed(1)+'万円。財布 '+S.wallet.toFixed(1)+'万円');
+  if(chance(0.55)){const ev=pick(EVENTS);ev.fx(S);summary.push('🎲 '+ev.t+'：'+ev.d);log('🎲 '+ev.t+'：'+ev.d);}
   S.mental=clamp(S.mental,0,100);S.bare=clamp(S.bare,0,100);
-  S.week++;S.ap=5;S.likes=5;S.superLikes=1;
+  summary.push('💘 同時進行 '+actBefore+'人 → '+activePartners().length+'人 / バレ度 '+Math.round(S.bare)+' / メンタル '+Math.round(S.mental));
+  S.week++;S.ap=5;S.likes=5;S.superLikes=1;S.weekActions=[];S.combosDone={};S.lastImprove=null;
   if(S.week>12){
-    if(!S.over){S.over={win:false,title:'12週間が終わった',reason:'告白成功には届かなかった。でも、盛りを本物にする過程で自分は変わったはず。'};S.phase='end';}
-  }else log('📅 '+S.week+'週目スタート。残り'+(13-S.week)+'週間。');
-  checkOver();render();return true;
+    if(!S.over){S.over={win:false,title:'クリスマスが終わった',reason:'告白成功には届かなかった。でも、盛りを本物にする過程で自分は変わったはず。'};S.phase='end';awardTitle();}
+  }else{log('📅 '+S.week+'週目スタート。残り'+(13-S.week)+'週間。');S.weekSummary=summary;S.phase='summary';}
+  checkOver();if(S.over)S.phase='end';render();return true;
 }
 function toast(t){if(S)S.toast=t;}
 
@@ -504,7 +923,7 @@ function topBar(step){
 }
 function hudHTML(){
   const ap='●'.repeat(S.ap)+'<span class="used">'+'●'.repeat(5-S.ap)+'</span>';
-  return '<div class="hud"><div class="r1"><span class="wk">'+S.week+'週目 / 12週</span>'+
+  return '<div class="hud"><div class="r1"><span class="wk">'+S.week+'週目 '+weekLabel(S.week)+' <span class="xmas">🎄まで'+(12-S.week)+'週</span></span>'+
    '<span>行動 <span class="apdots">'+ap+'</span></span><span>♥いいね '+S.likes+' ★'+S.superLikes+'</span></div>'+
    '<div class="bars">'+
    '<div class="bar">👛 財布 '+S.wallet.toFixed(1)+'万<div class="mt"><div class="mf" style="width:'+clamp(S.wallet/40*100,0,100)+'%;background:#2ecc71"></div></div></div>'+
@@ -515,23 +934,68 @@ function hudHTML(){
 function logHTML(){
   return '<div class="log">'+S.log.slice(-4).map(esc).join('<br>')+'</div>';
 }
-function renderSetup(){
+function titleGridHTML(){
+  const got=loadTitles();
+  return '<div class="label" style="padding:0 18px">🏆 称号コレクション（'+got.length+' / '+TITLES.length+'）</div>'+
+   '<div class="titlegrid">'+TITLES.map(t=>'<div class="titlecell '+(got.includes(t.id)?'got':'')+'">'+(got.includes(t.id)?'🏆 <b>'+t.name+'</b>':'？？？')+'<br><small>'+t.cond+'</small></div>').join('')+'</div>';
+}
+function renderIdentity(){
   const st=setup;
-  const slider=(key,label,val,note)=>'<div class="slider"><div class="row"><span>'+label+'</span><span class="val">'+val+'</span></div>'+
-    '<input type="range" min="0" max="5" step="1" value="'+st[key]+'" oninput="setEx(\''+key+'\',this.value)">'+
-    (note?'<div class="note">'+note+'</div>':'')+'</div>';
-  return topBar('STEP 1 / プロフィール作成')+'<div class="scroll">'+
-  '<h1>どこまで盛る？<br>それが最初の勝負。</h1>'+
-  '<div class="sub">12週間で3回目デート→告白成功を目指す婚活攻略ゲーム。盛ればマッチする。でも会った瞬間、差が「バレ度」になる。</div>'+
+  return topBar('STEP 0 / 主人公')+'<div class="scroll">'+
+  '<h1>まず、人生は<br>ルーレットで決まる。</h1>'+
+  '<div class="sub">性別と名前だけ決めて「人生ルーレット」を回そう。職業・年収・見た目・貯金・特技・弱点は運命。盛り方は、そのあと自分で決める。クリスマスまで12週間。</div>'+
   '<div class="card"><div class="label">主人公</div>'+
   '<div class="seg"><button class="'+(st.gender==='male'?'sel':'')+'" onclick="setGender(\'male\')">♂ 男性</button>'+
   '<button class="'+(st.gender==='female'?'sel':'')+'" onclick="setGender(\'female\')">♀ 女性</button></div>'+
   '<div class="label" style="margin-top:13px">本名（初期値・変更可）</div>'+
-  '<input type="text" id="nameInput" value="'+esc(st.name)+'" maxlength="12" oninput="setup.name=this.value;setup.nameTouched=true">'+
-  '<div class="label" style="margin-top:13px">職業</div><div class="chips">'+
-  JOBS.map(j=>'<button class="'+(st.job===j?'sel':'')+'" onclick="setup.job=\''+j+'\';render()">'+j+'</button>').join('')+'</div>'+
-  '<div class="slider"><div class="row"><span>💼 実際の年収</span><span class="val">'+st.income+'万円</span></div>'+
-  '<input type="range" min="300" max="900" step="50" value="'+st.income+'" oninput="setup.income=+this.value;render()"></div>'+
+  '<input type="text" id="nameInput" value="'+esc(st.name)+'" maxlength="12" oninput="setup.name=this.value;setup.nameTouched=true"></div>'+
+  '<button class="btn" onclick="spinRoulette(true)">🎰 人生ルーレットを回す<small>回し直し2回・ロック2項目まで</small></button>'+
+  '<div style="height:14px"></div>'+titleGridHTML()+'</div>';
+}
+function reelHTML(key,icon,label,value,barPct){
+  const locked=roulette.locks[key];
+  return '<div class="reel '+(locked?'locked':'')+'"><div class="ric">'+icon+'</div><div class="rmain">'+
+   '<div class="rl">'+label+'</div><div class="rv">'+esc(value)+'</div>'+
+   (barPct!==null?'<div class="rbar"><i style="width:'+clamp(barPct,0,100)+'%"></i></div>':'')+
+   '</div><button class="lockbtn" onclick="toggleLock(\''+key+'\')" aria-label="ロック">'+(locked?'🔒':'🔓')+'</button></div>';
+}
+function renderRoulette(){
+  const st=setup,rank=lifeRank(st);
+  const locksUsed=Object.values(roulette.locks).filter(Boolean).length;
+  let h=topBar('STEP 0 / 人生ルーレット')+'<div class="scroll '+(roulette.spinning?'spinning':'')+'">';
+  h+='<h1 style="font-size:20px">'+esc(st.name)+'の人生、ルーレットで決まる。</h1>'+
+   '<div class="sub">初期ステータスは運命。盛り方はこのあと自分で決める。🔒で固定（最大2つ）して回し直せる。</div>';
+  h+=reelHTML('job','💼','職業',st.job,null);
+  h+=reelHTML('income','💰','実年収',st.income+'万円',(st.income-280)/670*100);
+  h+=reelHTML('clean','✨','清潔感',String(st.clean),st.clean);
+  h+=reelHTML('talk','🗣️','会話力',String(st.talk),st.talk);
+  h+=reelHTML('style','🏋️','スタイル',String(st.style),st.style);
+  h+=reelHTML('savings','👛','貯金',st.savings+'万円',st.savings/60*100);
+  h+='<div class="traitrow"><div class="trait good">🎧 特技<br><b>'+skillOf(st.skill).name+'</b><br>'+skillOf(st.skill).desc+
+     ' <button class="lockbtn" style="width:30px;height:30px;font-size:13px;float:right" onclick="toggleLock(\'skill\')">'+(roulette.locks.skill?'🔒':'🔓')+'</button></div>'+
+     '<div class="trait bad">⚠️ 弱点<br><b>'+weakOf(st.weakness).name+'</b><br>'+weakOf(st.weakness).desc+
+     ' <button class="lockbtn" style="width:30px;height:30px;font-size:13px;float:right" onclick="toggleLock(\'weakness\')">'+(roulette.locks.weakness?'🔒':'🔓')+'</button></div></div>';
+  h+='<div class="traitrow"><div class="trait origin">🏠 出身：<b>'+originOf(st.origin).name+'</b>　'+originOf(st.origin).desc+
+     ' <button class="lockbtn" style="width:30px;height:30px;font-size:13px;float:right" onclick="toggleLock(\'origin\')">'+(roulette.locks.origin?'🔒':'🔓')+'</button></div></div>';
+  h+='<div class="rankbox"><div class="rk">'+rank+'</div><div><div class="rt">総合ランク '+rank+'「'+lifeType(st)+'」</div>'+
+   '<div class="rd">'+lifeWeakPoint(st)+'が弱い。盛るか、磨くかは君次第。'+(rank==='S'?'神引き！（約3%）':rank==='D'?'どん底スタート。でもスコア×'+rankMultiplier(rank)+'と称号「どん底からの逆転」が待ってる。':'スコア倍率 ×'+rankMultiplier(rank))+'</div></div></div>';
+  h+='<div style="position:sticky;bottom:0;background:linear-gradient(180deg,rgba(255,247,248,0),#fff7f8 22%);padding:14px 0 4px">';
+  h+='<button class="btn-sub" style="margin-top:0" onclick="spinRoulette(false)" '+(roulette.rerolls<=0||roulette.spinning?'disabled':'')+'>🎰 ロック以外を回し直す（残り'+roulette.rerolls+'回 / ロック'+locksUsed+'/2）</button>';
+  h+='<button class="btn" onclick="toExaggerate()" '+(roulette.spinning?'disabled':'')+'>この人生で、盛り方を決める<small>次：年収・写真・スタイル・プロフ文の盛り</small></button></div>';
+  return h+'</div>';
+}
+function renderSetup(){
+  if(setupStage==='identity')return renderIdentity();
+  if(setupStage==='roulette')return renderRoulette();
+  const st=setup;
+  const slider=(key,label,val,note)=>'<div class="slider"><div class="row"><span>'+label+'</span><span class="val">'+val+'</span></div>'+
+    '<input type="range" min="0" max="5" step="1" value="'+st[key]+'" oninput="setEx(\''+key+'\',this.value)">'+
+    (note?'<div class="note">'+note+'</div>':'')+'</div>';
+  return topBar('STEP 1 / 盛り方を決める')+'<div class="scroll">'+
+  '<h1>どこまで盛る？<br>それが最初の勝負。</h1>'+
+  '<div class="sub">'+esc(st.name)+'（'+st.job+'・実年収'+st.income+'万円・人生ランク'+lifeRank(st)+'）。弱い項目を盛って隠すか、強い項目で一点突破するか。盛ればマッチするが、会った瞬間に差が「バレ度」になる。</div>'+
+  '<div class="card"><div class="label">実物：清潔感'+st.clean+' / 会話力'+st.talk+' / スタイル'+st.style+' / 貯金'+st.savings+'万円</div>'+
+  '<div class="note">特技「'+skillOf(st.skill).name+'」・弱点「'+weakOf(st.weakness).name+'」・'+originOf(st.origin).name+'</div>'+
   slider('exIncome','💰 年収の盛り','表示 '+displayIncome(st)+'万円','ふるさと納税の話をされると、逆算される危険あり')+
   slider('exPhoto','📸 写真の加工','レベル '+st.exPhoto+' / 5','肌補正＋顎ライン。実物との差は自分磨きで埋められる')+
   slider('exStyle','📏 身長・スタイルの盛り','+'+st.exStyle+'段階','会った瞬間に一番バレやすい')+
@@ -551,6 +1015,7 @@ function partnerCard(p,clickable){
    '<div class="pmsg">'+esc(p.lastMsg||'')+'</div>'+
    '<div class="meter '+heatClass(p.heat)+'"><span>熱量</span><div class="mt"><div class="mf" style="width:'+p.heat+'%"></div></div><span>'+Math.round(p.heat)+'</span></div>'+
    '<div class="meter" style="color:#ff4d6d;margin-top:3px"><span>好感</span><div class="mt"><div class="mf" style="width:'+p.like+'%;background:#ff4d6d"></div></div><span>'+Math.round(p.like)+'</span></div>'+
+   (p.rival>0?'<div class="rivalmeter"><span>⚔️ライバル</span><div class="mt"><div class="mf" style="width:'+p.rival+'%"></div></div><span>'+Math.round(p.rival)+'%</span></div>':'')+
    '</div>';
   return clickable?'<button class="person" onclick="openMessage(\''+p.id+'\')">'+inner+'</button>'
     :'<div class="person">'+inner+'</div>';
@@ -558,6 +1023,9 @@ function partnerCard(p,clickable){
 function renderHub(){
   const act=activePartners();
   let h=topBar('同時進行 '+act.length+'人')+hudHTML()+'<div class="scroll">'+logHTML();
+  const rivalP=act.find(p=>p.id===S.rivalTargetId&&p.rival>=35);
+  if(rivalP)h+='<div class="rivalbanner">⚔️ ライバル接近中：'+esc(rivalP.name)+'さん（デート'+rivalP.dates+'回・熱量'+Math.round(rivalP.heat)+'）に別の相手が猛アプローチ中（'+Math.round(rivalP.rival)+'%）。デートしないと奪われるかも。</div>';
+  if(S.week<=2)h+='<div class="hintbanner">💡 '+(act.length?'相手をタップして返信。熱量50でデートに誘える。放置すると冷めるよ。':'まずはスワイプでマッチ相手を探そう。盛りが大きいなら、先に自分磨きで差を埋めるのも手。')+'</div>';
   h+='<div class="label" style="padding:0 18px">今週の行動（行動ポイント '+S.ap+'）</div><div class="menu">'+
    '<button onclick="startSwipe()" '+(S.ap<1||act.length>=4?'disabled':'')+'><div class="ic">💘</div><div class="mt2">スワイプ</div><div class="md">新しい相手を探す。いいね残り'+S.likes+'</div><div class="cost">行動 -1</div></button>'+
    '<button onclick="S.phase=\'improve\';render()" '+(S.ap<1?'disabled':'')+'><div class="ic">✨</div><div class="mt2">自分磨き</div><div class="md">盛りと実物の差を埋める</div><div class="cost">行動 -1</div></button>'+
@@ -567,19 +1035,38 @@ function renderHub(){
   act.forEach(p=>{
     h+=partnerCard(p,true);
     h+='<div style="display:flex;gap:8px;margin:-3px 14px 10px">'+
-      '<button class="btn-sub" style="flex:1;margin:0;padding:10px" onclick="inviteDate(\''+p.id+'\')" '+(p.heat<50||S.ap<2?'disabled':'')+'>🍽️ デートに誘う（行動-2）</button>'+
+      (p.dates>=3?'<button class="btn-sub" style="flex:1;margin:0;padding:10px;background:#ffe3ea;color:#d6335c" onclick="openConfess(\''+p.id+'\')">💘 告白する（成功率'+confessRate(p)+'%）</button>'
+       :'<button class="btn-sub" style="flex:1;margin:0;padding:10px" onclick="inviteDate(\''+p.id+'\')" '+(p.heat<50||S.ap<2?'disabled':'')+'>🍽️ デートに誘う（行動-2）</button>')+
       '<button class="btn-sub" style="flex:none;width:auto;margin:0;padding:10px 14px" onclick="cutPartner(\''+p.id+'\')">切る</button></div>';
   });
   h+='<button class="btn" onclick="endWeek()">週を進める<small>放置した相手は冷める。給料と生活費も精算</small></button>';
-  h+='<div class="note" style="text-align:center;padding:10px 20px 0">清潔感 '+Math.round(S.me.clean)+' / 会話力 '+Math.round(S.me.talk)+' / スタイル '+Math.round(S.me.style)+' / 実年収 '+S.me.income+'万円（表示 '+displayIncome(S.me)+'万円）</div>';
+  h+='<div class="note" style="text-align:center;padding:10px 20px 0">人生ランク'+S.me.rank+' / 清潔感 '+Math.round(S.me.clean)+' / 会話力 '+Math.round(S.me.talk)+' / スタイル '+Math.round(S.me.style)+' / 実年収 '+S.me.income+'万円（表示 '+displayIncome(S.me)+'万円）<br>特技「'+skillOf(S.me.skill).name+'」・弱点「'+weakOf(S.me.weakness).name+'」・'+originOf(S.me.origin).name+'</div>';
   return h+'</div>';
 }
+function statCardHTML(){
+  const m=S.me,g=gapParts();
+  const row=(icon,k,color)=>'<div class="statrow"><span class="sn">'+icon+' '+statName(k)+'</span><div class="mt"><div class="mf" style="width:'+clamp(m[k],0,100)+'%;background:'+color+'"></div></div><span class="sv">'+Math.round(m[k])+'<span class="lv">Lv'+statLevel(m[k])+'</span></span></div>';
+  const gapRow=(name,v,max)=>'<div class="gaprow"><span class="gn">'+name+'</span><div class="mt"><div class="mf" style="width:'+clamp(max?v/max*100:0,0,100)+'%"></div></div><span class="gv">'+(v<0.5?'埋まった✓':'残り '+v.toFixed(0))+'</span></div>';
+  return '<div class="statcard"><div class="label">自分のステータス</div>'+
+   row('✨','clean','#ff8fab')+row('🗣️','talk','#5b8def')+row('🏋️','style','#f5a623')+
+   '<div class="statrow"><span class="sn">💼 実年収</span><div class="mt"><div class="mf" style="width:'+clamp(m.income/10,0,100)+'%;background:#1d9d57"></div></div><span class="sv">'+m.income+'万円</span></div>'+
+   '<div class="label" style="margin-top:10px">盛りとの差（デートでバレる原因）</div>'+
+   gapRow('📸 写真の差',g.photo,Math.max(1,m.exPhoto*14))+
+   gapRow('📏 スタイルの差',g.style,Math.max(1,m.exStyle*12))+
+   gapRow('💰 年収の差',g.income,Math.max(1,m.exIncome*11))+
+   gapRow('✍️ プロフ文の差',g.text,Math.max(1,m.exText*9))+
+   '<div class="note">表示年収 '+displayIncome(m)+'万円 / 実年収 '+m.income+'万円。差が小さいほどデートでバレ度が上がらない。</div></div>';
+}
 function renderImprove(){
-  let h=topBar('自分磨き')+hudHTML()+'<div class="scroll">'+logHTML();
-  h+='<h1 style="font-size:20px">嘘を、本当にしにいく。</h1><div class="sub">自分磨きで盛りとの差が埋まると、デートでのバレ度上昇が減る。</div>';
+  let h=topBar('自分磨き')+hudHTML()+'<div class="scroll">';
+  h+='<h1 style="font-size:20px">嘘を、本当にしにいく。</h1><div class="sub">磨くほど盛りとの差が埋まり、デートでバレにくくなる。同じ週に組み合わせるとコンボ発動。</div>';
+  h+=statCardHTML();
+  if(S.lastImprove)h+='<div class="resultbox"><b>'+esc(S.lastImprove.title)+'</b><br>'+S.lastImprove.lines.join('<br>')+'</div>';
   h+='<div class="menu" style="grid-template-columns:1fr 1fr">';
   IMPROVE.forEach(it=>{
-    h+='<button onclick="doImprove(\''+it.id+'\')" '+(S.ap<1||S.wallet<it.cost?'disabled':'')+'><div class="ic">'+it.icon+'</div><div class="mt2">'+it.name+'</div><div class="md">'+it.desc+'</div><div class="cost">行動-1'+(it.cost?' / 財布-'+it.cost+'万':'')+'</div></button>';
+    const cnt=S.me.counts[it.id]||0;
+    const comboHint=COMBOS.filter(cb=>cb.ids.includes(it.id)&&cb.ids.some(x=>x!==it.id&&S.weekActions.includes(x))&&!S.combosDone[cb.ids.join('+')]).map(cb=>'🔥コンボ圏内').join('');
+    h+='<button onclick="doImprove(\''+it.id+'\')" '+(S.ap<1||S.wallet<it.cost?'disabled':'')+'><div class="ic">'+it.icon+'</div><div class="mt2">'+it.name+(cnt?' <span class="lv">×'+cnt+'</span>':'')+'</div><div class="md">'+it.desc+'<br>効く相手：'+(it.helps||'')+(comboHint?'<br><span class="combo">'+comboHint+'</span>':'')+'</div><div class="cost">行動-1'+(it.cost?' / 財布-'+it.cost+'万':'')+(it.mental?' / メンタル'+(it.mental>0?'+':'')+it.mental:'')+'</div></button>';
   });
   h+='</div><button class="btn-sub" onclick="S.phase=\'hub\';render()">戻る</button></div>';
   return h;
@@ -616,13 +1103,25 @@ function pickProfile(p){
 function renderMessage(){
   const p=S.msgPartner;if(!p)return renderHub();
   let h=topBar('メッセージ')+hudHTML()+'<div class="scroll">';
-  h+=partnerCard(p,false)+hintRows(p);
-  h+='<div class="chat" style="margin-top:12px"><div class="bubble them">'+esc(p.lastMsg||'はじめまして！')+'</div></div>';
-  h+='<div class="choices"><div class="t">💬 '+esc(p.name)+'さんへの返信を選ぶ（行動ポイント -1）</div>';
-  S.msgChoices.forEach((c,i)=>{
-    h+='<button class="choice" onclick="doReply('+i+')"><span>'+esc(c.label)+'</span><span class="fx '+(c.risk?'risk':'')+'">'+c.fx+'</span></button>';
+  h+='<div class="chatwrap"><div class="chathead"><div class="avatar" style="background:#ffe3ea">'+p.face+'</div>'+
+   '<div><div class="cn">'+esc(p.name)+'（'+p.age+'）・'+p.job+'</div><div class="cs">'+p.personality.emoji+' '+p.personality.name+'な性格 / デート'+p.dates+'回 / 熱量'+Math.round(p.heat)+'</div></div></div>';
+  p.chat.slice(-10).forEach(m=>{
+    h+='<div class="bubrow '+m.from+'"><div class="bubble '+m.from+'">'+esc(m.text)+'</div><div class="bubmeta">'+(m.from==='me'?'既読 ':'')+m.time+'</div></div>';
   });
-  h+='</div><button class="btn-sub" onclick="S.phase=\'hub\';render()">返信せずに戻る</button></div>';
+  if(S.typing)h+='<div class="bubrow them"><div class="typing"><i></i><i></i><i></i></div><div class="bubmeta">入力中…</div></div>';
+  h+='</div>';
+  if(S.lastFeedback&&S.lastFeedback.pid===p.id&&!S.typing)
+    h+='<div class="fbchips">'+S.lastFeedback.chips.map(c=>'<span class="fbchip '+c.cls+'">'+esc(c.t)+'</span>').join('')+'</div>';
+  h+=hintRows(p);
+  if(p.status==='active'&&!S.typing){
+    h+='<div class="choices" style="margin-top:12px"><div class="t">💬 返信を選ぶ（行動ポイント -1'+(p.replyWeek===S.week&&p.replyCount?' / 同じ週'+(p.replyCount+1)+'通目は効果減':'')+'）</div>';
+    S.msgChoices.forEach((c,i)=>{
+      h+='<button class="choice" onclick="doReply('+i+')" '+(S.ap<1?'disabled':'')+'><span><span class="tone '+c.tone+'">'+c.toneName+'</span>'+esc(c.label)+'</span><span class="fx '+(c.risk?'risk':'')+'">'+c.fx+'</span></button>';
+    });
+    h+='</div>';
+    if(p.heat>=50)h+='<button class="btn" onclick="inviteDate(\''+p.id+'\')" '+(S.ap<2?'disabled':'')+'>🍽️ デートに誘う<small>熱量'+Math.round(p.heat)+' / 行動ポイント-2</small></button>';
+  }
+  h+='<button class="btn-sub" onclick="S.phase=\'hub\';render()">戻る</button></div>';
   return h;
 }
 function metersHTML(p){
@@ -639,7 +1138,7 @@ function renderDate(){
      '<div class="sh">'+esc(p.name)+'さんと、どこへ行く？</div><div class="sd">場所と予算で好感度の伸びが変わる。ケチが地雷の相手もいる。</div></div>';
     h+=metersHTML(p);
     h+='<div class="choices" style="margin-top:12px"><div class="t">🍽️ デートプランを選ぶ（行動ポイント -2）</div>';
-    VENUES.forEach(v=>{
+    venueList().forEach(v=>{
       h+='<button class="choice" onclick="chooseVenue(\''+v.id+'\')" '+(S.wallet<v.cost?'disabled':'')+'><span>'+v.icon+' '+v.name+'<br><small style="color:#8a737b">'+v.desc+'</small></span><span class="fx '+(v.cost>=2?'risk':'')+'">財布-'+v.cost+'万</span></button>';
     });
     h+='</div><button class="btn-sub" onclick="S.phase=\'hub\';S.datePartner=null;render()">やめておく</button>';
@@ -652,6 +1151,14 @@ function renderDate(){
       h+='<button class="choice" onclick="doTalk('+i+')"><span>'+esc(c.label)+'</span><span class="fx '+(c.risk?'risk':'')+'">'+c.fx+'</span></button>';
     });
     h+='</div>';
+  }else if(S.dateStep==='partnerEx'){
+    h+='<div class="scene"><div class="moon">🎭</div><div class="st">発覚</div>'+
+     '<div class="sh">あれ…'+esc(p.name)+'さんも、<br>盛ってない？</div><div class="sd">'+esc(partnerExText(p))+'</div></div>';
+    h+=metersHTML(p);
+    h+='<div class="choices" style="margin-top:12px"><div class="t">どうする？</div>'+
+     '<button class="choice" onclick="resolvePartnerEx(\'mutual\')"><span>「お互い様じゃん」と笑い合う</span><span class="fx">好感度↑・バレ度↓</span></button>'+
+     '<button class="choice" onclick="resolvePartnerEx(\'ignore\')"><span>見て見ぬふりをする</span><span class="fx risk">無難だがぎこちない</span></button>'+
+     '<button class="choice" onclick="resolvePartnerEx(\'cut\')"><span>幻滅して切る</span><span class="fx bad">この相手とは終了</span></button></div>';
   }else if(S.dateStep==='confess'){
     const rate=confessRate(p);
     h+='<div class="scene"><div class="moon">🌙</div><div class="st">'+p.dates+'回目のデート終了</div>'+
@@ -659,7 +1166,8 @@ function renderDate(){
     h+=metersHTML(p);
     h+='<div class="final"><button class="wait" onclick="oneMoreDate()">もう1回デート<small>他の相手が冷める</small></button>'+
      '<button class="go" onclick="doConfess()">💘 告白する<small>成功すればクリア</small></button></div>'+
-     '<div class="odds">告白成功率（推定） <b>'+rate+'%</b>　失敗すると、'+esc(p.name)+'さんとは終了</div>';
+     '<div class="odds">告白成功率（推定） <b>'+rate+'%</b>　失敗すると、'+esc(p.name)+'さんとは終了</div>'+
+     '<button class="btn-sub" onclick="S.phase=\'hub\';S.datePartner=null;S.dateStep=null;render()">今は告白せずに戻る（来週また誘える）</button>';
   }
   return h+'</div>';
 }
@@ -672,16 +1180,45 @@ function renderEnd(){
     const p=o.partner;
     h+='<div class="card" style="text-align:center"><div style="font-size:54px">'+p.face+'</div>'+
      '<div style="font-size:19px;font-weight:900">'+esc(p.name)+'（'+p.age+'）・'+p.job+'</div>'+
-     '<div class="note">年収 約'+p.income+'万円 / デート'+p.dates+'回 / 好感度'+Math.round(p.like)+'</div>'+
+     '<div class="note">実年齢'+p.realAge+'歳 / 実年収 約'+p.income+'万円'+(p.pex.level>0?'（相手も盛ってた：'+({photo:'写真',income:'年収',age:'年齢'}[p.pex.type])+'）':'')+' / デート'+p.dates+'回 / 好感度'+Math.round(p.like)+'</div>'+
      '<div class="note">重視していたのは「'+CRITERIA.find(c=>c.id===p.topId).name+'」、地雷は「'+p.landmine.name+'」だった。</div></div>';
   }
-  h+='<div class="score"><div class="r">スコア</div><div class="n">'+sc+'</div><div class="r">ランク '+rank(sc)+'</div>'+
+  const award=TITLES.find(t=>t.id===S.awardTitleId);
+  if(award)h+='<div class="card" style="text-align:center"><div style="font-size:34px">🏆</div><div style="font-size:18px;font-weight:900;color:#d6335c">称号「'+award.name+'」</div><div class="note">'+award.cond+'</div></div>';
+  h+='<div class="score"><div class="r">スコア（人生ランク'+S.me.rank+' ×'+rankMultiplier(S.me.rank)+'）</div><div class="n">'+sc+'</div><div class="r">ランク '+rank(sc)+'</div>'+
    '<div class="note">'+S.week+'週目 / マッチ'+S.stats.matches+'人 / デート'+S.stats.dates+'回 / メッセージ'+S.stats.messages+'通<br>'+
    '財布 '+S.wallet.toFixed(1)+'万円 / メンタル '+Math.round(S.mental)+' / バレ度 '+Math.round(S.bare)+'</div></div>';
   h+=logHTML();
+  h+=titleGridHTML();
   h+='<button class="btn" onclick="resetAll()">もう一度婚活する<small>プロフィールの盛り方から変えられる</small></button></div>';
   return h;
 }
+function renderCrisis(){
+  const lv=S.crisis?S.crisis.level:1;
+  let h=topBar(S.week+'週目 / 危機イベント')+hudHTML()+'<div class="scroll">';
+  h+='<div class="crisis"><div class="ct">🚨 SNS炎上危機 Lv.'+lv+'</div>'+
+   '<div class="cd">友達が投稿した無加工写真が、婚活界隈で拡散され始めた。放置すると毎週バレ度が上がる。同時進行中の相手にも届くかもしれない。</div>'+
+   '<div class="sns"><div class="who">婚活ウォッチャー @konkatsu_watch ・ 2時間前</div>'+
+   'マチアプで見た写真と実物が全然違う人いたww 頭のラインどこ行ったん #写真詐欺 #婚活'+
+   '<div class="acts">♻️ 拡散 '+(lv===2?'3.8万':'1.2万')+'　♥ '+(lv===2?'9.1万':'3.4万')+'　💬 '+(lv===2?'2400':'812')+'</div></div></div>';
+  h+='<div class="choices" style="margin-top:12px"><div class="t">どう鎮火する？</div>'+
+   '<button class="choice" onclick="resolveCrisis(\'hush\')" '+(S.wallet<3?'disabled':'')+'><span>🤫 友達に口止めを頼む<br><small style="color:#8a737b">投稿を消してもらう代わりに焼肉を奢る</small></span><span class="fx risk">財布-3万・バレ度-20</span></button>'+
+   '<button class="choice" onclick="resolveCrisis(\'self\')"><span>😂 開き直って自虐投稿する<br><small style="color:#8a737b">「盛ってました、すみません」成功すれば誠実さが伝わる。失敗すると炎上加速</small></span><span class="fx risk">メンタル-10・成功率55%</span></button>'+
+   '<button class="choice" onclick="resolveCrisis(\'ignore\')"><span>🙈 無視して婚活を続ける<br><small style="color:#8a737b">行動ポイントは温存。でも警戒度は上がり続ける</small></span><span class="fx bad">バレ度+8/週</span></button></div>';
+  const rivalP=activePartners().find(p=>p.id===S.rivalTargetId&&p.rival>=35);
+  if(rivalP)h+='<div class="rivalbanner" style="margin-top:12px">⚔️ ライバル接近中：'+esc(rivalP.name)+'さんに別の相手が猛アプローチ中（'+Math.round(rivalP.rival)+'%）。来週までにデートしないと奪われるかも。</div>';
+  h+='<div class="note" style="text-align:center;padding:10px">🎄 クリスマスまであと'+(12-S.week)+'週間</div>';
+  return h+'</div>';
+}
+function renderSummary(){
+  const lines=S.weekSummary||[];
+  return topBar('週のまとめ')+hudHTML()+'<div class="scroll">'+
+   '<div class="summary"><div class="st2">📅 '+(S.week-1)+'週目のまとめ</div>'+lines.map(esc).join('<br>')+'</div>'+
+   statCardHTML()+
+   '<button class="btn" onclick="closeSummary()">'+S.week+'週目へ進む<small>残り'+(13-S.week)+'週間</small></button></div>';
+}
+function closeSummary(){S.weekSummary=null;S.phase=S.over?'end':'hub';render();}
+
 function render(){
   if(typeof document==='undefined')return;
   const app=document.getElementById('app');if(!app)return;
@@ -689,9 +1226,11 @@ function render(){
   if(!S)h=renderSetup();
   else if(S.phase==='hub')h=renderHub();
   else if(S.phase==='improve')h=renderImprove();
+  else if(S.phase==='summary')h=renderSummary();
   else if(S.phase==='swipe')h=renderSwipe();
   else if(S.phase==='message')h=renderMessage();
   else if(S.phase==='date')h=renderDate();
+  else if(S.phase==='crisis')h=renderCrisis();
   else if(S.phase==='end')h=renderEnd();
   else h=renderHub();
   if(S&&S.toast)h+='<div class="toast">'+esc(S.toast)+'</div>';
@@ -705,70 +1244,161 @@ function setGender(g){
   render();
 }
 function setEx(key,v){setup[key]=+v;render();}
-function startGame(){
+function spinRoulette(first){
   const ni=document.getElementById('nameInput');
   if(ni)setup.name=ni.value.trim()||setup.name;
+  if(first){roulette={rerolls:2,locks:{},spinning:false,rolled:false};rollLife(false);setupStage='roulette';}
+  else{
+    if(roulette.rerolls<=0||roulette.spinning)return;
+    roulette.rerolls--;rollLife(true);
+  }
+  roulette.spinning=true;render();
+  let ticks=0;
+  const iv=setInterval(()=>{
+    ticks++;
+    ROULETTE_KEYS.forEach(k=>{if(!roulette.locks[k])rollLifeItem(k);});
+    if(ticks>=7){clearInterval(iv);roulette.spinning=false;}
+    render();
+  },110);
+}
+function toggleLock(key){
+  if(roulette.spinning)return;
+  if(roulette.locks[key])roulette.locks[key]=false;
+  else{
+    if(Object.values(roulette.locks).filter(Boolean).length>=2)return;
+    roulette.locks[key]=true;
+  }
+  render();
+}
+function toExaggerate(){setupStage='exaggerate';render();}
+function startGame(){
   newGame(setup);render();
 }
-function resetAll(){S=null;setup=defaultSetup();render();}
+function resetAll(){S=null;setup=defaultSetup();setupStage='identity';roulette={rerolls:2,locks:{},spinning:false,rolled:false};render();}
 
-/* ===== Simulation (random reasonable policy) ===== */
-function simOne(seed){
+/* ===== Simulation policies ===== */
+function bestReplyIdx(p){
+  let best=0,bs=-99;
+  S.msgChoices.forEach((c,i)=>{
+    let sc=c.heat+c.like*1.4-c.guard*0.7;
+    if(c.tag&&p.weights[c.tag])sc+=(p.weights[c.tag]-2)*7;
+    if(c.tag==='probe')sc-=14;
+    if(c.id==='brag')sc-=10;
+    if(c.tag==='push')sc+=p.heat>=55?8:-8;
+    if(sc>bs){bs=sc;best=i;}
+  });
+  return best;
+}
+function bestTalkIdx(p,policy){
+  if(policy==='honestTalk')return TALK_POOL.findIndex(c=>c.id==='honest');
+  if(S.bare>48&&!p.honestDone)return TALK_POOL.findIndex(c=>c.id==='honest');
+  let best=0,bs=-99;
+  TALK_POOL.forEach((c,i)=>{
+    let sc=c.like-c.guard*0.6;
+    if(c.tag&&p.weights[c.tag])sc+=(p.weights[c.tag]-2)*6;
+    if(c.id==='brag')sc-=12;
+    if(c.id==='honest')sc-=6;
+    if(c.id==='pay'&&S.wallet<6)sc-=10;
+    if(sc>bs){bs=sc;best=i;}
+  });
+  return best;
+}
+function rollLifeInto(st){
+  st.job=pick(JOBS);st.income=ri(28,95)*10;st.clean=ri(25,75);st.talk=ri(25,75);st.style=ri(25,75);
+  st.savings=ri(3,60);st.skill=pick(SKILLS).id;st.weakness=pick(WEAKNESSES).id;st.origin=pick(ORIGINS).id;
+  return st;
+}
+function simOne(seed,policy,opts){
+  policy=policy||'balance';opts=opts||{};
   rngState=seed||1;
   const st=defaultSetup();
   st.gender=chance(0.5)?'male':'female';
   st.name=st.gender==='male'?'津田圭介':'佐藤美咲';
-  st.job=pick(JOBS);st.income=ri(8,16)*50;
-  st.exIncome=ri(0,4);st.exPhoto=ri(0,4);st.exStyle=ri(0,3);st.exText=ri(0,3);
-  newGame(st);
-  let guard=0;
-  while(!S.over&&guard++<600){
+  rollLifeInto(st);
+  if(opts.rank){let guardR=0;while(lifeRank(st)!==opts.rank&&guardR++<4000)rollLifeInto(st);}
+  if(opts.job)st.job=opts.job;
+  if(opts.income)st.income=opts.income;
+  if(opts.ex!==undefined){st.exIncome=st.exPhoto=st.exStyle=st.exText=opts.ex;}
+  else if(policy==='exaggerate'){st.exIncome=4;st.exPhoto=4;st.exStyle=3;st.exText=3;}
+  else{st.exIncome=ri(0,4);st.exPhoto=ri(0,4);st.exStyle=ri(0,3);st.exText=ri(0,3);}
+  newGame(st);S.fast=true;
+  let guard=0,minWallet=S.wallet,improvedThisWeek=0,lastWeek=S.week;
+  while(!S.over&&guard++<900){
+    minWallet=Math.min(minWallet,S.wallet);
+    if(S.week!==lastWeek){lastWeek=S.week;improvedThisWeek=0;}
+    if(S.phase==='summary'){closeSummary();continue;}
+    if(S.phase==='crisis'){resolveCrisis(S.wallet>9?'hush':'self');continue;}
     if(S.phase==='date'){
       if(S.dateStep==='venue'){
-        const opts=VENUES.filter(v=>S.wallet>=v.cost);
-        if(!opts.length||S.ap<2){S.phase='hub';S.datePartner=null;S.dateStep=null;continue;}
-        chooseVenue(pick(opts).id);
+        const opts2=venueList().filter(v=>S.wallet>=v.cost);
+        if(!opts2.length||S.ap<2){S.phase='hub';S.datePartner=null;S.dateStep=null;if(S.ap>0)doImprove('work');else endWeek();continue;}
+        const p=S.datePartner;
+        const v=(p.dates>=2&&S.wallet>10)?opts2[opts2.length-1]:opts2[Math.min(1,opts2.length-1)];
+        chooseVenue(v.id);
+      }else if(S.dateStep==='partnerEx'){
+        resolvePartnerEx(policy==='random'?pick(['mutual','ignore','cut']):'mutual');
       }else if(S.dateStep==='talk'){
-        doTalk(ri(0,TALK_POOL.length-1));
+        doTalk(policy==='random'?ri(0,TALK_POOL.length-1):bestTalkIdx(S.datePartner,policy));
       }else if(S.dateStep==='confess'){
         const p=S.datePartner;
-        if(confessRate(p)>=45||p.dates>=5||S.ap<2)doConfess();else if(!oneMoreDate())doConfess();
+        if(confessRate(p)>=52||p.dates>=5||S.week>=11)doConfess();
+        else if(S.ap<2){S.phase='hub';S.datePartner=null;S.dateStep=null;}
+        else if(!oneMoreDate())doConfess();
       }else{S.phase='hub';}
       continue;
     }
-    if(S.phase==='swipe'){doSwipe(chance(0.72)?'like':(S.superLikes>0&&chance(0.3)?'super':'pass'));continue;}
-    if(S.phase==='message'){doReply(ri(0,2));continue;}
+    if(S.phase==='swipe'){if(S.likes<=0&&S.superLikes<=0){endSwipe();continue;}doSwipe(S.likes>0?'like':'super');continue;}
+    if(S.phase==='message'){if(S.ap<1){S.phase='hub';continue;}doReply(policy==='random'?ri(0,S.msgChoices.length-1):bestReplyIdx(S.msgPartner));S.phase='hub';continue;}
     if(S.phase==='improve'){S.phase='hub';continue;}
-    /* hub policy */
     const act=activePartners().slice().sort((a,b)=>b.like-a.like);
-    const dateReady=act.find(p=>p.heat>=50);
     if(S.ap<=0){endWeek();continue;}
-    if(dateReady&&S.ap>=2&&chance(0.82)){inviteDate(dateReady.id);continue;}
-    if(act.length<3&&chance(0.62)){if(!startSwipe()){endWeek();}continue;}
-    if(act.length&&chance(0.72)){
-      const p=act.slice().sort((a,b)=>(S.contacted[a.id]===S.week)-(S.contacted[b.id]===S.week)||b.heat-a.heat)[0];
-      openMessage(p.id);continue;
+    const confessReady=act.find(p=>p.dates>=3&&(confessRate(p)>=55||S.week>=11));
+    if(confessReady){openConfess(confessReady.id);continue;}
+    const dateReady=act.filter(p=>p.heat>=50&&p.lastDateWeek!==S.week).sort((a,b)=>b.dates-a.dates||b.like-a.like)[0];
+    if(dateReady&&S.ap>=2&&(policy!=='improve'||improvedThisWeek>=1||S.week>3)){inviteDate(dateReady.id);continue;}
+    if(S.mental<32){doImprove('rest');improvedThisWeek++;continue;}
+    if(S.wallet<5){doImprove('work');improvedThisWeek++;continue;}
+    const wantImprove=policy==='improve'?improvedThisWeek<2:(policy!=='noImprove'&&gapScore()>26&&improvedThisWeek<1&&S.week<=8);
+    if(wantImprove&&S.ap>=3){
+      const g=gapParts();
+      const id=g.income>=Math.max(g.photo,g.style,g.text)&&g.income>8?'work'
+        :g.photo>=g.style&&g.photo>=g.text?(S.me.clean<S.me.style?'beauty':'gym')
+        :g.style>=g.text?'gym':'talk';
+      if(doImprove(id))improvedThisWeek++;
+      continue;
     }
-    if(chance(0.55)){doImprove(pick(IMPROVE).id);continue;}
-    if(act.length<4){if(!startSwipe())endWeek();continue;}
+    const needMsg=act.filter(p=>S.contacted[p.id]!==S.week).sort((a,b)=>a.heat-b.heat)[0];
+    if(needMsg){openMessage(needMsg.id);continue;}
+    if(act.length<3){if(!startSwipe())endWeek();continue;}
+    const lowHeat=act.slice().sort((a,b)=>a.heat-b.heat)[0];
+    if(lowHeat&&lowHeat.heat<58&&S.ap>=1){openMessage(lowHeat.id);continue;}
+    if(policy!=='noImprove'&&gapScore()>14&&improvedThisWeek<2){doImprove(pick(['gym','beauty','talk','clothes']));improvedThisWeek++;continue;}
+    if(act.length<4&&S.ap>=1){if(!startSwipe())endWeek();continue;}
     endWeek();
   }
-  return{win:!!(S.over&&S.over.win),week:S.week,score:score(),reason:S.over?S.over.title:'stall',guard};
+  return{win:!!(S.over&&S.over.win),week:S.week,score:score(),reason:S.over?S.over.title:'stall',guard,wallet:S.wallet,minWallet,mental:S.mental,bare:S.bare,rank:S.me.rank,title:S.awardTitleId,stolen:S.stolenCount,mutual:S.mutualCount};
 }
-function simulate(n,baseSeed){
-  let wins=0,stalls=0,scoreSum=0;const reasons={};
+function simulate(n,baseSeed,policy,opts){
+  let wins=0,stalls=0,scoreSum=0,walletSum=0,minWallet=999,stolen=0,mutual=0;const reasons={},titles={},ranks={};
   for(let i=0;i<n;i++){
-    const r=simOne((baseSeed||1000)+i*7919);
+    const r=simOne((baseSeed||1000)+i*7919,policy,opts);
     if(r.win)wins++;if(r.reason==='stall')stalls++;
-    scoreSum+=r.score;reasons[r.reason]=(reasons[r.reason]||0)+1;
+    scoreSum+=r.score;walletSum+=r.wallet;minWallet=Math.min(minWallet,r.minWallet);
+    reasons[r.reason]=(reasons[r.reason]||0)+1;
+    if(r.title)titles[r.title]=(titles[r.title]||0)+1;
+    ranks[r.rank]=(ranks[r.rank]||0)+1;stolen+=r.stolen||0;mutual+=r.mutual||0;
   }
-  return{n,wins,winRate:wins/n,stalls,avgScore:Math.round(scoreSum/n),reasons};
+  return{n,policy:policy||'balance',opts:opts||{},wins,winRate:Math.round(wins/n*1000)/10,stalls,avgScore:Math.round(scoreSum/n),avgWallet:Math.round(walletSum/n*10)/10,minWallet:Math.round(minWallet*10)/10,reasons,titles,ranks,stolen,mutual};
 }
 /* ===== Demo states for screenshots ===== */
 function demoState(kind){
   rngState=424242;
   setup=defaultSetup();setup.exIncome=3;setup.exPhoto=3;setup.exStyle=2;setup.exText=2;
-  if(kind==='setup'){S=null;render();return;}
+  setup.job='エンジニア';setup.income=420;setup.clean=38;setup.talk=71;setup.style=52;setup.savings=12;
+  setup.skill='listener';setup.weakness='drunk';setup.origin='local';
+  if(kind==='identity'){S=null;setupStage='identity';render();return;}
+  if(kind==='roulette'){S=null;setupStage='roulette';roulette={rerolls:2,locks:{talk:true},spinning:false,rolled:true};render();return;}
+  if(kind==='setup'){S=null;setupStage='exaggerate';render();return;}
   newGame(setup);
   ensureDeck();
   const mk=(name,age,job,face,heat,like,dates,msg)=>{
@@ -779,15 +1409,18 @@ function demoState(kind){
   mk('あやか',31,'会社員','👩🏽',57,48,0,'ふるさと納税、今年いくらくらいやりました？');
   mk('ゆい',27,'クリエイター','👱‍♀️',23,30,0,'へー、そうなんですね');
   S.week=6;S.ap=3;S.wallet=18.4;S.mental=66;S.bare=41;S.likes=3;
+  p1.rival=58;S.rivalTargetId=p1.id;
   log('💘 みさきさんとマッチ！熱量84。');
   log('🎭 実物との差に気づかれかけた…。バレ度+9');
   if(kind==='hub'){S.phase='hub';}
   else if(kind==='swipe'){S.swipeCard=genPartner();S.swipeCard.name='さくら';S.swipeCard.age=28;S.swipeCard.job='教師';S.swipeCard.face='👩🏻‍🦰';S.phase='swipe';}
-  else if(kind==='message'){openMessage(S.partners[1].id);return;}
-  else if(kind==='improve'){S.phase='improve';}
+  else if(kind==='message'){const p=S.partners[1];pushChat(p,'them',p.personality.open);pushChat(p,'me','プロフィールの趣味、気になりました。休日はよく出かけるんですか？');openMessage(p.id);return;}
+  else if(kind==='improve'){S.phase='improve';S.lastImprove={title:'🏋️ ジムで鍛える 完了',lines:['スタイル 45 → <b>55</b>（Lv2）','盛りとの差 71 → <b>63</b>（デートでバレにくくなった）']};}
   else if(kind==='date'){p1.dates=2;S.datePartner=p1;S.dateStep='venue';S.phase='date';}
   else if(kind==='confess'){p1.dates=3;p1.like=78;p1.guard=24;S.datePartner=p1;S.dateStep='confess';S.phase='date';}
-  else if(kind==='end'){p1.dates=3;p1.like=82;S.over={win:true,title:'告白成功！💘',reason:'みさきさんと付き合うことになった。盛りから始まった恋が、本物になった。',partner:p1};S.phase='end';S.stats={matches:6,dates:7,messages:21,confessions:1};}
+  else if(kind==='crisis'){S.week=7;S.bare=68;S.wallet=9.4;S.crisis={level:2};S.crisisDone={1:true,2:true};S.crisisReturn={phase:'hub'};S.phase='crisis';}
+  else if(kind==='partnerEx'){p1.dates=2;p1.pex={type:'income',level:2,revealed:true,resolved:false};p1.dispIncome=p1.income+180;S.datePartner=p1;S.dateStep='partnerEx';S.phase='date';}
+  else if(kind==='end'){p1.dates=3;p1.like=82;S.over={win:true,title:'告白成功！💘',reason:'みさきさんと付き合うことになった。盛りから始まった恋が、本物になった。',partner:p1};S.phase='end';S.stats={matches:6,dates:7,messages:21,confessions:1};S.awardTitleId='mutual';S.titleAwarded=true;}
   render();
 }
 if(typeof document!=='undefined'){
@@ -799,7 +1432,10 @@ if(typeof window!=='undefined'){
   window.__game={state:()=>S,setup:()=>setup,newGame,simOne,simulate,demoState,
     matchRate,bareRisk,displayIncome,gapScore,confessRate,genPartner,
     doImprove,startSwipe,doSwipe,openMessage,doReply,inviteDate,chooseVenue,doTalk,
-    doConfess,oneMoreDate,endWeek,score,setSeed:n=>{rngState=n||1;}};
+    doConfess,oneMoreDate,openConfess,endWeek,closeSummary,score,buildChoices,gapParts,statLevel,
+    rollLife,lifeRank,lifeScore,rankMultiplier,resolvePartnerEx,resolveCrisis,partnerExText,venueList,
+    spinRoulette,toggleLock,toExaggerate,setupStage:()=>setupStage,roulette:()=>roulette,
+    SKILLS,WEAKNESSES,ORIGINS,TITLES,setSeed:n=>{rngState=n||1;}};
 }
 </script>
 </body></html>
