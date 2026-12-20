@@ -328,6 +328,57 @@ function defaultSetup(){return{gender:'male',name:'津田圭介',nameTouched:fal
 let setup=defaultSetup();
 let setupStage='identity'; /* identity -> roulette -> exaggerate */
 let roulette={rerolls:2,locks:{},spinning:false,rolled:false};
+
+/* ===== Save / resume (roulette rerolls + mid-game) ===== */
+let noSave=false;
+function serializeState(){
+  if(!S)return null;
+  const c=JSON.parse(JSON.stringify(S,(k,v)=>{
+    if(k==='datePartner'||k==='msgPartner'||k==='swipeCard')return undefined;
+    return v;
+  }));
+  c.datePartnerId=S.datePartner?S.datePartner.id:null;
+  c.msgPartnerId=S.msgPartner?S.msgPartner.id:null;
+  c.swipeCardId=S.swipeCard?S.swipeCard.id:null;
+  if(c.over&&c.over.partner)c.over.partnerId=c.over.partner.id;
+  if(c.over)delete c.over.partner;
+  c.toast=null;
+  return c;
+}
+function saveGame(){
+  if(noSave||typeof localStorage==='undefined')return;
+  if(S&&S.fast)return;
+  try{
+    localStorage.setItem('konkatsu-save-v1',JSON.stringify({
+      setup,setupStage,
+      roulette:{rerolls:roulette.rerolls,locks:roulette.locks,rolled:roulette.rolled},
+      state:serializeState()
+    }));
+  }catch(e){}
+}
+function clearSave(){try{localStorage.removeItem('konkatsu-save-v1');}catch(e){}}
+function loadGame(){
+  try{
+    const raw=localStorage.getItem('konkatsu-save-v1');
+    if(!raw)return false;
+    const d=JSON.parse(raw);
+    if(d.setup)setup=Object.assign(defaultSetup(),d.setup);
+    if(d.setupStage)setupStage=d.setupStage;
+    if(d.roulette)roulette={rerolls:d.roulette.rerolls,locks:d.roulette.locks||{},spinning:false,rolled:!!d.roulette.rolled};
+    if(d.state){
+      S=d.state;
+      const byId=id=>S.partners.find(x=>x.id===id)||S.deck.find(x=>x.id===id)||null;
+      S.datePartner=S.datePartnerId?byId(S.datePartnerId):null;
+      S.msgPartner=S.msgPartnerId?byId(S.msgPartnerId):null;
+      S.swipeCard=S.swipeCardId?byId(S.swipeCardId):null;
+      if(S.over&&S.over.partnerId)S.over.partner=byId(S.over.partnerId);
+      delete S.datePartnerId;delete S.msgPartnerId;delete S.swipeCardId;
+      if(S.venue)S.venue=venueList().find(v=>v.id===S.venue.id)||S.venue;
+      S.toast=null;
+    }
+    return true;
+  }catch(e){return false;}
+}
 function rollLifeItem(key){
   if(key==='job')setup.job=pick(JOBS);
   else if(key==='income')setup.income=ri(28,95)*10;
@@ -352,7 +403,7 @@ function lifeRank(st){
   const v=lifeScore(st);
   return v>=0.76?'S':v>=0.64?'A':v>=0.51?'B':v>=0.37?'C':'D';
 }
-function rankMultiplier(r){return{D:1.8,C:1.4,B:1.15,A:1,S:0.85}[r]||1;}
+function rankMultiplier(r){return{D:1.25,C:1.16,B:1.09,A:1.04,S:1}[r]||1;}
 function lifeType(st){
   const arr=[['清潔感で勝負するタイプ',st.clean],['会話で勝負するタイプ',st.talk],['スタイルで勝負するタイプ',st.style],['年収で勝負するタイプ',30+st.income/14],['貯金で勝負するタイプ',30+st.savings]];
   arr.sort((a,b)=>b[1]-a[1]);return arr[0][0];
@@ -385,7 +436,7 @@ function newGame(st){
       rank,incomeGain:0,counts:{},milestones:{}},
     partners:[],deck:[],likes:5,superLikes:1,log:[],toast:null,
     swipeCard:null,msgPartner:null,msgChoices:null,datePartner:null,dateStep:null,venue:null,
-    crisis:null,crisisDone:{},enjouIgnore:false,rivalTargetId:null,stolenCount:0,mutualCount:0,titleAwarded:false,awardTitleId:null,
+    crisis:null,crisisDone:{},enjouIgnore:false,enjouIgnoreWeeks:0,rivalTargetId:null,stolenCount:0,mutualCount:0,titleAwarded:false,awardTitleId:null,
     contacted:{},weekActions:[],combosDone:{},lastImprove:null,lastFeedback:null,weekSummary:null,fast:false,stats:{matches:0,dates:0,messages:0,confessions:0},over:null,seed:rngState};
   log('🎰 人生ランク'+rank+'「'+lifeType(st)+'」で婚活スタート。クリスマスまで12週間。');
   log('特技「'+skillOf(S.me.skill).name+'」/ 弱点「'+weakOf(S.me.weakness).name+'」/ '+originOf(S.me.origin).name+'。');
@@ -440,10 +491,10 @@ function awardTitle(){
     if(exTotal(S.me)===0)id='zero';
     else if(S.me.rank==='D')id='bottom';
     else if(S.me.rank==='S')id='god';
+    else if(S.week>=11)id='xmas';
     else if(S.mutualCount>0&&S.bare>=40)id='barewin';
     else if(S.mutualCount>0)id='mutual';
     else if(S.bare>=40)id='barewin';
-    else if(S.week>=11)id='xmas';
     else id='real';
   }else if(S.bare>=100)id='enjou';
   else if(S.wallet<=0)id='wallet';
@@ -460,7 +511,7 @@ function maybeTriggerCrisis(){
   else if(S.bare>=50&&!S.crisisDone[1])lv=1;
   if(!lv)return false;
   if(!['hub','date','message','improve','summary'].includes(S.phase))return false;
-  S.crisisDone[lv]=true;
+  S.crisisDone[lv]=true;if(lv===2)S.crisisDone[1]=true;
   S.crisisReturn={phase:S.phase,dateStep:S.dateStep,
     datePartnerId:S.datePartner?S.datePartner.id:null,
     msgPartnerId:S.msgPartner?S.msgPartner.id:null};
@@ -777,15 +828,16 @@ function resolvePartnerEx(choice){
   const p=S.datePartner;if(!p||S.dateStep!=='partnerEx')return false;
   p.pex.resolved=true;
   if(choice==='mutual'){
-    p.like=clamp(p.like+6,0,100);p.guard=clamp(p.guard-5,0,100);S.bare=clamp(S.bare-5,0,100);S.mutualCount++;
-    log('💘 「お互い様じゃん」と笑い合った。好感度+6、バレ度-5。');
+    const bareCut=S.mutualCount===0?2:0;
+    p.like=clamp(p.like+4,0,100);p.guard=clamp(p.guard-3,0,100);S.bare=clamp(S.bare-bareCut,0,100);S.mutualCount++;
+    log('💘 「お互い様じゃん」と笑い合った。好感度+4'+(bareCut?'、バレ度-2':'')+'。');
     toast('💘 お互い様で距離が縮まった');
   }else if(choice==='cut'){
-    p.status='cut';S.mental=clamp(S.mental-4,0,100);
+    p.status='cut';S.mental=clamp(S.mental+3,0,100);S.bare=clamp(S.bare-5,0,100);
     log('💔 '+p.name+'さんの盛りに幻滅して、ここで終了にした。');
     S.datePartner=null;S.dateStep=null;S.phase='hub';checkOver();render();return true;
   }else{
-    p.like=clamp(p.like+3,0,100);p.guard=clamp(p.guard+3,0,100);S.bare=clamp(S.bare+2,0,100);
+    p.like=clamp(p.like+2,0,100);p.guard=clamp(p.guard+2,0,100);S.bare=clamp(S.bare+1,0,100);
     log('🙈 見て見ぬふりをした。空気は少しぎこちない。');
   }
   if(p.dates>=3)S.dateStep='confess';
@@ -796,18 +848,19 @@ function resolveCrisis(choice){
   if(!S.crisis)return false;
   const lv=S.crisis.level;
   if(choice==='hush'){
-    if(S.wallet<3){toast('口止め料3万円が払えない…');return false;}
-    S.wallet=Math.round((S.wallet-3)*10)/10;S.bare=clamp(S.bare-20,0,100);
-    log('🤫 友達に焼肉を奢って投稿を消してもらった。財布-3万円、バレ度-20。');
+    const cost=lv===2?5:3,cut=lv===2?15:18;
+    if(S.wallet<cost){toast('口止め料'+cost+'万円が払えない…');return false;}
+    S.wallet=Math.round((S.wallet-cost)*10)/10;S.bare=clamp(S.bare-cut,0,100);S.enjouIgnore=false;S.enjouIgnoreWeeks=0;
+    log('🤫 友達に焼肉を奢って投稿を消してもらった。財布-'+cost+'万円、バレ度-'+cut+'。');
   }else if(choice==='self'){
-    S.mental=clamp(S.mental-10,0,100);
-    if(chance(0.55)){S.bare=clamp(S.bare-25,0,100);activePartners().forEach(p=>{p.like=clamp(p.like+5,0,100);p.guard=clamp(p.guard-4,0,100);});
-      log('😂 自虐投稿がウケた。「正直で好感持てる」と逆に好感度アップ。バレ度-25。');}
-    else{S.bare=clamp(S.bare+12,0,100);activePartners().forEach(p=>p.guard=clamp(p.guard+6,0,100));
-      log('🔥 自虐投稿が燃料になった…。バレ度+12、相手の警戒度アップ。');}
+    S.mental=clamp(S.mental-8,0,100);S.enjouIgnore=false;S.enjouIgnoreWeeks=0;
+    if(chance(0.6)){S.bare=clamp(S.bare-28,0,100);activePartners().forEach(p=>{p.like=clamp(p.like+6,0,100);p.guard=clamp(p.guard-4,0,100);});
+      log('😂 自虐投稿がウケた。「正直で好感持てる」と逆に好感度アップ。バレ度-28。');}
+    else{S.bare=clamp(S.bare+8,0,100);activePartners().forEach(p=>p.guard=clamp(p.guard+5,0,100));
+      log('🔥 自虐投稿が燃料になった…。バレ度+8、相手の警戒度アップ。');}
   }else{
-    S.enjouIgnore=true;S.bare=clamp(S.bare+8,0,100);activePartners().forEach(p=>p.guard=clamp(p.guard+4,0,100));
-    log('🙈 炎上を無視した。放置するほど毎週バレ度が上がる。');
+    S.enjouIgnore=true;S.enjouIgnoreWeeks=2;S.bare=clamp(S.bare+4,0,100);activePartners().forEach(p=>p.guard=clamp(p.guard+3,0,100));
+    log('🙈 炎上を無視した。2週間ほど毎週バレ度が上がるが、そのうち話題は移る。');
   }
   const back=S.crisisReturn||{phase:'hub'};
   S.crisis=null;S.crisisReturn=null;
@@ -859,10 +912,10 @@ function endWeek(){
   const top=actSorted[0];
   if(top&&(top.heat>=55||top.dates>=1)){
     S.rivalTargetId=top.id;
-    let gain=26;
-    if(S.contacted[top.id]!==S.week)gain+=14;
-    if(top.lastDateWeek===S.week)gain-=40;
-    else if(S.contacted[top.id]===S.week)gain-=8;
+    let gain=34+(top.dates>=2?8:0);
+    if(S.contacted[top.id]!==S.week)gain+=16;
+    if(top.lastDateWeek===S.week)gain-=30;
+    else if(S.contacted[top.id]===S.week)gain-=6;
     top.rival=clamp((top.rival||0)+gain,0,100);
     if(top.rival>=100){
       top.status='stolen';S.stolenCount++;S.mental=clamp(S.mental-10,0,100);
@@ -883,7 +936,11 @@ function endWeek(){
     });
     summary.push(S.week>=11?'🎄 クリスマス目前。進んでいる相手は熱が上がり、進んでいない相手は冷めていく。':'🎄 クリスマスまであと'+(12-S.week)+'週間。相手の本気度が上がってきた。');
   }
-  if(S.enjouIgnore){S.bare=clamp(S.bare+8,0,100);summary.push('🔥 炎上放置中。バレ度+8 → '+Math.round(S.bare));}
+  if(S.enjouIgnore){
+    S.bare=clamp(S.bare+6,0,100);S.enjouIgnoreWeeks=(S.enjouIgnoreWeeks||0)-1;
+    summary.push('🔥 炎上放置中。バレ度+6 → '+Math.round(S.bare));
+    if(S.enjouIgnoreWeeks<=0||S.bare<40){S.enjouIgnore=false;S.enjouIgnoreWeeks=0;summary.push('🍃 炎上の話題が移って、放置の影響は終わった。');}
+  }
   if(S.me.weakness==='vain'&&exTotal(S.me)<4){S.mental=clamp(S.mental-4,0,100);summary.push('😤 見栄っ張りなのに盛ってない自分が許せない。メンタル-4');}
   /* decay neglected */
   activePartners().forEach(p=>{
@@ -1156,7 +1213,7 @@ function renderDate(){
      '<div class="sh">あれ…'+esc(p.name)+'さんも、<br>盛ってない？</div><div class="sd">'+esc(partnerExText(p))+'</div></div>';
     h+=metersHTML(p);
     h+='<div class="choices" style="margin-top:12px"><div class="t">どうする？</div>'+
-     '<button class="choice" onclick="resolvePartnerEx(\'mutual\')"><span>「お互い様じゃん」と笑い合う</span><span class="fx">好感度↑・バレ度↓</span></button>'+
+     '<button class="choice" onclick="resolvePartnerEx(\'mutual\')"><span>「お互い様じゃん」と笑い合う</span><span class="fx">好感度↑</span></button>'+
      '<button class="choice" onclick="resolvePartnerEx(\'ignore\')"><span>見て見ぬふりをする</span><span class="fx risk">無難だがぎこちない</span></button>'+
      '<button class="choice" onclick="resolvePartnerEx(\'cut\')"><span>幻滅して切る</span><span class="fx bad">この相手とは終了</span></button></div>';
   }else if(S.dateStep==='confess'){
@@ -1202,9 +1259,9 @@ function renderCrisis(){
    'マチアプで見た写真と実物が全然違う人いたww 頭のラインどこ行ったん #写真詐欺 #婚活'+
    '<div class="acts">♻️ 拡散 '+(lv===2?'3.8万':'1.2万')+'　♥ '+(lv===2?'9.1万':'3.4万')+'　💬 '+(lv===2?'2400':'812')+'</div></div></div>';
   h+='<div class="choices" style="margin-top:12px"><div class="t">どう鎮火する？</div>'+
-   '<button class="choice" onclick="resolveCrisis(\'hush\')" '+(S.wallet<3?'disabled':'')+'><span>🤫 友達に口止めを頼む<br><small style="color:#8a737b">投稿を消してもらう代わりに焼肉を奢る</small></span><span class="fx risk">財布-3万・バレ度-20</span></button>'+
-   '<button class="choice" onclick="resolveCrisis(\'self\')"><span>😂 開き直って自虐投稿する<br><small style="color:#8a737b">「盛ってました、すみません」成功すれば誠実さが伝わる。失敗すると炎上加速</small></span><span class="fx risk">メンタル-10・成功率55%</span></button>'+
-   '<button class="choice" onclick="resolveCrisis(\'ignore\')"><span>🙈 無視して婚活を続ける<br><small style="color:#8a737b">行動ポイントは温存。でも警戒度は上がり続ける</small></span><span class="fx bad">バレ度+8/週</span></button></div>';
+   '<button class="choice" onclick="resolveCrisis(\'hush\')" '+(S.wallet<(lv===2?5:3)?'disabled':'')+'><span>🤫 友達に口止めを頼む<br><small style="color:#8a737b">投稿を消してもらう代わりに焼肉を奢る</small></span><span class="fx risk">財布-'+(lv===2?5:3)+'万・バレ度-'+(lv===2?15:18)+'</span></button>'+
+   '<button class="choice" onclick="resolveCrisis(\'self\')"><span>😂 開き直って自虐投稿する<br><small style="color:#8a737b">「盛ってました、すみません」成功すれば誠実さが伝わる。失敗すると炎上加速</small></span><span class="fx risk">メンタル-8・成功率60%</span></button>'+
+   '<button class="choice" onclick="resolveCrisis(\'ignore\')"><span>🙈 無視して婚活を続ける<br><small style="color:#8a737b">行動ポイントは温存。でも警戒度は上がり続ける</small></span><span class="fx bad">バレ度+6/週×2週</span></button></div>';
   const rivalP=activePartners().find(p=>p.id===S.rivalTargetId&&p.rival>=35);
   if(rivalP)h+='<div class="rivalbanner" style="margin-top:12px">⚔️ ライバル接近中：'+esc(rivalP.name)+'さんに別の相手が猛アプローチ中（'+Math.round(rivalP.rival)+'%）。来週までにデートしないと奪われるかも。</div>';
   h+='<div class="note" style="text-align:center;padding:10px">🎄 クリスマスまであと'+(12-S.week)+'週間</div>';
@@ -1235,6 +1292,7 @@ function render(){
   else h=renderHub();
   if(S&&S.toast)h+='<div class="toast">'+esc(S.toast)+'</div>';
   app.innerHTML=h;
+  saveGame();
   if(S&&S.toast){const t=S.toast;setTimeout(()=>{if(S&&S.toast===t){S.toast=null;render();}},2600);}
   const logEl=app.querySelector('.log');if(logEl)logEl.scrollTop=logEl.scrollHeight;
 }
@@ -1274,7 +1332,7 @@ function toExaggerate(){setupStage='exaggerate';render();}
 function startGame(){
   newGame(setup);render();
 }
-function resetAll(){S=null;setup=defaultSetup();setupStage='identity';roulette={rerolls:2,locks:{},spinning:false,rolled:false};render();}
+function resetAll(){S=null;setup=defaultSetup();setupStage='identity';roulette={rerolls:2,locks:{},spinning:false,rolled:false};clearSave();render();}
 
 /* ===== Simulation policies ===== */
 function bestReplyIdx(p){
@@ -1327,7 +1385,7 @@ function simOne(seed,policy,opts){
     minWallet=Math.min(minWallet,S.wallet);
     if(S.week!==lastWeek){lastWeek=S.week;improvedThisWeek=0;}
     if(S.phase==='summary'){closeSummary();continue;}
-    if(S.phase==='crisis'){resolveCrisis(S.wallet>9?'hush':'self');continue;}
+    if(S.phase==='crisis'){const cc=opts.crisis||(S.wallet>9?'hush':'self');if(!resolveCrisis(cc))resolveCrisis('self');continue;}
     if(S.phase==='date'){
       if(S.dateStep==='venue'){
         const opts2=venueList().filter(v=>S.wallet>=v.cost);
@@ -1336,7 +1394,7 @@ function simOne(seed,policy,opts){
         const v=(p.dates>=2&&S.wallet>10)?opts2[opts2.length-1]:opts2[Math.min(1,opts2.length-1)];
         chooseVenue(v.id);
       }else if(S.dateStep==='partnerEx'){
-        resolvePartnerEx(policy==='random'?pick(['mutual','ignore','cut']):'mutual');
+        resolvePartnerEx(opts.partnerEx||(policy==='random'?pick(['mutual','ignore','cut']):'mutual'));
       }else if(S.dateStep==='talk'){
         doTalk(policy==='random'?ri(0,TALK_POOL.length-1):bestTalkIdx(S.datePartner,policy));
       }else if(S.dateStep==='confess'){
@@ -1425,8 +1483,8 @@ function demoState(kind){
 }
 if(typeof document!=='undefined'){
   const q=new URLSearchParams(location.search);
-  if(q.get('demo'))demoState(q.get('demo'));
-  else render();
+  if(q.get('demo')){noSave=true;demoState(q.get('demo'));}
+  else{loadGame();render();}
 }
 if(typeof window!=='undefined'){
   window.__game={state:()=>S,setup:()=>setup,newGame,simOne,simulate,demoState,
@@ -1434,7 +1492,7 @@ if(typeof window!=='undefined'){
     doImprove,startSwipe,doSwipe,openMessage,doReply,inviteDate,chooseVenue,doTalk,
     doConfess,oneMoreDate,openConfess,endWeek,closeSummary,score,buildChoices,gapParts,statLevel,
     rollLife,lifeRank,lifeScore,rankMultiplier,resolvePartnerEx,resolveCrisis,partnerExText,venueList,
-    spinRoulette,toggleLock,toExaggerate,setupStage:()=>setupStage,roulette:()=>roulette,
+    spinRoulette,toggleLock,toExaggerate,saveGame,loadGame,clearSave,serializeState,setupStage:()=>setupStage,roulette:()=>roulette,
     SKILLS,WEAKNESSES,ORIGINS,TITLES,setSeed:n=>{rngState=n||1;}};
 }
 </script>
