@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff4d6d">
+<title>盛って、バレて、惚れられて</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+html,body{height:100%}
+body{background:#ffeef2;color:#33272b;overflow:hidden}
+#app{height:100dvh;max-width:480px;margin:0 auto;background:#fff7f8;display:flex;flex-direction:column;position:relative}
+.top{flex:none;padding:calc(10px + env(safe-area-inset-top)) 16px 6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{font-size:14.5px;letter-spacing:-.02em;font-weight:900;color:#ff4d6d;white-space:nowrap}
+.logo span{color:#33272b}
+.step{flex:none;font-size:10.5px;font-weight:800;background:#ffe3ea;color:#d6335c;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:14px;-webkit-overflow-scrolling:touch}
+h1{font-size:23px;line-height:1.32;padding:4px 18px 2px}
+.sub{font-size:12px;color:#8a737b;padding:2px 18px 10px;line-height:1.55}
+.card{background:#fff;border-radius:18px;margin:0 14px 10px;padding:13px 14px;box-shadow:0 4px 16px rgba(214,51,92,.08)}
+.label{font-size:11.5px;font-weight:900;color:#8a737b;margin-bottom:7px;letter-spacing:.05em}
+.seg{display:flex;gap:7px}
+.seg button{flex:1;padding:10px 0;border-radius:13px;background:#fff0f3;font-weight:800;font-size:14.5px;color:#b08a94;border:2px solid transparent;cursor:pointer}
+.seg button.sel{background:#ff4d6d;color:#fff;border-color:#ff4d6d}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:7px 11px;border-radius:999px;background:#fff0f3;font-size:12.5px;font-weight:700;color:#8a5a68;border:2px solid transparent;cursor:pointer}
+.chips button.sel{background:#33272b;color:#fff}
+input[type=text]{width:100%;padding:11px 13px;border:2px solid #ffe3ea;border-radius:13px;font-size:16px;font-weight:700;color:#33272b;background:#fff7f8;outline:none}
+input[type=text]:focus{border-color:#ff4d6d}
+.slider{margin:11px 0 2px}
+.slider .row{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:5px;gap:8px}
+.slider .val{color:#ff4d6d;white-space:nowrap}
+input[type=range]{width:100%;accent-color:#ff3355;height:26px;cursor:pointer}
+.note{font-size:11px;color:#b08a94;margin-top:1px;line-height:1.5}
+.vs{display:flex;gap:9px;margin:0 14px 10px}
+.vs .box{flex:1;border-radius:16px;padding:11px;text-align:center}
+.vs .good{background:#e8f8ee}.vs .bad{background:#fff0e0}
+.vs .t{font-size:11px;font-weight:900;color:#7a8a7e}
+.vs .bad .t{color:#b07a4a}
+.vs .n{font-size:28px;font-weight:900;margin:1px 0}
+.vs .good .n{color:#1d9d57}.vs .bad .n{color:#e67e22}
+.vs .d{font-size:10.5px;color:#8a737b;line-height:1.45}
+.btn{display:block;width:calc(100% - 28px);margin:6px 14px 0;background:linear-gradient(180deg,#ff6b8a,#ff3355);color:#fff;text-align:center;font-size:16.5px;font-weight:900;padding:15px;border-radius:17px;box-shadow:0 5px 0 #c9183c;border:none;cursor:pointer}
+.btn small{display:block;font-size:11px;font-weight:700;opacity:.88;margin-top:2px}
+.btn:active{transform:translateY(2px);box-shadow:0 3px 0 #c9183c}
+.btn:disabled{opacity:.45;box-shadow:none}
+.btn-sub{display:block;width:calc(100% - 28px);margin:8px 14px 0;background:#fff;color:#8a5a68;text-align:center;font-size:14.5px;font-weight:900;padding:13px;border-radius:16px;border:2px solid #ffe3ea;cursor:pointer}
+.btn-sub:disabled{opacity:.45}
+/* hub */
+.hud{flex:none;margin:2px 14px 8px;background:#33272b;border-radius:16px;padding:10px 13px;color:#fff}
+.hud .r1{display:flex;justify-content:space-between;font-size:12px;font-weight:900}
+.hud .r1 .wk{color:#ffb3c2}
+.hud .bars{display:flex;gap:10px;margin-top:7px}
+.hud .bar{flex:1;font-size:10px;font-weight:900;color:#d8c4cb}
+.hud .mt{height:7px;border-radius:99px;background:#5a4a50;overflow:hidden;margin-top:3px}
+.hud .mf{height:100%;border-radius:99px}
+.apdots{letter-spacing:2px;color:#ffd23f}
+.apdots .used{color:#5a4a50}
+.log{margin:0 14px 10px;background:#fff0f3;border-radius:14px;padding:9px 12px;font-size:12px;line-height:1.6;color:#7a5560;max-height:86px;overflow-y:auto}
+.log b{color:#d6335c}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 14px 10px}
+.menu button{background:#fff;border:none;border-radius:16px;padding:13px 10px;text-align:left;box-shadow:0 4px 14px rgba(214,51,92,.08);cursor:pointer;color:#33272b}
+.menu button:active{transform:translateY(1px)}
+.menu button:disabled{opacity:.42}
+.menu .ic{font-size:23px}
+.menu .mt2{font-size:14.5px;font-weight:900;margin:3px 0 2px}
+.menu .md{font-size:11px;color:#8a737b;line-height:1.45}
+.menu .cost{font-size:10.5px;font-weight:900;color:#ff4d6d}
+.person{display:flex;gap:11px;background:#fff;border-radius:17px;margin:0 14px 9px;padding:11px 12px;box-shadow:0 4px 14px rgba(214,51,92,.07);position:relative;width:calc(100% - 28px);border:2px solid transparent;text-align:left;cursor:pointer;color:#33272b}
+.person.sel{border-color:#ff4d6d}
+.avatar{width:50px;height:50px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:28px}
+.pmain{flex:1;min-width:0}
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pnm{font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptime{font-size:10.5px;color:#b08a94;font-weight:700;white-space:nowrap}
+.pmsg{font-size:12px;color:#8a737b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 6px}
+.meter{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:900}
+.meter .mt{height:7px;flex:1;border-radius:99px;background:#ffe3ea;overflow:hidden}
+.meter .mf{height:100%;border-radius:99px}
+.cold{color:#5b8def}.cold .mf{background:#5b8def}
+.warm{color:#ff8c42}.warm .mf{background:#ff8c42}
+.hot{color:#ff3355}.hot .mf{background:#ff3355}
+.badge{position:absolute;top:-7px;right:12px;font-size:10px;font-weight:900;color:#fff;padding:3px 9px;border-radius:999px;z-index:2}
+.empty{margin:0 14px 10px;border:2px dashed #ffd0da;border-radius:16px;padding:16px;text-align:center;color:#b08a94;font-size:12.5px;line-height:1.7;background:#fff}
+/* swipe */
+.profile{margin:2px 14px 0;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(51,39,43,.13)}
+.photo{height:min(300px,38dvh);background:linear-gradient(160deg,#ffd6e0,#ffb3c2 45%,#ff8fab);position:relative;display:flex;align-items:center;justify-content:center}
+.photo .face{font-size:118px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.15))}
+.photo .tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);font-size:11px;font-weight:900;padding:5px 10px;border-radius:999px;color:#d6335c}
+.photo .dist{position:absolute;top:12px;right:12px;background:rgba(51,39,43,.55);color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px}
+.pinfo{padding:13px 16px 12px}
+.pname{font-size:22px;font-weight:900}
+.pname span{font-size:14px;color:#8a737b;font-weight:700;margin-left:6px}
+.pjob{font-size:12.5px;color:#8a737b;margin:3px 0 9px;line-height:1.55}
+.ptags{display:flex;flex-wrap:wrap;gap:5px}
+.ptags div{font-size:11.5px;font-weight:700;background:#fff0f3;color:#c24a68;padding:5px 10px;border-radius:999px}
+.hint{margin:10px 14px 0;background:#33272b;color:#ffe3ea;border-radius:16px;padding:12px 14px}
+.hint .t{font-size:11px;font-weight:900;color:#ffb3c2;letter-spacing:.07em;margin-bottom:5px}
+.hint .row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;font-weight:700;gap:8px}
+.hint .q{color:#ffb3c2;white-space:nowrap}
+.swipebtns{display:flex;justify-content:center;align-items:center;gap:24px;padding:14px 0 2px}
+.sb{width:62px;height:62px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 6px 18px rgba(51,39,43,.16);border:none;cursor:pointer}
+.sb.like{width:78px;height:78px;background:linear-gradient(180deg,#ff6b8a,#ff3355);color:#fff;font-size:36px;box-shadow:0 8px 22px rgba(255,51,85,.4)}
+.sb.no{color:#b08a94}
+.sb.super{color:#f5a623;font-size:24px}
+.sb:disabled{opacity:.4}
+.swipe-note{text-align:center;font-size:11px;color:#b08a94;margin-top:9px;padding:0 18px;line-height:1.55}
+/* choices */
+.choices{margin:2px 14px 0;background:#fff;border-radius:18px;padding:13px 14px;box-shadow:0 4px 16px rgba(214,51,92,.08)}
+.choices .t{font-size:12px;font-weight:900;color:#8a737b;margin-bottom:8px;line-height:1.55}
+.choice{width:100%;text-align:left;border:2px solid #ffe3ea;border-radius:13px;padding:11px 12px;font-size:13.5px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;background:#fff;cursor:pointer;color:#33272b;line-height:1.5}
+.choice .fx{font-size:10.5px;font-weight:900;color:#1d9d57;background:#e8f8ee;padding:4px 8px;border-radius:999px;flex:none;margin-left:8px;white-space:nowrap}
+.choice .fx.risk{color:#e67e22;background:#fff0e0}
+.choice .fx.bad{color:#d6335c;background:#ffe3ea}
+.choice:active{border-color:#ff4d6d;background:#fff7f8}
+.chat{margin:0 14px 10px;display:flex;flex-direction:column;gap:7px}
+.bubble{max-width:82%;padding:10px 13px;border-radius:17px;font-size:13.5px;line-height:1.55}
+.bubble.them{background:#fff;align-self:flex-start;border-bottom-left-radius:5px;box-shadow:0 3px 10px rgba(214,51,92,.07)}
+.bubble.me{background:#ff4d6d;color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+/* date / ending */
+.scene{margin:2px 14px 0;border-radius:24px;background:linear-gradient(165deg,#2b2340,#57406b 55%,#b5657d);color:#fff;padding:20px 18px 16px;position:relative;overflow:hidden}
+.scene .moon{position:absolute;right:16px;top:12px;font-size:42px}
+.scene .st{font-size:11px;font-weight:900;color:#ffd6e0;letter-spacing:.09em}
+.scene .sh{font-size:21px;font-weight:900;line-height:1.45;margin:6px 0 5px}
+.scene .sd{font-size:12.5px;color:#e8d8ee;line-height:1.65}
+.meters{margin:12px 14px 0;background:#fff;border-radius:18px;padding:14px 15px;box-shadow:0 4px 16px rgba(214,51,92,.08)}
+.mrow{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:12.5px;font-weight:900}
+.mrow .ic{width:66px;flex:none}
+.mrow .mt{height:11px;flex:1;border-radius:99px;background:#f3e6ea;overflow:hidden}
+.mrow .mf{height:100%;border-radius:99px}
+.mrow .mv{width:44px;text-align:right;white-space:nowrap}
+.zone{font-size:11px;color:#b08a94;margin:7px 2px 0;line-height:1.6}
+.final{margin:12px 14px 0;display:flex;gap:9px}
+.final button{flex:1;text-align:center;padding:15px 5px;border-radius:17px;font-weight:900;font-size:15px;border:none;cursor:pointer}
+.final .go{background:linear-gradient(180deg,#ff6b8a,#ff3355);color:#fff;box-shadow:0 5px 0 #c9183c}
+.final .wait{background:#fff;color:#8a5a68;border:2px solid #ffe3ea}
+.final small{display:block;font-size:10.5px;font-weight:700;opacity:.88;margin-top:3px}
+.odds{text-align:center;font-size:12.5px;color:#8a737b;margin-top:12px}
+.odds b{color:#ff3355;font-size:17px}
+.toast{position:absolute;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));background:#33272b;color:#fff;border-radius:16px;padding:13px 15px;font-size:13px;font-weight:700;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:50;animation:pop .25s ease}
+@keyframes pop{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.bigemoji{text-align:center;font-size:76px;padding:14px 0 2px}
+.score{text-align:center;margin:8px 14px 0;background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 16px rgba(214,51,92,.08)}
+.score .n{font-size:42px;font-weight:900;color:#ff3355}
+.score .r{font-size:15px;font-weight:900}
+@media (max-height:720px){
+ h1{font-size:20px}.photo{height:230px}.photo .face{font-size:92px}
+ .menu button{padding:10px}.log{max-height:62px}.scene .sh{font-size:18px}
+}
+</style></head><body>
+<div id="app"></div>
+<script>
+'use strict';
+/* ===== RNG ===== */
+let rngState=(Date.now()%2147483646)+1;
+function rnd(){rngState=(rngState*48271)%2147483647;return rngState/2147483647;}
+function ri(a,b){return a+Math.floor(rnd()*(b-a+1));}
+function pick(arr){return arr[Math.floor(rnd()*arr.length)];}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function chance(p){return rnd()<p;}
+
+/* ===== Data ===== */
+const JOBS=['会社員','エンジニア','公務員','医療系','自営業','クリエイター','営業','教師'];
+const F_NAMES=['みさき','あやか','ゆい','さくら','はるか','まい','りな','かえで','のぞみ','えりか','しおり','あい','ゆうか','ももか','ちひろ','なつき'];
+const M_NAMES=['たくや','けんた','しょう','だいき','ゆうき','りょう','かずき','なおき','ひろき','たいち','しゅん','けいすけ','まさき','ゆうた','あきら','そうた'];
+const F_FACES=['👩🏻','👩🏽','👱‍♀️','👩🏻‍🦰','🙋‍♀️','👩🏻‍💼','👩🏻‍⚕️','🧏‍♀️'];
+const M_FACES=['👨🏻','🧑🏻','👨🏽','🙋‍♂️','👨🏻‍💼','🧔🏻','👨🏻‍⚕️','🧏‍♂️'];
+const HOBBIES=['☕ カフェ','🧖 サウナ','🐶 犬派','🐱 猫派','🍺 お酒はほどほど','🚭 非喫煙','🏃 ランニング','🎬 映画','📚 読書','🍳 料理','✈️ 旅行','🎮 ゲーム','⚽ サッカー観戦','🧘 ヨガ','🎸 音楽','🍜 ラーメン'];
+const CRITERIA=[
+ {id:'income',name:'年収',icon:'💰'},
+ {id:'clean',name:'清潔感',icon:'✨'},
+ {id:'talk',name:'会話の楽しさ',icon:'💬'},
+ {id:'sincere',name:'誠実さ・連絡のマメさ',icon:'💌'},
+ {id:'marriage',name:'結婚への真剣さ',icon:'💍'}
+];
+const LANDMINES=[
+ {id:'photo',name:'写真と実物の差',hint:'⚠️ 写真詐欺に敏感そう'},
+ {id:'incomeLie',name:'年収の嘘',hint:'⚠️ お金の話にシビアそう'},
+ {id:'slowReply',name:'連絡の遅さ',hint:'⚠️ 返信速度を気にしてそう'},
+ {id:'stingy',name:'ケチな振る舞い',hint:'⚠️ お会計の態度を見てそう'},
+ {id:'pushy',name:'結婚を急かす態度',hint:'⚠️ 圧の強い人が苦手そう'}
+];
+const IMPROVE=[
+ {id:'gym',icon:'🏋️',name:'ジムで鍛える',desc:'スタイル+8。写真の盛りに体が追いつく',cost:0.6,fx:{style:8},mental:-2},
+ {id:'beauty',icon:'💇',name:'美容院・スキンケア',desc:'清潔感+9。初対面の印象が上がる',cost:0.9,fx:{clean:9},mental:2},
+ {id:'clothes',icon:'👔',name:'服を新調する',desc:'清潔感+6 / スタイル+4',cost:1.6,fx:{clean:6,style:4},mental:3},
+ {id:'talk',icon:'🗣️',name:'会話の練習・本を読む',desc:'会話力+9。トーク選択が強くなる',cost:0.3,fx:{talk:9},mental:1},
+ {id:'work',icon:'💼',name:'仕事を頑張る',desc:'実年収+30万 / 財布+2万。メンタル-6',cost:0,fx:{},mental:-6,work:true},
+ {id:'rest',icon:'🛌',name:'しっかり休む',desc:'メンタル+16。婚活疲れを回復',cost:0,fx:{},mental:16}
+];
+const VENUES=[
+ {id:'cafe',icon:'☕',name:'カフェでランチ',cost:0.4,like:6,desc:'安くて無難。1回目向き'},
+ {id:'izakaya',icon:'🍻',name:'居酒屋で飲み',cost:0.9,like:9,desc:'距離が縮まる。お酒が入ると本音も'},
+ {id:'dinner',icon:'🌙',name:'夜景レストラン',cost:2.2,like:14,desc:'勝負どころ。財布は痛む'},
+ {id:'activity',icon:'🎡',name:'水族館・散歩デート',cost:0.7,like:10,desc:'会話が途切れにくい'}
+];
+const EVENTS=[
+ {t:'既読スルーの嵐',d:'返信が来ない日が続いた。メンタル-6',fx:s=>{s.mental-=6;}},
+ {t:'写真バレ危機',d:'友達のSNSに無加工の写真が…。バレ度+8',fx:s=>{s.bare+=8;}},
+ {t:'ボーナス支給',d:'臨時収入！財布+5万円',fx:s=>{s.wallet+=5;}},
+ {t:'婚活疲れ',d:'アプリを開くのがしんどい週だった。メンタル-8',fx:s=>{s.mental-=8;}},
+ {t:'友達に目撃された',d:'デート現場を見られた。冷やかしLINEが止まらない。メンタル-3',fx:s=>{s.mental-=3;}},
+ {t:'いいね爆増',d:'プロフィールがおすすめに載った。今週のいいね+3',fx:s=>{s.likes+=3;}},
+ {t:'体調を崩した',d:'風邪で寝込んだ。メンタル-5、財布-0.3万円',fx:s=>{s.mental-=5;s.wallet-=0.3;}},
+ {t:'自己肯定感アップ',d:'鏡を見て「悪くない」と思えた。メンタル+8',fx:s=>{s.mental+=8;}}
+];
+
+/* ===== State ===== */
+let S=null;
+function defaultSetup(){return{gender:'male',name:'津田圭介',nameTouched:false,job:'エンジニア',income:550,exIncome:2,exPhoto:2,exStyle:1,exText:1};}
+let setup=defaultSetup();
+function exTotal(st){return st.exIncome+st.exPhoto+st.exStyle+st.exText;}
+function displayIncome(st){return st.income+st.exIncome*80;}
+function matchRate(st){
+  const base=8+displayIncome(st)/55+st.exPhoto*4.5+st.exStyle*2.5+st.exText*2+(st.job==='公務員'||st.job==='医療系'?4:0);
+  return clamp(Math.round(base),3,72);
+}
+function bareRisk(st){return clamp(Math.round(exTotal(st)*6.2),0,95);}
+function newGame(st){
+  S={phase:'hub',week:1,ap:5,wallet:30,mental:85,bare:bareRisk(st)*0.3,
+    me:{gender:st.gender,name:st.name||(st.gender==='male'?'津田圭介':'佐藤美咲'),job:st.job,income:st.income,
+      exIncome:st.exIncome,exPhoto:st.exPhoto,exStyle:st.exStyle,exText:st.exText,
+      clean:45,talk:45,style:45},
+    partners:[],deck:[],likes:5,superLikes:1,log:[],toast:null,
+    swipeCard:null,msgPartner:null,msgChoices:null,datePartner:null,dateStep:null,venue:null,
+    contacted:{},stats:{matches:0,dates:0,messages:0,confessions:0},over:null,seed:rngState};
+  log('婚活スタート。12週間で3回目デート→告白成功を目指そう。');
+  log('プロフィール表示年収 '+displayIncome(st)+'万円（実際 '+st.income+'万円）。盛りの分だけバレ度がついてくる。');
+  return S;
+}
+function log(t){if(S){S.log.push(t);if(S.log.length>40)S.log.shift();}}
+function gapScore(){
+  const m=S.me;
+  const photoGap=Math.max(0,m.exPhoto*14-(m.clean-45)*0.7-(m.style-45)*0.5);
+  const styleGap=Math.max(0,m.exStyle*12-(m.style-45)*0.8);
+  const incomeGap=Math.max(0,m.exIncome*11);
+  const textGap=Math.max(0,m.exText*9-(m.talk-45)*0.6);
+  return photoGap+styleGap+incomeGap+textGap;
+}
+function genPartner(){
+  const female=S.me.gender==='male';
+  const name=pick(female?F_NAMES:M_NAMES);
+  const age=ri(25,36);
+  const job=pick(JOBS);
+  const income=ri(32,95)*10;
+  const weights={};CRITERIA.forEach(c=>weights[c.id]=ri(1,3));
+  const top=CRITERIA.slice().sort((a,b)=>weights[b.id]-weights[a.id])[0];
+  const hobbies=[];while(hobbies.length<4){const h=pick(HOBBIES);if(!hobbies.includes(h))hobbies.push(h);}
+  return{id:Math.random().toString(36).slice(2,9),name,age,job,income,
+    incomeHint:'年収 '+(Math.floor(income/200)*200)+'万円台？',
+    face:pick(female?F_FACES:M_FACES),hobbies,weights,topId:top.id,
+    landmine:pick(LANDMINES),known:1,heat:0,like:0,guard:ri(28,48),dates:0,
+    status:'candidate',lastMsg:'',lastDateWeek:0,dist:ri(1,12),marriage:weights.marriage};
+}
+function ensureDeck(){while(S.deck.length<3)S.deck.push(genPartner());}
+function activePartners(){return S.partners.filter(p=>p.status==='active');}
+function spendAP(n){if(S.ap<n)return false;S.ap-=n;return true;}
+function checkOver(){
+  if(S.over)return true;
+  if(S.wallet<=0){S.over={win:false,title:'財布が尽きた…',reason:'婚活費用で貯金が底をついた。'};S.phase='end';return true;}
+  if(S.mental<=0){S.over={win:false,title:'メンタルが尽きた…',reason:'婚活疲れでアプリを消した。'};S.phase='end';return true;}
+  if(S.bare>=100){S.over={win:false,title:'盛りがバレて炎上…',reason:'プロフィールと実物の差が広まり、界隈で有名になってしまった。'};S.phase='end';return true;}
+  return false;
+}
+function score(){
+  if(!S)return 0;
+  let sc=0;
+  if(S.over&&S.over.win)sc+=1000;
+  sc+=Math.max(0,(13-S.week))*40+S.stats.dates*60+S.stats.matches*25;
+  sc+=Math.round(S.wallet*4+S.mental*2-Math.max(0,S.bare-30));
+  if(S.over&&S.over.win&&S.over.partner)sc+=S.over.partner.like*3;
+  return Math.max(0,sc);
+}
+function rank(sc){return sc>=1500?'S':sc>=1200?'A':sc>=900?'B':sc>=600?'C':'D';}
+
+/* ===== Actions ===== */
+function doImprove(id){
+  const it=IMPROVE.find(x=>x.id===id);if(!it||S.phase!=='hub')return false;
+  if(S.wallet<it.cost){toast('財布が足りない…');return false;}
+  if(!spendAP(1)){toast('行動ポイントが足りない。週を進めよう');return false;}
+  S.wallet-=it.cost;S.mental=clamp(S.mental+it.mental,0,100);
+  Object.keys(it.fx).forEach(k=>{S.me[k]=clamp(S.me[k]+it.fx[k],0,100);});
+  if(it.work){S.me.income+=30;S.wallet+=2;log('仕事を頑張った。実年収が'+S.me.income+'万円に近づいた。');}
+  else log(it.icon+' '+it.name+'。'+it.desc);
+  S.bare=clamp(S.bare-2,0,100);
+  checkOver();render();return true;
+}
+function startSwipe(){
+  if(S.phase!=='hub')return false;
+  if(activePartners().length>=4){toast('同時進行は4人まで。誰かと決着をつけよう');return false;}
+  if(!spendAP(1)){toast('行動ポイントが足りない');return false;}
+  ensureDeck();S.swipeCard=S.deck.shift();S.phase='swipe';render();return true;
+}
+function matchChance(p,superLike){
+  let c=matchRate(S.me)/100;
+  c+= (p.weights.income-2)*0.035*(S.me.exIncome>=2?1:-0.6);
+  c+= (p.weights.clean-2)*0.03*((S.me.clean-45)/25);
+  c+= (p.weights.talk-2)*0.025*((S.me.talk-45)/25);
+  c+= (p.weights.sincere-2)*0.03*(exTotal(S.me)<=4?1:-0.7);
+  if(superLike)c+=0.35;
+  return clamp(c,0.04,0.92);
+}
+function doSwipe(kind){
+  if(S.phase!=='swipe'||!S.swipeCard)return false;
+  const p=S.swipeCard;
+  if(kind==='pass'){log(p.name+'さんをスルーした。');nextCard();return true;}
+  if(kind==='like'&&S.likes<=0){toast('今週のいいねが尽きた');return false;}
+  if(kind==='super'&&S.superLikes<=0){toast('スーパーいいねは今週もうない');return false;}
+  if(kind==='like')S.likes--;else S.superLikes--;
+  if(chance(matchChance(p,kind==='super'))){
+    p.status='active';p.heat=ri(38,55)+(kind==='super'?10:0);p.like=ri(12,24);
+    p.lastMsg=pick(['マッチありがとうございます！','はじめまして☺️','プロフィール見て気になりました！','よろしくお願いします！']);
+    S.partners.push(p);S.stats.matches++;S.contacted[p.id]=S.week;
+    log('💘 '+p.name+'さんとマッチ！熱量'+p.heat+'。');
+    toast('💘 '+p.name+'さんとマッチした！');
+    S.swipeCard=null;S.phase='hub';
+    if(activePartners().length>=4)log('同時進行4人。返信配分が勝負になる。');
+  }else{
+    log(p.name+'さんからは反応なし…。メンタル-2');
+    S.mental=clamp(S.mental-2,0,100);nextCard();
+  }
+  checkOver();render();return true;
+}
+function nextCard(){
+  ensureDeck();
+  if(S.likes<=0&&S.superLikes<=0){S.swipeCard=null;S.phase='hub';toast('今週のいいね終了');}
+  else S.swipeCard=S.deck.shift();
+  render();
+}
+function endSwipe(){S.swipeCard=null;S.phase='hub';render();}
+
+const MSG_POOL=[
+ {id:'empathy',label:'相手の話に共感して質問を返す',fx:'安全・好印象',tag:'sincere',heat:9,like:5,guard:-3},
+ {id:'hobby',label:'共通の趣味で盛り上がる',fx:'会話が弾む',tag:'talk',heat:11,like:6,guard:-1},
+ {id:'sincere',label:'結婚観を正直に話す',fx:'誠実さアピール',tag:'marriage',heat:7,like:7,guard:-5},
+ {id:'furusato',label:'「ふるさと納税、今年いくらやりました？」',fx:'年収推定・警戒度↑',tag:'probe',heat:4,like:2,guard:7,risk:true},
+ {id:'brag',label:'仕事の武勇伝を盛って話す',fx:'刺されば大きい・バレ度↑',tag:'brag',heat:12,like:6,guard:4,risk:true},
+ {id:'clean',label:'休日の過ごし方を爽やかに語る',fx:'清潔感アピール',tag:'clean',heat:8,like:5,guard:-2}
+];
+function openMessage(pid){
+  const p=S.partners.find(x=>x.id===pid);
+  if(!p||p.status!=='active')return false;
+  S.msgPartner=p;
+  const pool=MSG_POOL.slice();
+  const choices=[];
+  while(choices.length<3){const c=pool.splice(Math.floor(rnd()*pool.length),1)[0];choices.push(c);}
+  if(!choices.some(c=>c.id==='furusato')&&chance(0.5))choices[2]=MSG_POOL.find(c=>c.id==='furusato');
+  S.msgChoices=choices;S.phase='message';render();return true;
+}
+function replyText(p,c){
+  const map={
+   empathy:'「へえ、それ面白いですね！もっと聞きたいです」',
+   hobby:'「え、私もそれ好きです！今度おすすめ教えてください」',
+   sincere:'「そういう考え方、素敵だと思います」',
+   furusato:'「上限まで使い切りました。返礼品はお肉です🍖」',
+   brag:'「すごいですね…！お仕事充実してるんですね」',
+   clean:'「休日も充実してそうですね☺️」'
+  };
+  return map[c.id]||'「そうなんですね！」';
+}
+function doReply(idx){
+  const p=S.msgPartner,c=S.msgChoices&&S.msgChoices[idx];
+  if(!p||!c||S.phase!=='message')return false;
+  if(!spendAP(1)){toast('行動ポイントが足りない');return false;}
+  let heat=c.heat*0.8,like=c.like*0.6,guard=c.guard;
+  if(c.tag&&p.weights[c.tag]){const w=p.weights[c.tag];heat+= (w-2)*4;like+=(w-2)*3;}
+  if(c.id==='brag'){S.bare=clamp(S.bare+4+S.me.exText*1.5,0,100);if(p.landmine.id==='incomeLie'){guard+=10;heat-=6;log('⚠️ '+p.name+'さんはお金の話にシビアだった。警戒度アップ。');}}
+  if(c.id==='furusato'){
+    p.incomeHint='年収 約'+p.income+'万円（ふるさと納税上限から推定）';p.known=Math.min(5,p.known+1);
+    log('🕵️ ふるさと納税の上限から逆算：'+p.name+'さんの年収は約'+p.income+'万円。');
+    if(p.landmine.id==='incomeLie'){guard+=8;log('⚠️ 探られてる感が出てしまった。');}
+  }
+  if(c.id==='sincere'&&p.landmine.id==='pushy'&&p.weights.marriage<=1){heat-=8;guard+=6;log('⚠️ 結婚の話が重かったみたいだ。');}
+  p.heat=clamp(p.heat+heat,0,100);p.like=clamp(p.like+like,0,100);p.guard=clamp(p.guard+guard,0,100);
+  p.lastMsg=replyText(p,c);S.contacted[p.id]=S.week;S.stats.messages++;
+  if(chance(0.45))p.known=Math.min(5,p.known+1);
+  log('💬 '+p.name+'さんに返信。熱量'+(heat>=0?'+':'')+heat+' → '+Math.round(p.heat));
+  S.phase='hub';S.msgPartner=null;S.msgChoices=null;
+  checkPartnerAlive(p);checkOver();render();return true;
+}
+function checkPartnerAlive(p){
+  if(p.status!=='active')return;
+  if(p.heat<=0){p.status='gone';S.mental=clamp(S.mental-7,0,100);log('❄️ '+p.name+'さんとは自然消滅した…。メンタル-7');toast('❄️ '+p.name+'さんと自然消滅…');}
+  else if(p.guard>=95){p.status='blocked';S.mental=clamp(S.mental-8,0,100);log('🚫 '+p.name+'さんにブロックされた。メンタル-8');toast('🚫 '+p.name+'さんにブロックされた');}
+}
+function inviteDate(pid){
+  const p=S.partners.find(x=>x.id===pid);
+  if(!p||p.status!=='active')return false;
+  if(p.heat<50){toast('熱量50以上でデートに誘える（今 '+Math.round(p.heat)+'）');return false;}
+  if(p.lastDateWeek===S.week){toast('今週はもうデートした。来週また誘おう');return false;}
+  if(S.ap<2){toast('デートには行動ポイント2必要');return false;}
+  S.datePartner=p;S.dateStep='venue';S.phase='date';render();return true;
+}
+function chooseVenue(vid){
+  const v=VENUES.find(x=>x.id===vid),p=S.datePartner;
+  if(!v||!p||S.dateStep!=='venue')return false;
+  if(S.wallet<v.cost){toast('財布が足りない…');return false;}
+  if(!spendAP(2)){toast('行動ポイントが足りない');return false;}
+  S.wallet-=v.cost;S.venue=v;S.dateStep='talk';S.stats.dates++;
+  log('🍽️ '+p.name+'さんと'+(p.dates+1)+'回目のデート（'+v.name+'）。');
+  render();return true;
+}
+const TALK_POOL=[
+ {id:'listen',label:'聞き役に徹して相手を深掘りする',fx:'誠実さ',tag:'sincere',like:8,guard:-5},
+ {id:'fun',label:'笑いを取りに行く',fx:'会話力勝負',tag:'talk',like:9,guard:-1},
+ {id:'future',label:'将来の話を具体的にする',fx:'結婚真剣度',tag:'marriage',like:8,guard:-3},
+ {id:'pay',label:'スマートに全額おごる',fx:'財布-0.8万・好印象',tag:'pay',like:9,guard:-4,cost:0.8},
+ {id:'brag',label:'年収・仕事を盛ってアピール',fx:'刺されば大・バレ度↑↑',tag:'brag',like:10,guard:5,risk:true},
+ {id:'honest',label:'プロフィールの盛りを少し白状する',fx:'バレ度↓・誠実さ↑',tag:'honest',like:5,guard:-8}
+];
+function doTalk(idx){
+  const p=S.datePartner;
+  if(!p||S.dateStep!=='talk')return false;
+  const c=TALK_POOL[idx];if(!c)return false;
+  if(c.cost){if(S.wallet<c.cost){toast('財布が足りない…');return false;}S.wallet-=c.cost;}
+  let like=c.like*0.62+S.venue.like*0.35,guard=c.guard;
+  if(c.tag&&p.weights[c.tag])like+=(p.weights[c.tag]-2)*4;
+  if(c.id==='fun')like+=(S.me.talk-45)*0.12;
+  if(c.id==='pay'&&p.landmine.id==='stingy')like+=7;
+  if(c.id==='brag'){
+    S.bare=clamp(S.bare+5+S.me.exIncome*1.5,0,100);
+    if(p.landmine.id==='incomeLie'){guard+=16;like-=8;log('⚠️ 年収アピールが地雷だった。警戒度が跳ね上がった。');}
+  }
+  if(c.id==='honest'){S.bare=clamp(S.bare-13,0,100);if(p.landmine.id==='photo'||p.landmine.id==='incomeLie')like+=6;log('🎭 盛りを白状した。意外と笑って許してくれた。バレ度-13');}
+  if(c.id==='future'&&p.landmine.id==='pushy'&&p.weights.marriage<=1){like-=9;guard+=9;log('⚠️ 将来の話が圧になった。');}
+  /* バレ判定 */
+  const gap=gapScore();
+  let bareUp=gap*0.10+(p.landmine.id==='photo'?S.me.exPhoto*3:0)+(p.landmine.id==='incomeLie'?S.me.exIncome*2.4:0);
+  bareUp=Math.max(0,bareUp-(p.dates*3));
+  S.bare=clamp(S.bare+bareUp,0,100);
+  if(bareUp>=14){guard+=10;like-=6;log('🎭 実物との差に気づかれかけた…。バレ度+'+Math.round(bareUp));}
+  else if(bareUp>=7)log('🎭 少し違和感を持たれたかも。バレ度+'+Math.round(bareUp));
+  else log('✨ 盛りと実物の差は、ほぼ埋まっていた。');
+  p.like=clamp(p.like+like,0,100);p.guard=clamp(p.guard+guard,0,100);
+  p.heat=clamp(p.heat+14,0,100);p.dates++;p.lastDateWeek=S.week;p.known=Math.min(5,p.known+1);
+  S.contacted[p.id]=S.week;
+  log('💗 '+p.name+'さん 好感度'+Math.round(p.like)+' / 警戒度'+Math.round(p.guard)+' / バレ度'+Math.round(S.bare));
+  S.venue=null;
+  if(S.bare>=100||p.guard>=95){checkPartnerAlive(p);S.datePartner=null;S.dateStep=null;S.phase='hub';checkOver();render();return true;}
+  if(p.dates>=3){S.dateStep='confess';}
+  else{S.datePartner=null;S.dateStep=null;S.phase='hub';toast('💗 デート'+p.dates+'回目終了。好感度 '+Math.round(p.like));}
+  checkOver();render();return true;
+}
+function confessRate(p){
+  let r=-4+p.like*0.8-p.guard*0.48-S.bare*0.36+(p.weights.marriage-2)*6+(p.dates-3)*6;
+  return clamp(Math.round(r),3,94);
+}
+function doConfess(){
+  const p=S.datePartner;if(!p||S.dateStep!=='confess')return false;
+  S.stats.confessions++;
+  const rate=confessRate(p);
+  if(chance(rate/100)){
+    S.over={win:true,title:'告白成功！💘',reason:p.name+'さんと付き合うことになった。盛りから始まった恋が、本物になった。',partner:p,rate};
+    S.phase='end';
+  }else{
+    p.status='gone';S.mental=clamp(S.mental-14,0,100);
+    log('💔 '+p.name+'さんに告白して振られた…（成功率'+rate+'%）。メンタル-14');
+    toast('💔 振られた…。でも婚活は続く');
+    S.datePartner=null;S.dateStep=null;S.phase='hub';
+  }
+  checkOver();render();return true;
+}
+function oneMoreDate(){
+  const p=S.datePartner;if(!p||S.dateStep!=='confess')return false;
+  if(p.dates>=5){toast('これ以上引っ張ると冷める。告白しよう');return false;}
+  if(S.ap<2){toast('もう1回デートには行動ポイント2必要。今週は告白か、週を進めてから誘い直そう');return false;}
+  S.dateStep='venue';log(p.name+'さんともう1回デートすることにした。他の相手は冷めていく…');
+  activePartners().forEach(q=>{if(q!==p)q.heat=clamp(q.heat-12,0,100);});
+  render();return true;
+}
+function cutPartner(pid){
+  const p=S.partners.find(x=>x.id===pid);if(!p)return false;
+  p.status='cut';log(p.name+'さんとはここで終了にした。集中も戦略。');render();return true;
+}
+function endWeek(){
+  if(S.phase!=='hub')return false;
+  /* decay neglected */
+  activePartners().forEach(p=>{
+    if(S.contacted[p.id]!==S.week){
+      let decay=16+(p.landmine.id==='slowReply'?9:0);
+      p.heat=clamp(p.heat-decay,0,100);
+      log('❄️ '+p.name+'さんを放置した。熱量-'+decay+' → '+Math.round(p.heat));
+      checkPartnerAlive(p);
+    }
+  });
+  /* salary / living cost */
+  const salary=Math.round(S.me.income/12*0.32*10)/10;
+  S.wallet=Math.round((S.wallet+salary-3.2)*10)/10;
+  log('💴 給料+'+salary.toFixed(1)+'万円、生活費-3.2万円。財布 '+S.wallet.toFixed(1)+'万円');
+  if(chance(0.55)){const ev=pick(EVENTS);ev.fx(S);log('🎲 '+ev.t+'：'+ev.d);}
+  S.mental=clamp(S.mental,0,100);S.bare=clamp(S.bare,0,100);
+  S.week++;S.ap=5;S.likes=5;S.superLikes=1;
+  if(S.week>12){
+    if(!S.over){S.over={win:false,title:'12週間が終わった',reason:'告白成功には届かなかった。でも、盛りを本物にする過程で自分は変わったはず。'};S.phase='end';}
+  }else log('📅 '+S.week+'週目スタート。残り'+(13-S.week)+'週間。');
+  checkOver();render();return true;
+}
+function toast(t){if(S)S.toast=t;}
+
+/* ===== Render ===== */
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function stars(w,known){return known?'★★★'.slice(0,w)+'☆☆☆'.slice(0,3-w):'★★？';}
+function heatClass(h){return h>=65?'hot':h>=38?'warm':'cold';}
+function topBar(step){
+  return '<div class="top"><div class="logo">盛って、バレて、<span>惚れられて</span>💘</div><div class="step">'+step+'</div></div>';
+}
+function hudHTML(){
+  const ap='●'.repeat(S.ap)+'<span class="used">'+'●'.repeat(5-S.ap)+'</span>';
+  return '<div class="hud"><div class="r1"><span class="wk">'+S.week+'週目 / 12週</span>'+
+   '<span>行動 <span class="apdots">'+ap+'</span></span><span>♥いいね '+S.likes+' ★'+S.superLikes+'</span></div>'+
+   '<div class="bars">'+
+   '<div class="bar">👛 財布 '+S.wallet.toFixed(1)+'万<div class="mt"><div class="mf" style="width:'+clamp(S.wallet/40*100,0,100)+'%;background:#2ecc71"></div></div></div>'+
+   '<div class="bar">🧠 メンタル '+Math.round(S.mental)+'<div class="mt"><div class="mf" style="width:'+S.mental+'%;background:#5b8def"></div></div></div>'+
+   '<div class="bar">🎭 バレ度 '+Math.round(S.bare)+'<div class="mt"><div class="mf" style="width:'+S.bare+'%;background:#e67e22"></div></div></div>'+
+   '</div></div>';
+}
+function logHTML(){
+  return '<div class="log">'+S.log.slice(-4).map(esc).join('<br>')+'</div>';
+}
+function renderSetup(){
+  const st=setup;
+  const slider=(key,label,val,note)=>'<div class="slider"><div class="row"><span>'+label+'</span><span class="val">'+val+'</span></div>'+
+    '<input type="range" min="0" max="5" step="1" value="'+st[key]+'" oninput="setEx(\''+key+'\',this.value)">'+
+    (note?'<div class="note">'+note+'</div>':'')+'</div>';
+  return topBar('STEP 1 / プロフィール作成')+'<div class="scroll">'+
+  '<h1>どこまで盛る？<br>それが最初の勝負。</h1>'+
+  '<div class="sub">12週間で3回目デート→告白成功を目指す婚活攻略ゲーム。盛ればマッチする。でも会った瞬間、差が「バレ度」になる。</div>'+
+  '<div class="card"><div class="label">主人公</div>'+
+  '<div class="seg"><button class="'+(st.gender==='male'?'sel':'')+'" onclick="setGender(\'male\')">♂ 男性</button>'+
+  '<button class="'+(st.gender==='female'?'sel':'')+'" onclick="setGender(\'female\')">♀ 女性</button></div>'+
+  '<div class="label" style="margin-top:13px">本名（初期値・変更可）</div>'+
+  '<input type="text" id="nameInput" value="'+esc(st.name)+'" maxlength="12" oninput="setup.name=this.value;setup.nameTouched=true">'+
+  '<div class="label" style="margin-top:13px">職業</div><div class="chips">'+
+  JOBS.map(j=>'<button class="'+(st.job===j?'sel':'')+'" onclick="setup.job=\''+j+'\';render()">'+j+'</button>').join('')+'</div>'+
+  '<div class="slider"><div class="row"><span>💼 実際の年収</span><span class="val">'+st.income+'万円</span></div>'+
+  '<input type="range" min="300" max="900" step="50" value="'+st.income+'" oninput="setup.income=+this.value;render()"></div>'+
+  slider('exIncome','💰 年収の盛り','表示 '+displayIncome(st)+'万円','ふるさと納税の話をされると、逆算される危険あり')+
+  slider('exPhoto','📸 写真の加工','レベル '+st.exPhoto+' / 5','肌補正＋顎ライン。実物との差は自分磨きで埋められる')+
+  slider('exStyle','📏 身長・スタイルの盛り','+'+st.exStyle+'段階','会った瞬間に一番バレやすい')+
+  slider('exText','✍️ プロフィール文の盛り','レベル '+st.exText+' / 5','「休日は海外旅行」みたいなやつ')+
+  '</div>'+
+  '<div class="vs"><div class="box good"><div class="t">マッチ率</div><div class="n">'+matchRate(st)+'%</div><div class="d">盛るほど上がる</div></div>'+
+  '<div class="box bad"><div class="t">初対面バレ度</div><div class="n">'+bareRisk(st)+'</div><div class="d">100で即終了</div></div></div>'+
+  '<button class="btn" onclick="startGame()">このプロフィールで始める<small>自分磨きで「本物」を盛りに近づけよう</small></button>'+
+  '</div>';
+}
+function partnerCard(p,clickable){
+  const badge=p.dates>=3?'<div class="badge" style="background:#ff3355">💘 告白圏内</div>'
+    :p.heat>=65?'<div class="badge" style="background:#ff8c42">🔥 デート誘える</div>'
+    :p.heat<30?'<div class="badge" style="background:#5b8def">❄️ 冷めかけ</div>':'';
+  const inner=badge+'<div class="avatar" style="background:#ffe3ea">'+p.face+'</div>'+
+   '<div class="pmain"><div class="prow"><div class="pnm">'+esc(p.name)+'（'+p.age+'）・'+p.job+'</div><div class="ptime">デート'+p.dates+'回</div></div>'+
+   '<div class="pmsg">'+esc(p.lastMsg||'')+'</div>'+
+   '<div class="meter '+heatClass(p.heat)+'"><span>熱量</span><div class="mt"><div class="mf" style="width:'+p.heat+'%"></div></div><span>'+Math.round(p.heat)+'</span></div>'+
+   '<div class="meter" style="color:#ff4d6d;margin-top:3px"><span>好感</span><div class="mt"><div class="mf" style="width:'+p.like+'%;background:#ff4d6d"></div></div><span>'+Math.round(p.like)+'</span></div>'+
+   '</div>';
+  return clickable?'<button class="person" onclick="openMessage(\''+p.id+'\')">'+inner+'</button>'
+    :'<div class="person">'+inner+'</div>';
+}
+function renderHub(){
+  const act=activePartners();
+  let h=topBar('同時進行 '+act.length+'人')+hudHTML()+'<div class="scroll">'+logHTML();
+  h+='<div class="label" style="padding:0 18px">今週の行動（行動ポイント '+S.ap+'）</div><div class="menu">'+
+   '<button onclick="startSwipe()" '+(S.ap<1||act.length>=4?'disabled':'')+'><div class="ic">💘</div><div class="mt2">スワイプ</div><div class="md">新しい相手を探す。いいね残り'+S.likes+'</div><div class="cost">行動 -1</div></button>'+
+   '<button onclick="S.phase=\'improve\';render()" '+(S.ap<1?'disabled':'')+'><div class="ic">✨</div><div class="mt2">自分磨き</div><div class="md">盛りと実物の差を埋める</div><div class="cost">行動 -1</div></button>'+
+   '</div>';
+  h+='<div class="label" style="padding:0 18px">同時進行中の相手（タップでメッセージ）</div>';
+  if(!act.length)h+='<div class="empty">まだマッチした相手がいない。<br>スワイプで探しに行こう。</div>';
+  act.forEach(p=>{
+    h+=partnerCard(p,true);
+    h+='<div style="display:flex;gap:8px;margin:-3px 14px 10px">'+
+      '<button class="btn-sub" style="flex:1;margin:0;padding:10px" onclick="inviteDate(\''+p.id+'\')" '+(p.heat<50||S.ap<2?'disabled':'')+'>🍽️ デートに誘う（行動-2）</button>'+
+      '<button class="btn-sub" style="flex:none;width:auto;margin:0;padding:10px 14px" onclick="cutPartner(\''+p.id+'\')">切る</button></div>';
+  });
+  h+='<button class="btn" onclick="endWeek()">週を進める<small>放置した相手は冷める。給料と生活費も精算</small></button>';
+  h+='<div class="note" style="text-align:center;padding:10px 20px 0">清潔感 '+Math.round(S.me.clean)+' / 会話力 '+Math.round(S.me.talk)+' / スタイル '+Math.round(S.me.style)+' / 実年収 '+S.me.income+'万円（表示 '+displayIncome(S.me)+'万円）</div>';
+  return h+'</div>';
+}
+function renderImprove(){
+  let h=topBar('自分磨き')+hudHTML()+'<div class="scroll">'+logHTML();
+  h+='<h1 style="font-size:20px">嘘を、本当にしにいく。</h1><div class="sub">自分磨きで盛りとの差が埋まると、デートでのバレ度上昇が減る。</div>';
+  h+='<div class="menu" style="grid-template-columns:1fr 1fr">';
+  IMPROVE.forEach(it=>{
+    h+='<button onclick="doImprove(\''+it.id+'\')" '+(S.ap<1||S.wallet<it.cost?'disabled':'')+'><div class="ic">'+it.icon+'</div><div class="mt2">'+it.name+'</div><div class="md">'+it.desc+'</div><div class="cost">行動-1'+(it.cost?' / 財布-'+it.cost+'万':'')+'</div></button>';
+  });
+  h+='</div><button class="btn-sub" onclick="S.phase=\'hub\';render()">戻る</button></div>';
+  return h;
+}
+function hintRows(p){
+  const sorted=CRITERIA.slice().sort((a,b)=>p.weights[b.id]-p.weights[a.id]);
+  let h='<div class="hint"><div class="t">🕵️ 相手の採点基準（推測）</div>';
+  sorted.slice(0,3).forEach((c,i)=>{
+    const known=p.known>i+1||i===0;
+    h+='<div class="row"><span>重視：'+c.name+'</span><span class="'+(known?'':'q')+'">'+stars(p.weights[c.id],known)+'</span></div>';
+  });
+  h+='<div class="row"><span>地雷：'+(p.known>=4?p.landmine.name:p.landmine.hint)+'</span><span class="q">'+(p.known>=4?'判明':'？')+'</span></div>';
+  h+='<div class="row"><span>'+esc(p.incomeHint)+'</span><span class="q">💰</span></div></div>';
+  return h;
+}
+function renderSwipe(){
+  const p=S.swipeCard;
+  if(!p)return renderHub();
+  return topBar('いいね 残り '+S.likes+' ・ ★ '+S.superLikes)+hudHTML()+'<div class="scroll">'+
+  '<div class="profile"><div class="photo"><div class="tag">✨ 最近アクティブ</div><div class="dist">📍 '+p.dist+'km先</div><div class="face">'+p.face+'</div></div>'+
+  '<div class="pinfo"><div class="pname">'+esc(p.name)+'<span>'+p.age+'歳 ・ '+p.job+'</span></div>'+
+  '<div class="pjob">「'+pickProfile(p)+'」</div><div class="ptags">'+p.hobbies.map(x=>'<div>'+x+'</div>').join('')+'</div></div></div>'+
+  hintRows(p)+
+  '<div class="swipebtns"><button class="sb no" onclick="doSwipe(\'pass\')">✕</button>'+
+  '<button class="sb super" onclick="doSwipe(\'super\')" '+(S.superLikes<=0?'disabled':'')+'>★</button>'+
+  '<button class="sb like" onclick="doSwipe(\'like\')" '+(S.likes<=0?'disabled':'')+'>♥</button></div>'+
+  '<div class="swipe-note">マッチ率は自分のプロフィールと相手の採点基準の相性で変わる。<br>同時進行は最大4人。</div>'+
+  '<button class="btn-sub" onclick="endSwipe()">スワイプを終える</button></div>';
+}
+function pickProfile(p){
+  const arr=['休日はカフェ巡り。結婚は2年以内にしたいです','仕事もプライベートも大事にしたい派です','誠実な人と、穏やかに暮らしたい','趣味が合う人だと嬉しいです','将来のことを真剣に考えています','まずは楽しく話せる関係から'];
+  return arr[(p.name.charCodeAt(0)+p.age)%arr.length];
+}
+function renderMessage(){
+  const p=S.msgPartner;if(!p)return renderHub();
+  let h=topBar('メッセージ')+hudHTML()+'<div class="scroll">';
+  h+=partnerCard(p,false)+hintRows(p);
+  h+='<div class="chat" style="margin-top:12px"><div class="bubble them">'+esc(p.lastMsg||'はじめまして！')+'</div></div>';
+  h+='<div class="choices"><div class="t">💬 '+esc(p.name)+'さんへの返信を選ぶ（行動ポイント -1）</div>';
+  S.msgChoices.forEach((c,i)=>{
+    h+='<button class="choice" onclick="doReply('+i+')"><span>'+esc(c.label)+'</span><span class="fx '+(c.risk?'risk':'')+'">'+c.fx+'</span></button>';
+  });
+  h+='</div><button class="btn-sub" onclick="S.phase=\'hub\';render()">返信せずに戻る</button></div>';
+  return h;
+}
+function metersHTML(p){
+  const row=(ic,v,color,unit)=>'<div class="mrow"><span class="ic">'+ic+'</span><div class="mt"><div class="mf" style="width:'+clamp(v,0,100)+'%;background:'+color+'"></div></div><span class="mv">'+Math.round(v)+(unit||'')+'</span></div>';
+  return '<div class="meters">'+row('💗 好感度',p.like,'#ff4d6d')+row('🛡️ 警戒度',p.guard,'#5b8def')+
+   row('🎭 バレ度',S.bare,'#e67e22')+row('👛 財布',S.wallet/40*100,'#1d9d57')+
+   '<div class="zone">財布 '+S.wallet.toFixed(1)+'万円。好感度が高いだけでは勝てない。警戒度とバレ度が低いほど告白は通りやすい。</div></div>';
+}
+function renderDate(){
+  const p=S.datePartner;if(!p)return renderHub();
+  let h=topBar('デート '+(p.dates+1)+'回目')+hudHTML()+'<div class="scroll">';
+  if(S.dateStep==='venue'){
+    h+='<div class="scene"><div class="moon">🌙</div><div class="st">'+(p.dates+1)+'回目のデート</div>'+
+     '<div class="sh">'+esc(p.name)+'さんと、どこへ行く？</div><div class="sd">場所と予算で好感度の伸びが変わる。ケチが地雷の相手もいる。</div></div>';
+    h+=metersHTML(p);
+    h+='<div class="choices" style="margin-top:12px"><div class="t">🍽️ デートプランを選ぶ（行動ポイント -2）</div>';
+    VENUES.forEach(v=>{
+      h+='<button class="choice" onclick="chooseVenue(\''+v.id+'\')" '+(S.wallet<v.cost?'disabled':'')+'><span>'+v.icon+' '+v.name+'<br><small style="color:#8a737b">'+v.desc+'</small></span><span class="fx '+(v.cost>=2?'risk':'')+'">財布-'+v.cost+'万</span></button>';
+    });
+    h+='</div><button class="btn-sub" onclick="S.phase=\'hub\';S.datePartner=null;render()">やめておく</button>';
+  }else if(S.dateStep==='talk'){
+    h+='<div class="scene"><div class="moon">✨</div><div class="st">'+S.venue.icon+' '+S.venue.name+'</div>'+
+     '<div class="sh">「今日はありがとう。<br>すごく楽しいです」</div><div class="sd">'+esc(p.name)+'さんの笑顔。ここでのトーク選択が勝負を分ける。</div></div>';
+    h+=metersHTML(p);
+    h+='<div class="choices" style="margin-top:12px"><div class="t">💬 どう攻める？</div>';
+    TALK_POOL.forEach((c,i)=>{
+      h+='<button class="choice" onclick="doTalk('+i+')"><span>'+esc(c.label)+'</span><span class="fx '+(c.risk?'risk':'')+'">'+c.fx+'</span></button>';
+    });
+    h+='</div>';
+  }else if(S.dateStep==='confess'){
+    const rate=confessRate(p);
+    h+='<div class="scene"><div class="moon">🌙</div><div class="st">'+p.dates+'回目のデート終了</div>'+
+     '<div class="sh">「今日、楽しかった。<br>また会える？」</div><div class="sd">'+esc(p.name)+'さんが少し照れながら聞いてきた。告白するなら、今が勝負どころ。</div></div>';
+    h+=metersHTML(p);
+    h+='<div class="final"><button class="wait" onclick="oneMoreDate()">もう1回デート<small>他の相手が冷める</small></button>'+
+     '<button class="go" onclick="doConfess()">💘 告白する<small>成功すればクリア</small></button></div>'+
+     '<div class="odds">告白成功率（推定） <b>'+rate+'%</b>　失敗すると、'+esc(p.name)+'さんとは終了</div>';
+  }
+  return h+'</div>';
+}
+function renderEnd(){
+  const o=S.over,sc=score();
+  let h=topBar('結果')+'<div class="scroll">';
+  h+='<div class="bigemoji">'+(o.win?'💘':'💔')+'</div><h1 style="text-align:center">'+esc(o.title)+'</h1>'+
+   '<div class="sub" style="text-align:center">'+esc(o.reason)+'</div>';
+  if(o.win&&o.partner){
+    const p=o.partner;
+    h+='<div class="card" style="text-align:center"><div style="font-size:54px">'+p.face+'</div>'+
+     '<div style="font-size:19px;font-weight:900">'+esc(p.name)+'（'+p.age+'）・'+p.job+'</div>'+
+     '<div class="note">年収 約'+p.income+'万円 / デート'+p.dates+'回 / 好感度'+Math.round(p.like)+'</div>'+
+     '<div class="note">重視していたのは「'+CRITERIA.find(c=>c.id===p.topId).name+'」、地雷は「'+p.landmine.name+'」だった。</div></div>';
+  }
+  h+='<div class="score"><div class="r">スコア</div><div class="n">'+sc+'</div><div class="r">ランク '+rank(sc)+'</div>'+
+   '<div class="note">'+S.week+'週目 / マッチ'+S.stats.matches+'人 / デート'+S.stats.dates+'回 / メッセージ'+S.stats.messages+'通<br>'+
+   '財布 '+S.wallet.toFixed(1)+'万円 / メンタル '+Math.round(S.mental)+' / バレ度 '+Math.round(S.bare)+'</div></div>';
+  h+=logHTML();
+  h+='<button class="btn" onclick="resetAll()">もう一度婚活する<small>プロフィールの盛り方から変えられる</small></button></div>';
+  return h;
+}
+function render(){
+  if(typeof document==='undefined')return;
+  const app=document.getElementById('app');if(!app)return;
+  let h;
+  if(!S)h=renderSetup();
+  else if(S.phase==='hub')h=renderHub();
+  else if(S.phase==='improve')h=renderImprove();
+  else if(S.phase==='swipe')h=renderSwipe();
+  else if(S.phase==='message')h=renderMessage();
+  else if(S.phase==='date')h=renderDate();
+  else if(S.phase==='end')h=renderEnd();
+  else h=renderHub();
+  if(S&&S.toast)h+='<div class="toast">'+esc(S.toast)+'</div>';
+  app.innerHTML=h;
+  if(S&&S.toast){const t=S.toast;setTimeout(()=>{if(S&&S.toast===t){S.toast=null;render();}},2600);}
+  const logEl=app.querySelector('.log');if(logEl)logEl.scrollTop=logEl.scrollHeight;
+}
+function setGender(g){
+  setup.gender=g;
+  if(!setup.nameTouched)setup.name=(g==='male'?'津田圭介':'佐藤美咲');
+  render();
+}
+function setEx(key,v){setup[key]=+v;render();}
+function startGame(){
+  const ni=document.getElementById('nameInput');
+  if(ni)setup.name=ni.value.trim()||setup.name;
+  newGame(setup);render();
+}
+function resetAll(){S=null;setup=defaultSetup();render();}
+
+/* ===== Simulation (random reasonable policy) ===== */
+function simOne(seed){
+  rngState=seed||1;
+  const st=defaultSetup();
+  st.gender=chance(0.5)?'male':'female';
+  st.name=st.gender==='male'?'津田圭介':'佐藤美咲';
+  st.job=pick(JOBS);st.income=ri(8,16)*50;
+  st.exIncome=ri(0,4);st.exPhoto=ri(0,4);st.exStyle=ri(0,3);st.exText=ri(0,3);
+  newGame(st);
+  let guard=0;
+  while(!S.over&&guard++<600){
+    if(S.phase==='date'){
+      if(S.dateStep==='venue'){
+        const opts=VENUES.filter(v=>S.wallet>=v.cost);
+        if(!opts.length||S.ap<2){S.phase='hub';S.datePartner=null;S.dateStep=null;continue;}
+        chooseVenue(pick(opts).id);
+      }else if(S.dateStep==='talk'){
+        doTalk(ri(0,TALK_POOL.length-1));
+      }else if(S.dateStep==='confess'){
+        const p=S.datePartner;
+        if(confessRate(p)>=45||p.dates>=5||S.ap<2)doConfess();else if(!oneMoreDate())doConfess();
+      }else{S.phase='hub';}
+      continue;
+    }
+    if(S.phase==='swipe'){doSwipe(chance(0.72)?'like':(S.superLikes>0&&chance(0.3)?'super':'pass'));continue;}
+    if(S.phase==='message'){doReply(ri(0,2));continue;}
+    if(S.phase==='improve'){S.phase='hub';continue;}
+    /* hub policy */
+    const act=activePartners().slice().sort((a,b)=>b.like-a.like);
+    const dateReady=act.find(p=>p.heat>=50);
+    if(S.ap<=0){endWeek();continue;}
+    if(dateReady&&S.ap>=2&&chance(0.82)){inviteDate(dateReady.id);continue;}
+    if(act.length<3&&chance(0.62)){if(!startSwipe()){endWeek();}continue;}
+    if(act.length&&chance(0.72)){
+      const p=act.slice().sort((a,b)=>(S.contacted[a.id]===S.week)-(S.contacted[b.id]===S.week)||b.heat-a.heat)[0];
+      openMessage(p.id);continue;
+    }
+    if(chance(0.55)){doImprove(pick(IMPROVE).id);continue;}
+    if(act.length<4){if(!startSwipe())endWeek();continue;}
+    endWeek();
+  }
+  return{win:!!(S.over&&S.over.win),week:S.week,score:score(),reason:S.over?S.over.title:'stall',guard};
+}
+function simulate(n,baseSeed){
+  let wins=0,stalls=0,scoreSum=0;const reasons={};
+  for(let i=0;i<n;i++){
+    const r=simOne((baseSeed||1000)+i*7919);
+    if(r.win)wins++;if(r.reason==='stall')stalls++;
+    scoreSum+=r.score;reasons[r.reason]=(reasons[r.reason]||0)+1;
+  }
+  return{n,wins,winRate:wins/n,stalls,avgScore:Math.round(scoreSum/n),reasons};
+}
+/* ===== Demo states for screenshots ===== */
+function demoState(kind){
+  rngState=424242;
+  setup=defaultSetup();setup.exIncome=3;setup.exPhoto=3;setup.exStyle=2;setup.exText=2;
+  if(kind==='setup'){S=null;render();return;}
+  newGame(setup);
+  ensureDeck();
+  const mk=(name,age,job,face,heat,like,dates,msg)=>{
+    const p=genPartner();p.name=name;p.age=age;p.job=job;p.face=face;p.status='active';
+    p.heat=heat;p.like=like;p.dates=dates;p.lastMsg=msg;p.known=3;S.partners.push(p);S.contacted[p.id]=S.week;return p;
+  };
+  const p1=mk('みさき',29,'看護師','👩🏻',84,72,2,'土曜のお店、予約してくれたんですか？楽しみです☺️');
+  mk('あやか',31,'会社員','👩🏽',57,48,0,'ふるさと納税、今年いくらくらいやりました？');
+  mk('ゆい',27,'クリエイター','👱‍♀️',23,30,0,'へー、そうなんですね');
+  S.week=6;S.ap=3;S.wallet=18.4;S.mental=66;S.bare=41;S.likes=3;
+  log('💘 みさきさんとマッチ！熱量84。');
+  log('🎭 実物との差に気づかれかけた…。バレ度+9');
+  if(kind==='hub'){S.phase='hub';}
+  else if(kind==='swipe'){S.swipeCard=genPartner();S.swipeCard.name='さくら';S.swipeCard.age=28;S.swipeCard.job='教師';S.swipeCard.face='👩🏻‍🦰';S.phase='swipe';}
+  else if(kind==='message'){openMessage(S.partners[1].id);return;}
+  else if(kind==='improve'){S.phase='improve';}
+  else if(kind==='date'){p1.dates=2;S.datePartner=p1;S.dateStep='venue';S.phase='date';}
+  else if(kind==='confess'){p1.dates=3;p1.like=78;p1.guard=24;S.datePartner=p1;S.dateStep='confess';S.phase='date';}
+  else if(kind==='end'){p1.dates=3;p1.like=82;S.over={win:true,title:'告白成功！💘',reason:'みさきさんと付き合うことになった。盛りから始まった恋が、本物になった。',partner:p1};S.phase='end';S.stats={matches:6,dates:7,messages:21,confessions:1};}
+  render();
+}
+if(typeof document!=='undefined'){
+  const q=new URLSearchParams(location.search);
+  if(q.get('demo'))demoState(q.get('demo'));
+  else render();
+}
+if(typeof window!=='undefined'){
+  window.__game={state:()=>S,setup:()=>setup,newGame,simOne,simulate,demoState,
+    matchRate,bareRisk,displayIncome,gapScore,confessRate,genPartner,
+    doImprove,startSwipe,doSwipe,openMessage,doReply,inviteDate,chooseVenue,doTalk,
+    doConfess,oneMoreDate,endWeek,score,setSeed:n=>{rngState=n||1;}};
+}
+</script>
+</body></html>
