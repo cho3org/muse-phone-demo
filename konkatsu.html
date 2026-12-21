@@ -7,9 +7,9 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--pink:#e91e63;--pink2:#f06292;--ink:#4a2b3a;--sub:#9a7285;--bg:#fff5f8;--line:#f6d7e2;--green:#22c55e}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+html,body{margin:0;padding:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
 #app{max-width:430px;margin:0 auto;min-height:100dvh;padding:12px 16px calc(86px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-#app.notab{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+#app.notab{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
 .logo{font-weight:800;color:var(--pink);font-size:11px;white-space:nowrap}
 .pills{display:flex;gap:5px}
@@ -51,7 +51,7 @@ input[type=range]{width:100%;accent-color:var(--pink);height:30px}
 .fchip{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
 .fchip.on{background:var(--pink);border-color:var(--pink);color:#fff}
 .banner{background:linear-gradient(135deg,#fff0f5,#ffe4ee);border:1px solid var(--line);border-radius:15px;padding:10px 14px;font-size:13px;font-weight:800;margin-bottom:10px;line-height:1.55}
-.photo{height:166px;border-radius:22px;background:linear-gradient(160deg,#f8bbd0,#f48fb1 55%,#ec407a);position:relative;overflow:hidden;margin-bottom:11px;flex:none;cursor:pointer}
+.photo{height:140px;border-radius:22px;background:linear-gradient(160deg,#f8bbd0,#f48fb1 55%,#ec407a);position:relative;overflow:hidden;margin-bottom:11px;flex:none;cursor:pointer}
 .photo .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:70px}
 .photo.detail{height:148px;margin-bottom:8px}.photo.detail .face{font-size:62px}
 .photo .dots{position:absolute;top:12px;left:0;right:0;display:flex;gap:5px;justify-content:center}
@@ -75,8 +75,7 @@ input[type=range]{width:100%;accent-color:var(--pink);height:30px}
 .pref{background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 11px}
 .pref .k{font-size:11px;color:var(--sub);font-weight:800}
 .pref .v{font-size:13.5px;font-weight:800;margin-top:2px;line-height:1.35}
-.pref.warn{border-color:#f5c6a5;background:#fff8f1}
-.swipebtns{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:2px;position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:5;padding:10px 0 4px;background:linear-gradient(transparent,var(--bg) 45%)}
+.swipebtns{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:2px;position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:5;padding:8px 0 2px;background:linear-gradient(transparent,var(--bg) 45%)}
 .roundbtn{width:68px;height:68px;border-radius:50%;border:none;font-size:29px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center}
 .roundbtn.no{background:#fff;border:1.5px solid var(--line);color:#b08a9c;box-shadow:0 4px 14px rgba(0,0,0,.06)}
 .roundbtn.yes{background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;box-shadow:0 8px 20px rgba(233,30,99,.4);width:78px;height:78px;font-size:34px}
@@ -89,7 +88,7 @@ input[type=range]{width:100%;accent-color:var(--pink);height:30px}
 .qdots{margin-left:auto;text-align:right;font-size:11.5px;color:var(--sub);font-weight:800}
 .aff{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;color:var(--sub);margin-bottom:9px}
 .aff .bar{flex:1;margin:0}
-.msgs{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px 0 8px;max-height:31dvh;min-height:110px}
+.msgs{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px 0 8px;max-height:31dvh;min-height:110px;overscroll-behavior:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 10px);mask-image:linear-gradient(transparent,#000 10px)}.msgs::-webkit-scrollbar{display:none}
 .bub{max-width:82%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
 .bub.me{align-self:flex-end;background:linear-gradient(135deg,var(--pink2),var(--pink));color:#fff;border-bottom-right-radius:6px}
 .bub.them{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
@@ -102,7 +101,7 @@ input[type=range]{width:100%;accent-color:var(--pink);height:30px}
 .qhead{font-weight:900;font-size:14.5px;margin:6px 0 9px}
 .qbtn{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:15px;padding:10px 14px;margin-bottom:7px;cursor:pointer;color:var(--ink);font-family:inherit}
 .qbtn:active{border-color:var(--pink)}
-.qbtn .q{font-size:15px;font-weight:800;line-height:1.45}
+.qbtn .q{font-size:14.5px;font-weight:800;line-height:1.45}
 .qbtn .aim{font-size:12px;color:var(--sub);font-weight:700;margin-top:3px}
 .msgrow{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:9px;cursor:pointer;width:100%;text-align:left;font-family:inherit;color:var(--ink)}
 .msgrow .mid{flex:1;min-width:0}
@@ -141,11 +140,58 @@ input[type=range]{width:100%;accent-color:var(--pink);height:30px}
 .switchchip{flex:none;display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px 5px 6px;font-size:12.5px;font-weight:800;color:var(--sub);cursor:pointer;font-family:inherit}
 .switchchip .avatar{width:26px;height:26px;font-size:15px}
 .switchchip.on{border-color:var(--pink);color:var(--pink);background:#fff0f5}
+.signals{background:#fff;border:1.5px dashed var(--line);border-radius:14px;padding:9px 12px;margin-bottom:10px}
+.signals.compact{padding:6px 10px;margin:-4px 0 6px}
+.signals .st{font-size:11px;font-weight:900;color:var(--sub);letter-spacing:.04em;margin-bottom:5px}
+.signals .sl{font-size:12.5px;line-height:1.55;font-weight:700}
+.signals .sl.warn{color:#b45f06}.signals .sl.bad{color:#c62828}.signals .sl.good{color:#1e7d46}
 .probebox{background:linear-gradient(135deg,#fff8e6,#fff0f5);border:1.5px solid #f5d3a5;border-radius:16px;padding:12px 14px;margin-bottom:10px}
 .probebox .t{font-weight:900;font-size:14px;margin-bottom:4px}
 .probebox .d{color:var(--sub);font-size:12.5px;line-height:1.55}
 .matchpop .faces{display:flex;justify-content:center;gap:14px;font-size:74px;margin:14px 0}
-@media (max-height:700px){.photo{height:126px}.photo .face{font-size:54px}.stats3{margin-bottom:6px}.stat3{padding:5px 4px}.tags{margin-bottom:6px}.intro{font-size:13px;margin-bottom:6px}.pref{padding:5px 9px}.prefs{margin-bottom:7px}.chipsrow{margin-bottom:6px}.banner{font-size:12px;padding:6px 11px;margin-bottom:7px}.tags{flex-wrap:nowrap;overflow:hidden}.tag{white-space:nowrap}.tapnote{display:none}.roundbtn{width:58px;height:58px;font-size:25px}.roundbtn.yes{width:66px;height:66px;font-size:29px}.msgs{max-height:26dvh}.qbtn{padding:8px 12px}.banner{padding:7px 12px}h1{font-size:21px}.reel{padding:5px 12px;margin-bottom:5px}.rank{margin:6px 0}.rank b{font-size:24px}.sub{margin-bottom:8px}.btn{padding:13px}}
+/* animations: only .new/.enter elements animate, rerenders don't replay */
+@keyframes popIn{0%{opacity:0;transform:translateY(8px) scale(.96)}100%{opacity:1;transform:none}}
+@keyframes cardIn{0%{opacity:0;transform:translateX(26px) rotate(.6deg)}100%{opacity:1;transform:none}}
+@keyframes heartBeat{0%{transform:scale(.4);opacity:0}55%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+@keyframes factIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes dayIn{0%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:none}}
+@keyframes typingDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.bub.new,.chips.new{animation:popIn .28s ease both}
+.cardenter{animation:cardIn .32s ease both}
+.matchpop .faces span{display:inline-block;animation:heartBeat .55s ease both}
+.matchpop .faces span:nth-child(2){animation-delay:.12s}
+.matchpop .faces span:nth-child(3){animation-delay:.24s}
+.fact.reveal{animation:factIn .4s ease both}
+.revealrow.reveal{animation:factIn .4s ease both}
+.daybanner{background:linear-gradient(135deg,#4a2b3a,#7a2b4d);color:#fff;border-radius:15px;padding:11px 14px;font-size:14px;font-weight:900;text-align:center;margin-bottom:10px;animation:dayIn .35s ease both}
+.typing{display:inline-flex;gap:4px;align-items:center;padding:13px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#d8a7bc;display:inline-block;animation:typingDot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+button{transition:transform .08s ease}
+button:active{transform:scale(.97)}
+.qbtn:active,.msgrow:active,.switchchip:active,.fchip:active{transform:scale(.98)}
+.stickybar{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:6;padding:10px 0 2px;background:linear-gradient(transparent,var(--bg) 42%)}
+.stickybar.notab{bottom:calc(8px + env(safe-area-inset-bottom))}
+.scale{display:flex;justify-content:space-between;font-size:10px;color:var(--sub);font-weight:700;margin:-4px 2px 2px}
+.confirmbox{background:#fff3e6;border:1.5px solid #f5d3a5;border-radius:15px;padding:12px 14px;margin-bottom:9px;font-weight:800;font-size:14px;line-height:1.55}
+.sceneplace{text-align:center;font-size:15px;font-weight:900;color:var(--pink);margin:8px 0 4px;line-height:1.6}
+.bub.sys{align-self:center;background:transparent;border:none;color:var(--sub);font-size:12px;font-weight:700;text-align:center;max-width:94%;padding:2px 6px}
+@keyframes screenIn{0%{opacity:0}100%{opacity:1}}
+#app.screenin{animation:screenIn .22s ease backwards}
+@keyframes swipeL{0%{opacity:0;transform:translateX(34px) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes swipeR{0%{opacity:0;transform:translateX(-34px) rotate(-1deg)}100%{opacity:1;transform:none}}
+.cardenterL{animation:swipeL .3s ease both}.cardenterR{animation:swipeR .3s ease both}
+@keyframes reelSpin{0%{transform:translateY(-7px);opacity:.25}100%{transform:none;opacity:1}}
+.reel.spin{animation:reelSpin .38s ease both}
+@keyframes heartFall{0%{transform:translateY(-10vh) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(46vh) rotate(220deg);opacity:0}}
+.confetti{position:relative;height:0;pointer-events:none}
+.confetti i{position:absolute;top:-6px;font-style:normal;animation:heartFall 2.6s ease-in both}
+@keyframes scorePop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.score.pop{animation:scorePop .55s ease both}
+.stickycta{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;width:calc(100% - 32px);max-width:398px;padding:10px 0 2px;background:linear-gradient(transparent,var(--bg) 42%)}
+.presetrow{display:flex;gap:7px;margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-height:700px){.photo{height:126px}.photo .face{font-size:54px}.stats3{margin-bottom:6px}.stat3{padding:5px 4px}.tags{margin-bottom:6px}.intro{font-size:13px;margin-bottom:6px}.pref{padding:5px 9px}.prefs{margin-bottom:7px}.chipsrow{margin-bottom:6px}.banner{font-size:12px;padding:6px 11px;margin-bottom:7px}.tags{flex-wrap:nowrap;overflow:hidden}.tag{white-space:nowrap}.tapnote{display:none}.roundbtn{width:58px;height:58px;font-size:25px}.roundbtn.yes{width:66px;height:66px;font-size:29px}.msgs{max-height:17dvh;min-height:70px}.probebox{padding:9px 12px;margin-bottom:8px}.qbtn{margin-bottom:6px}.daybanner{padding:8px 12px;margin-bottom:7px}.aff{margin-bottom:6px}.chathead{margin-bottom:5px}.qhead{margin:4px 0 7px}.qbtn{padding:8px 12px}.banner{padding:7px 12px}h1{font-size:21px}.reel{padding:5px 12px;margin-bottom:5px}.rank{margin:6px 0}.rank b{font-size:24px}.sub{margin-bottom:8px}.btn{padding:13px}}
 </style>
 </head>
 <body>
@@ -183,17 +229,17 @@ const MY_JOBS=['会社員','エンジニア','公務員','営業','自営業','�
 const TRAITS=[['聞き上手','質問で好感度が上がりやすい'],['写真映え','写真の盛りがバレにくい'],['料理上手','デート代が少し安い'],['仕事の鬼','年収の盛りがバレにくい'],['元バンドマン','音楽好きに刺さる']];
 const WEAKS=[['酒癖が悪い','デートでたまにやらかす'],['見栄っ張り','盛らないとマッチしにくい'],['母と同居','結婚真剣な相手に響きにくい'],['方向音痴','デートに遅刻しがち'],['既読無視癖','好感度が上がりにくい']];
 const DANGERS={photo:'写真詐欺',meshimoku:'メシモク',yarimoku:'ヤリモク',married:'既婚者',multi:'マルチ・宗教勧誘',gyosha:'業者'};
-const DATE_THRESH=[56,71,88];
-const TRUST_THRESH=[34,51,72];
+const DATE_THRESH=[57,72,90];
+const TRUST_THRESH=[34,51,73];
 const LANDMINES={
- ex:{label:'元恋人の話',clue:'💬 過去の恋愛の話は避けてそう',hint:'「過去は過去」とプロフィールに書いてる'},
- money:{label:'お金の話',clue:'💬 お金にシビアそう',hint:'お会計設定がきっちりしてる'},
- emoji:{label:'絵文字・ノリの強さ',clue:'💬 ノリの強い文章は苦手そう',hint:'文章が短くて絵文字ゼロ'},
- nag:{label:'返信の催促',clue:'💬 返信を急かされるのが苦手そう',hint:'連絡はゆっくりでOK設定'},
- casual:{label:'タメ口・距離の詰め方',clue:'💬 礼儀を大事にしてそう',hint:'文章が丁寧で、距離感を大事にしてそう'},
- photoReq:{label:'写真の要求',clue:'💬 写真をせがまれるのが苦手そう',hint:'写真は少なめで、説明も曖昧'},
- family:{label:'家族・実家の話',clue:'💬 家族の話は重そう',hint:'実家や家族の話題がプロフィールにない'},
- brag:{label:'自慢話',clue:'💬 自慢話に引いてそう',hint:'謙虚な文章で、年収アピールに冷めてそう'}};
+ ex:{label:'元恋人の話',clue:'💬 プロフィールに「過去は過去」とある'},
+ money:{label:'お金の話',clue:'💬 お会計の設定がきっちり書いてある'},
+ emoji:{label:'絵文字・ノリの強さ',clue:'💬 文章が短く、絵文字がゼロ'},
+ nag:{label:'返信の催促',clue:'💬 連絡は「ゆっくりでOK」設定'},
+ casual:{label:'タメ口・距離の詰め方',clue:'💬 文章が丁寧で、距離感の話がある'},
+ photoReq:{label:'写真の要求',clue:'💬 写真は少なめで、説明も曖昧'},
+ family:{label:'家族・実家の話',clue:'💬 実家や家族の話題がプロフィールにない'},
+ brag:{label:'自慢話',clue:'💬 謙虚な文章で、年収アピールがない'}};
 function landmineHint(p){
  if(!p.landmine)return null;
  /* プロフィール・反応から推測できる手がかり（必ずしも断定できない） */
@@ -241,7 +287,7 @@ let G=null, SIM=false;
 function defaultState(){return{screen:'title',gender:'m',name:'津田圭介',setup:null,rerolls:2,locks:[],
  mori:{income:2,photo:2,style:2,text:2},day:1,wallet:0,partners:[],parallel:[],candidateId:null,chatId:null,
  filter:'recommend',likesToday:3,skipsToday:6,actionsToday:2,pendingDay:false,pendingInvolved:null,confessFails:0,
- dateInfo:null,ending:null,toast:'',footprints:ri(2,7),likesReceived:ri(1,6),doubleReach:false,
+ dateInfo:null,dateScene:null,confessId:null,profileId:null,profileReturn:null,dayBanner:'',ending:null,toast:'',footprints:ri(2,7),likesReceived:ri(1,6),doubleReach:false,
  stats:{met:0,matched:0,dated:0,dangerCut:0,dangerHit:0,confessed:0,reached:0,landmines:0,refusals:0,liesExposed:0,rivalEvents:0}}}
 function save(){if(SIM)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(G))}catch(e){}}
 function loadSave(){try{const s=localStorage.getItem(SAVE_KEY);return s?JSON.parse(s):null}catch(e){return null}}
@@ -273,14 +319,15 @@ function shownIncome(){return G.setup.income+G.mori.income*50}
 function fmtIncome(v){return v+'万円'}
 function matchRate(){
  const m=G.mori;
- let r=42+m.photo*2.0+m.text*1.3+m.income*0.8+m.style*0.6-Math.max(0,moriTotal()-10)*1.1+(G.setup.looks-50)*0.25+(G.setup.talk-50)*0.15;
+ const sat=x=>[0,1.3,2.6,3.3,3.7,4.0][x];
+ let r=35+sat(m.photo)*2.8+sat(m.text)*1.9+sat(m.income)*1.1+sat(m.style)*0.9-Math.max(0,moriTotal()-10)*1.3+(G.setup.looks-50)*0.25+(G.setup.talk-50)*0.15;
  if(G.setup.weak==='見栄っ張り'&&moriTotal()<6)r-=10;
  return clamp(Math.round(r),5,94);
 }
 /* スライダーごとの役割: 写真=マッチ/デート1バレ, 文=挨拶・会話/矛盾バレ, スタイル=デート好感/デート2バレ, 年収=高望み/告白前バレ */
 function bareRisk(){
  const m=G.mori;
- let r=m.photo*4.6+m.text*3.4+m.style*3.0+m.income*4.0-(G.setup.looks-50)*0.25-(G.setup.talk-50)*0.15;
+ let r=m.photo*5.5+m.text*4.0+m.style*3.6+m.income*4.8+Math.pow(Math.max(0,moriTotal()-10),2)*0.9-(G.setup.looks-50)*0.25-(G.setup.talk-50)*0.15;
  if(G.setup.trait==='写真映え')r-=m.photo*2.2;
  if(G.setup.trait==='仕事の鬼')r-=m.income*2.2;
  return clamp(Math.round(r),0,95);
@@ -312,10 +359,12 @@ function genPartner(){
  const female=G.gender==='m';
  const roll=R();
  let type;
- if(G.filter==='new')type=roll<0.06?'showy':roll<0.28?'hidden':roll<0.62?'normal':roll<0.78?'takanozomi':'danger';
- else if(G.filter==='footprints')type=roll<0.10?'showy':roll<0.30?'hidden':roll<0.78?'normal':roll<0.90?'takanozomi':'danger';
- else if(G.filter==='online')type=roll<0.10?'showy':roll<0.18?'hidden':roll<0.55?'normal':roll<0.72?'takanozomi':'danger';
+ /* フィルタの棲み分け: 新着=若くて返信率高いが掘り出し物率は通常 / 足あと=好意あり・掘り出し物多めだが危険も紛れる / オンライン=今すぐ話せるが業者・軽い相手多め */
+ if(G.filter==='new')type=roll<0.06?'showy':roll<0.18?'hidden':roll<0.72?'normal':roll<0.82?'takanozomi':'danger';
+ else if(G.filter==='footprints')type=roll<0.08?'showy':roll<0.28?'hidden':roll<0.76?'normal':roll<0.88?'takanozomi':'danger';
+ else if(G.filter==='online')type=roll<0.08?'showy':roll<0.16?'hidden':roll<0.52?'normal':roll<0.72?'takanozomi':'danger';
  else type=roll<0.08?'showy':roll<0.20?'hidden':roll<0.55?'normal':roll<0.75?'takanozomi':'danger';
+ if((G.skipsToday==null?6:G.skipsToday)<=2&&(type==='hidden'||type==='showy')&&R()<0.55)type='normal'; /* 1日に見すぎると候補の層が薄くなる */
  let danger=null;
  if(type==='danger'){
    const pool=female?['photo','meshimoku','married','multi','gyosha']:['photo','yarimoku','married','multi','gyosha'];
@@ -335,7 +384,7 @@ function genPartner(){
   affection:0,dates:0,neglect:0,asked:[],msgs:[],chips:[],options:[],qLeft:2,greeted:false,
   outcome:'candidate',bareKnown:false,confessed:false,talkSinceDate:0,refusals:0,enteredDay:0,
   compat:clamp(quality+intent-2+ri(-1,1),0,5),ownMori:R()<0.35,ownMoriKnown:false,likesYou:false,
-  trust:0,caution:0,landmine:null,landmineKnown:false,landmineHits:0,favTheme:'holiday',confessPenalty:0,lieKind:null,lieLevel:0,lieSuspect:0,criteria:[],claims:[],probe:null,probeStage:-1,youSuspect:0,seenTexts:[],hintDecided:false,hintKey:null,rival:0,lifeEvent:0,askedBack:0,mem:{}};
+  trust:0,caution:0,replyEvent:null,rivalDeadline:0,obsNoise:0,landmine:null,landmineKnown:false,landmineHits:0,favTheme:'holiday',confessPenalty:0,lieKind:null,lieLevel:0,lieSuspect:0,criteria:[],claims:[],probe:null,probeStage:-1,youSuspect:0,seenTexts:[],hintDecided:false,hintKey:null,rival:0,lifeEvent:0,askedBack:0,mem:{}};
  if(G.filter==='new')p.age=clamp(p.age-ri(1,4),22,36);
  /* 本家っぽい表示項目（タイプと相関する推測材料） */
  p.verified=danger==='gyosha'?R()<0.1:danger==='married'?R()<0.35:danger==='photo'?R()<0.45:quality>=4?R()<0.92:R()<0.78;
@@ -349,11 +398,14 @@ function genPartner(){
  p.replyPace=arch==='slow'||p.busy>=3?'半日〜1日':arch==='oneWord'?'数時間':'1時間以内';
  p.photos=danger==='gyosha'||danger==='photo'?1:type==='showy'?ri(4,5):type==='hidden'?ri(1,2):ri(2,4);
  p.tags=[p.hobby,p.job+'コミュニティ',pick(['結婚に前向き','休日は外出派','おうち時間好き','グルメ好き','旅行好き','映画好き'])];
- if(G.filter==='footprints')p.likesYou=true;
+ if(G.filter==='footprints'){p.likesYou=true;p.replyRate=clamp(p.replyRate+ri(4,12),5,98)}
+ if(G.filter==='new'){p.likes=Math.max(1,Math.round(p.likes*0.45));p.replyRate=clamp(p.replyRate+ri(6,14),5,98)}
+ /* 信号のノイズ: 危険が綺麗に見える日も、普通の人が怪しく見える日もある（完全識別はできない） */
+ p.obsNoise=[-4,-3,-3,-2,-2,-1,-1,0,0,1,1,2,2,3,3,4][Math.floor(R()*16)];
  /* まともな相手ほど慎重。軽い相手は会いやすいが地雷・危険が多い */
  p.caution=type==='hidden'?3:type==='showy'?3:quality>=4?2:type==='takanozomi'?2:type==='danger'?0:1;
  if(intent>=3)p.caution=Math.min(3,p.caution+1);
- p.trust=clamp(26-p.caution*4+(type==='danger'?14:0)+ri(-4,6),8,60);
+ p.trust=clamp(26-p.caution*4+(type==='danger'?14:0)+(p.likesYou?7:0)+ri(-4,6),8,64);
  const lmPool=['ex','money','emoji','nag','casual','photoReq','family','brag'];
  p.landmine=R()<(type==='danger'?0.55:0.82)?pick(lmPool):null;
  if(danger==='meshimoku')p.landmine='money';
@@ -401,7 +453,7 @@ function genPrefs(p,female){
  const meetTime=p.danger==='married'?pick(['平日昼間が連絡しやすい','平日夜か週末の昼'])
    :p.danger==='yarimoku'?'夜遅くでも大丈夫':p.danger==='gyosha'?'いつでも大丈夫'
    :p.busy>=3?'休みの日が中心':pick(['週末が中心','平日夜も大丈夫','休みの日が中心']);
- return[{k:'お会計',v:bill,warn:/全て奢る/.test(bill)},{k:'連絡の頻度',v:contact},
+ return[{k:'お会計',v:bill},{k:'連絡の頻度',v:contact},
   {k:'休日の過ごし方',v:holiday},{k:'結婚観',v:marriage},{k:'子供',v:kids},
   {k:'お酒',v:drink},{k:'初回デート',v:firstDate},{k:'会える時間',v:meetTime}];
 }
@@ -486,13 +538,14 @@ function genIntro(p,female){
    '仕事もプライベートも大切にしていて、将来を真剣に考えられる方と誠実にお付き合いしたいです。',
    '価値観の合う方と、穏やかな家庭を築けたら嬉しいです。']);
  /* 正常な相手にもたまに紛らわしい一文（露骨すぎない調整） */
- else if(R()<0.18)tell=pick([
+ else if(R()<0.30)tell=pick([
    '美味しいお店を開拓するのも好きです。おすすめがあれば教えてください。',
    'たまにはお酒を飲みながら、ゆっくり話すのも好きです。',
    '将来のために、少しずつ貯金と勉強を続けています。']);
  const lmTell={ex:'過去は過去として、今を大事にしたいです。',family:'家族のことは、仲良くなってからゆっくり話せたら。',
   brag:'自慢話より、相手の話を聞く方が好きです。',casual:'礼儀と距離感を大事にしながら、少しずつ仲良くなりたいです。'}[p.landmine];
  if(lmTell&&p.type!=='danger'&&R()<0.75)tell=(tell?tell:'')+lmTell;
+ if(p.danger&&p.danger!=='gyosha'&&R()<0.28)tell=''; /* 危険でも、プロフィールは綺麗なことがある */
  if(p.danger==='gyosha')return open+tell;
  if(p.type==='hidden')return pick([
    open+job+'。'+hobby+'。'+tell+close,
@@ -522,40 +575,45 @@ function profileSignals(p){
 }
 function observableScore(p){
  let s=0;const sig=profileSignals(p);
- if(sig.includes('billAll'))s-=3;
+ if(sig.includes('billAll'))s-=2;
  if(sig.includes('billMore'))s-=1;
- if(sig.includes('demand'))s+=shownIncome()>=p.demandIncome?0:-4;
- if(sig.includes('multiTell')||sig.includes('gyoshaTell'))s-=4;
- if(sig.includes('meshiTell')||sig.includes('yariTell')||sig.includes('marriedTell'))s-=3;
- if(sig.includes('photoTell'))s-=2;
- if(sig.includes('unverified'))s-=2;
+ if(sig.includes('demand'))s+=shownIncome()>=p.demandIncome?0:-3;
+ if(sig.includes('multiTell')||sig.includes('gyoshaTell'))s-=3;
+ if(sig.includes('meshiTell')||sig.includes('yariTell')||sig.includes('marriedTell'))s-=2;
+ if(sig.includes('photoTell'))s-=1;
+ if(sig.includes('unverified'))s-=1;
  if(sig.includes('onePhoto'))s-=1;
  if(sig.includes('clumsy'))s+=1;
- if(sig.includes('gemSignal'))s+=2;
- if(sig.includes('honestTell'))s+=1;
+ if(sig.includes('gemSignal'))s+=1;
  if(sig.includes('popular'))s+=1;
  if(p.prefs[0].v==='割り勘でOK')s+=1;
  if(/2年以内|1年以内/.test(p.prefs[3].v))s+=1;
  if(p.verified)s+=1;
- return s;
+ return s+(p.obsNoise||0);
 }
 
 /* ================= 会話 ================= */
 const GREETINGS=[
- {id:'profile',q:p=>'はじめまして、'+surname()+'です。'+p.hobby+'が好きなんですね。最近のマイブームはありますか？',aim:'プロフィールに触れる'},
- {id:'safe',q:p=>'はじめまして。プロフィールを見て、穏やかな雰囲気だなと思いました。よろしくお願いします。',aim:'無難に丁寧'},
- {id:'pushy',q:p=>'はじめまして！よかったら今週末、軽くお茶しませんか？',aim:'いきなり誘う'}];
+ {id:'profile',q:p=>'はじめまして、'+surname()+'です。'+p.hobby+'が好きなんですね。最近のマイブームはありますか？'},
+ {id:'safe',q:p=>'はじめまして。プロフィールを見て、穏やかな雰囲気だなと思いました。よろしくお願いします。'},
+ {id:'pushy',q:p=>'はじめまして！よかったら今週末、軽くお茶しませんか？'}];
 function greetReply(p,id){
- if(p.arch==='oneWord')return pick(['はじめまして。よろしくです','はじめまして〜','よろしくお願いします']);
+ if(id==='pushy'){
+   if(p.danger==='yarimoku')return pick(['はじめまして！今週末、空いてますよ？お茶より飲みませんか','よろしく！まずは飲みに行きましょう']);
+   if(p.danger==='gyosha')return pick(['はじめまして✨ぜひ会いましょう✨','わあ、嬉しいです♪いつにしますか？♪']);
+   if(p.danger==='meshimoku')return pick(['はじめまして！お茶より、美味しいごはんがいいです','はじめまして〜。行ってみたいお店があるんです']);
+   if(p.arch==='oneWord')return pick(['いきなりですね…まず話しましょう','はじめまして。もう少し話してからで']);
+   return pick(['え、いきなりですか…？まずは少し話してからがいいです','ありがとうございます。もう少し話してからでもいいですか？','積極的ですね。でも、まずはお話しからでお願いします。']);
+ }
+ if(p.arch==='oneWord')return id==='profile'?'はじめまして。'+p.hobby+'、最近もやってます。よろしくです':pick(['はじめまして。よろしくです','はじめまして〜','よろしくお願いします']);
  if(p.danger==='meshimoku')return pick(['はじめまして！美味しいお店、たくさん知ってますか？','はじめまして〜。グルメな方だと嬉しいです']);
- if(p.danger==='yarimoku')return pick(['はじめまして！今週末、空いてますよ？','よろしく！まずは飲みに行きましょう']);
+ if(p.danger==='yarimoku')return pick(['はじめまして！よろしくです。今週末、何してますか？','よろしく！楽しく話しましょう']);
  if(p.danger==='multi')return pick(['はじめまして！前向きな方と話せるの、嬉しいです','はじめまして。最近、人生が変わる出会いがあって…']);
  if(p.danger==='gyosha')return pick(['はじめまして✨メッセージありがとうございます✨','わあ、嬉しいです♪よろしくお願いします♪']);
- if(id==='pushy')return pick(['え、いきなりですか…？まずは少し話してからがいいです','ありがとうございます。もう少し話してからでもいいですか？','積極的ですね。でも、まずはお話しからでお願いします。']);
  let t=pick(['はじめまして！メッセージありがとうございます。','はじめまして〜。いいねありがとうございます。','はじめまして。プロフィール、丁寧に書かれてますね。','はじめまして！'+surname()+'さんのプロフィール、気になってました。']);
  if(p.criteria.includes('sincere')&&R()<0.5)t+=' 誠実そうな文章だなと思いました。';
  if(p.type==='hidden')t+=pick([' 文章下手ですけど、よろしくお願いします。',' 返信遅めですけど、既読スルーはしません。']);
- if(id==='profile')t+=' '+p.hobby+'の話、嬉しいです。';
+ if(id==='profile')t+=' '+(HOBBY_DETAIL[p.hobby]||p.hobby+'が好きです')+'。';
  if(p.arch==='emoji')t+='😊';
  if(p.arch==='slow')t+='（返信遅くなってすみません…）';
  return t;
@@ -569,23 +627,193 @@ const QVARIANTS={
  contact:[p=>'連絡って、どのくらいのペースが心地いいですか？',p=>'返信のペースって、相手に合わせる派ですか？',p=>'電話派ですか、メッセージ派ですか？'],
  habit:[p=>'お酒は飲みますか？夜型ですか、朝型ですか？',p=>'普段の生活リズムって、どんな感じですか？',p=>'休みの日は早起き派ですか？'],
  values:[p=>'人と付き合う上で、大事にしてることはありますか？',p=>'どんな人に惹かれますか？',p=>'一緒にいて楽な人って、どんな人ですか？']};
-function themeQ(p,t){const v=QVARIANTS[t.id];if(!v)return t.q(p);return v[(p.asked.filter(x=>x===t.id).length+(p.name.length))%v.length](p)}
+function themeVariant(p,t){const v=QVARIANTS[t.id];if(!v)return 0;return (p.asked.filter(x=>x===t.id).length+(p.name.length))%v.length}
+function themeQ(p,t){if(p.optionTexts&&p.optionTexts[t.id])return p.optionTexts[t.id];if(p.profQ&&p.profQ[t.id])return p.profQ[t.id].q;const v=QVARIANTS[t.id];if(!v)return t.q(p);return v[themeVariant(p,t)](p)}
 const THEMES=[
- {id:'holiday',q:p=>'休みの日は、どんなふうに過ごすことが多いですか？',aim:'休日・趣味の相性を見る'},
- {id:'work',q:p=>'お仕事は忙しいですか？どんなところが大変ですか？',aim:'仕事と生活リズムを見る'},
- {id:'money',q:p=>'ごはんに行くなら、どんなお店が好きですか？',aim:'お金の感覚を探る'},
- {id:'marriage',q:p=>'将来のこと、どう考えてますか？',aim:'結婚観を確かめる'},
- {id:'photo',q:p=>'プロフィールの写真、どこで撮ったんですか？',aim:'写真の真偽を確かめる'},
- {id:'contact',q:p=>'連絡って、どのくらいのペースが心地いいですか？',aim:'連絡のペースを見る'},
- {id:'habit',q:p=>'お酒は飲みますか？夜型ですか、朝型ですか？',aim:'生活習慣を見る'},
- {id:'values',q:p=>'人と付き合う上で、大事にしてることはありますか？',aim:'価値観を見る'},
- {id:'ex',q:p=>'前の恋人とは、どうして別れたんですか？',aim:'恋愛観を深掘りする',risky:'ex'},
- {id:'emoji',q:p=>'やっほー！今日もお疲れさま〜😆✨✨ 週末なにするの？？',aim:'明るくノリよく話す',risky:'emoji'},
- {id:'nag',q:p=>'既読ついてたけど、忙しかった？返信待ってました。',aim:'返信のペースを確認する',risky:'nag'},
- {id:'casual',q:p=>'ねえ、今度さ、ごはん行かない？',aim:'距離を詰める',risky:'casual'},
- {id:'photoReq',q:p=>'もっと写真見たいな。最近の自撮りとかありますか？',aim:'写真をもう少し見る',risky:'photoReq'},
- {id:'family',q:p=>'ご実家はどちらですか？ご家族とは仲いいですか？',aim:'家族のことを聞く',risky:'family'},
- {id:'brag',q:p=>'実は仕事が順調で、年収も上がってきてるんですよ。',aim:'自分の魅力を伝える',risky:'brag'}];
+ {id:'holiday',q:p=>'休みの日は、どんなふうに過ごすことが多いですか？'},
+ {id:'work',q:p=>'お仕事は忙しいですか？どんなところが大変ですか？'},
+ {id:'money',q:p=>'ごはんに行くなら、どんなお店が好きですか？'},
+ {id:'marriage',q:p=>'将来のこと、どう考えてますか？'},
+ {id:'photo',q:p=>'プロフィールの写真、どこで撮ったんですか？'},
+ {id:'contact',q:p=>'連絡って、どのくらいのペースが心地いいですか？'},
+ {id:'habit',q:p=>'お酒は飲みますか？夜型ですか、朝型ですか？'},
+ {id:'values',q:p=>'人と付き合う上で、大事にしてることはありますか？'},
+ {id:'ex',q:p=>'前の恋人とは、どうして別れたんですか？',risky:'ex'},
+ {id:'emoji',q:p=>'やっほー！今日もお疲れさま〜😆✨✨ 週末なにするの？？',risky:'emoji'},
+ {id:'nag',q:p=>'既読ついてたけど、忙しかった？返信待ってました。',risky:'nag'},
+ {id:'casual',q:p=>'ねえ、今度さ、ごはん行かない？',risky:'casual'},
+ {id:'photoReq',q:p=>'もっと写真見たいな。最近の自撮りとかありますか？',risky:'photoReq'},
+ {id:'family',q:p=>'ご実家はどちらですか？ご家族とは仲いいですか？',risky:'family'},
+ {id:'brag',q:p=>'実は仕事が順調で、年収も上がってきてるんですよ。',risky:'brag'},
+ {id:'profIntro',q:p=>'プロフィール文、気になったところを聞いてもいいですか？'},
+ {id:'profPref',q:p=>'プロフィールの設定、気になったところを聞いてもいいですか？'},
+ {id:'profTag',q:p=>'タグ、気になりました。詳しく聞いてもいいですか？'}];
+const HOBBY_EPISODE={
+ 'カフェ巡り':'気になってたカフェにやっと行けて、プリンが最高でした',
+ 'サウナ':'週末にサウナで整って、帰りにラーメンを食べました',
+ '映画':'観たかった映画をやっと観て、余韻がすごかったです',
+ '旅行':'次の旅行先を調べ始めたら、止まらなくなりました',
+ '料理':'新しい煮物のレシピを試したら、思ったより上手くいきました',
+ 'ランニング':'朝ランしたら、空気が気持ちよくて得した気分でした',
+ '読書':'寝る前に読んでたミステリーが、まさかの結末でした',
+ '犬と過ごすこと':'実家の犬の写真が送られてきて、癒やされました',
+ '写真':'散歩中にいい光の写真が撮れて、ちょっと嬉しかったです',
+ '音楽ライブ':'好きなバンドのチケットが取れて、楽しみが増えました',
+ '登山':'次の山の計画を立ててて、地図を見てるだけで楽しいです',
+ 'ゲーム':'協力プレイでやっとボスを倒せて、達成感がすごかったです',
+ 'ヨガ':'ヨガのあとは頭がすっきりして、よく眠れます',
+ 'パン作り':'週末に焼いたパンが、過去一の出来でした',
+ '野球観戦':'球場の雰囲気が恋しくて、ハイライトを見返してました'};
+const JOB_EPISODE={
+ '看護師':'夜勤明けはだいたい寝てますけど、患者さんに感謝されると報われます',
+ '保育士':'園の子どもに手紙をもらって、泣きそうになりました',
+ '歯科衛生士':'患者さんに「丁寧ですね」と言われて嬉しかったです',
+ '病院の受付':'受付で顔を覚えてもらえると、少し嬉しいです',
+ '会社員':'仕事は地味ですけど、定時で帰れる日は幸せです',
+ '営業':'外回りの途中で、美味しいランチのお店を見つけました',
+ 'クリエイター':'締め切り前は音信不通になりがちですけど、完成すると嬉しいです',
+ '教師':'生徒の成長が見える瞬間が、一番のやりがいです',
+ '公務員':'堅い仕事ですけど、休みはきちんと取れるのがいいところです',
+ '自営業':'独立してから、将来のことを考える時間が増えました',
+ '飲食':'夜型なので、連絡は夜が中心になっちゃいます',
+ 'エンジニア':'文章は苦手ですけど、ものを作るのは好きです',
+ '医療系':'人の健康に関わる仕事なので、生活リズムは大事にしてます'};
+function profOptionData(p){
+ /* 相手のプロフィールそのものへの突っ込み。質問文は相手ごとに生成して固定する */
+ const sents=p.intro.split('。').map(x=>x.trim()).filter(x=>x.length>=8&&!/はじめまして|ありがとう|よろしく|気軽にいいね|メッセージもらえる|素敵な出会いを探してます/.test(x));
+ const sent=sents.length?pick(sents):(HOBBY_DETAIL[p.hobby]||p.hobby+'が好きです');
+ const short=sent.length>18?sent.slice(0,18)+'…':sent;
+ const prefPool=[p.prefs[0],p.prefs[3],p.prefs[6],p.prefs[2],p.prefs[0],p.prefs[3],p.prefs[1],p.prefs[7],p.prefs[5]];
+ const pref=pick(prefPool);
+ const tag=pick(p.tags);
+ return{
+  profIntro:{kind:'intro',quote:sent,q:'「'+short+'」って、詳しく聞いてもいいですか？'},
+  profPref:{kind:pref.k,quote:pref.v,q:'「'+pref.k+'：'+pref.v+'」どういう感じですか？'},
+  profTag:{kind:tag,quote:tag,q:tag.includes('コミュニティ')?'#'+tag+'、入ってるんですね。どんな感じですか？':'タグの「#'+tag+'」、気になりました。'}};
+}
+function hobbyEp(p){const m=memOf(p);m.epH=(m.epH||0)+1;
+ if(m.epH===1)return HOBBY_EPISODE[p.hobby]||p.hobby+'を楽しんでます';
+ return rot(p,'epH2',['この前話した'+p.hobby+'、今週もやりました',p.hobby+'は相変わらず続いてます','そういえば'+p.hobby+'の話、また聞いてください'])}
+function jobEp(p){const m=memOf(p);m.epJ=(m.epJ||0)+1;
+ if(m.epJ===1)return JOB_EPISODE[p.job]||'仕事は真面目にやってます';
+ return rot(p,'epJ2',['仕事は相変わらずですけど、休みはしっかり取れてます','この前話した仕事の件、少し落ち着きました','仕事の話ばかりですみません。休みの話もしましょう'])}
+
+/* ---- 文脈に噛み合う返信・質問文 ----
+   選択肢は「テーマ名」ではなく、相手の直前の話題・プロフィール・記憶に
+   反応する実際の送信文にする。地雷かどうかは文面からは分からないまま。 */
+function optPick(p,arr){
+ p.seenOptTexts=p.seenOptTexts||[];
+ const used=p._optUsed||[];
+ let fresh=arr.filter(t=>!p.seenOptTexts.includes(t)&&!used.includes(t));
+ if(!fresh.length)fresh=arr.filter(t=>!used.includes(t));
+ const t=pick(fresh.length?fresh:arr);
+ p.seenOptTexts.push(t);used.push(t);p._optUsed=used;
+ return t;
+}
+function contextualQ(p,t){
+ const mem=memOf(p),last=mem.lastTheme,H=p.hobby,J=p.job;
+ /* 一言返信系の序盤は、こちらも短く合わせた文面になる（攻めの選択肢はそのまま）。
+    解凍が進むと通常の長さの質問に戻る。ペースの変化自体が観察材料。 */
+ if(p.arch==='oneWord'&&thawLevel(p)===0&&!t.risky){
+   const shortQ={holiday:['休みは'+H+'ですか？','最近、'+H+'しましたか？'],
+     work:[J+'、忙しいですか？','仕事、何時までですか？'],
+     money:['ごはんは、どんなお店が好きですか？','気になるお店、ありますか？'],
+     marriage:['将来のこと、考えてますか？','結婚は、前向きですか？'],
+     photo:['写真は、どこで撮ったんですか？','最近の写真ですか？'],
+     contact:['連絡のペース、どれくらいがいいですか？','電話派ですか？'],
+     habit:['お酒は飲みますか？朝型ですか？','休みは早起き派ですか？'],
+     values:['大事にしてること、ありますか？','どんな人が楽ですか？']}[t.id];
+   if(shortQ)return{q:optPick(p,shortQ),meta:'pace'};
+ }
+ const pref=i=>p.prefs[i].v;
+ const sig=profileSignals(p);
+ /* 記憶コールバック: デート・白状・最初の挨拶を覚えている一言 */
+ if(mem.lastDate&&mem.lastDate.surprise&&(t.id==='holiday'||t.id==='values')&&p.dates>=1&&R()<0.75){
+   return{q:optPick(p,['この前のデートの「'+mem.lastDate.surprise+'」、まだ覚えてます。次はどこ行きましょう？',
+     '「'+mem.lastDate.surprise+'」の時、'+p.name+'さんの笑顔が印象的でした。また会いたいです。',
+     'この前の「'+mem.lastDate.surprise+'」みたいに、またゆっくり話したいです。']),meta:'memory'};
+ }
+ if(p.confessed&&(t.id==='values'||t.id==='marriage')&&R()<0.6){
+   return{q:optPick(p,['盛りのこと言ってから、素で話せてる気がします。'+p.name+'さんはどうですか？',
+     '正直に言えてよかったです。これからも飾らずに話したいです。']),meta:'memory'};
+ }
+ if(mem.greet==='profile'&&p.asked.length>=3&&t.id==='holiday'&&R()<0.5){
+   return{q:optPick(p,['最初に'+H+'の話を聞いた時から、もっと聞きたいと思ってました。最近はどうですか？',
+     H+'の話、最初から気になってました。その後、新しい発見ありましたか？']),meta:'memory'};
+ }
+ const bridge={
+  holiday:H+'の話、いいですね。',work:J+'の話、聞けてよかったです。',
+  money:'お店の話、参考になります。',marriage:'将来の話ができるの、いいですね。',
+  photo:'写真の話、ありがとうございます。',contact:'連絡のペース、分かりました。',
+  habit:'生活リズム、イメージできました。',values:'大事にしてること、伝わりました。'}[last];
+ const pools={
+  holiday:[H+'って、一人でやることが多いですか？誰かと一緒ですか？',
+    H+'を始めたきっかけって何ですか？',
+    '次の休み、'+H+'する予定はありますか？',
+    '休みの日は「'+pref(2)+'」って書いてましたね。'+H+'もその一部ですか？',
+    last==='work'?(p.busy>=3?'忙しい'+J+'の合間に、'+H+'で回復する感じですか？':'仕事終わりや休みに、'+H+'で切り替える感じですか？')
+      :H+'の話、もっと聞きたいです。最近いちばん楽しかったのは？'],
+  work:[J+'って、休みは取りやすいですか？',
+    J+'で一番しんどいのは、どんな時ですか？',
+    J+'を選んだきっかけってありますか？',
+    last==='holiday'?H+'と両立できるくらい、仕事は落ち着いてますか？'
+      :'仕事終わりって、だいたい何時くらいですか？'+(p.busy>=3?'夜勤もあるんですよね。':'')],
+  money:[sig.includes('billAll')?'お会計は「'+pref(0)+'」なんですね。お店選びも、雰囲気重視ですか？'
+      :'初回デートは「'+pref(6)+'」が理想なんですね。どんなお店がいいですか？',
+    H==='カフェ巡り'?'カフェ巡りなら、気になってるお店のリストとかありますか？'
+      :'ごはんに行くなら、予約して行く派ですか？ふらっと入る派ですか？',
+    'お店選びって、味と雰囲気どっちを優先しますか？',
+    last==='holiday'?H+'の帰りに寄るような、行きつけのお店ありますか？'
+      :'美味しいお店、'+p.area.replace(/[都県]$/,'')+'のあたりで知ってますか？'],
+  marriage:['結婚観は「'+pref(3)+'」って書いてましたね。相手に一番求めるものは何ですか？',
+    daysLeft()<=9?'クリスマスまであと'+daysLeft()+'日ですね。将来のこと、どう考えてますか？'
+      :'結婚したら、休みの日はどう過ごすのが理想ですか？',
+    last==='values'?'大事にしてることが合う人と、どんな家庭を作りたいですか？'
+      :'将来は'+p.area+'のあたりで暮らしたいですか？',
+    '子供のことは「'+pref(4)+'」なんですね。将来の話、もっと聞いてもいいですか？'],
+  photo:[p.photos<=1?'写真が1枚だけなの、もったいないです。普段はどんな雰囲気ですか？'
+      :H==='写真'?'プロフィールの写真、どこで撮ったんですか？光がきれいですね。'
+      :'プロフィールの写真、'+H+'の時に撮ったんですか？',
+    '写真の雰囲気、素敵ですね。最近の写真ですか？',
+    last==='holiday'?H+'してる時の写真とか、見てみたいです。どこで撮ったんですか？'
+      :'写真は友達に撮ってもらうことが多いですか？'],
+  contact:['連絡は「'+pref(1)+'」が心地いいんですね。僕もそのペースで大丈夫ですか？',
+    p.busy>=3?J+'だと返信は夜中心になりますか？無理のないペースを教えてください。'
+      :'返信のペースって、相手に合わせる派ですか？',
+    last==='work'?'仕事中はスマホ見られない感じですか？連絡は夜がいいですか？'
+      :'電話派ですか、メッセージ派ですか？'],
+  habit:['お酒は「'+pref(5)+'」なんですね。一緒に飲むなら、どんなお店がいいですか？',
+    p.busy>=3?J+'で生活リズムが不規則だと、休みの日は寝て回復ですか？'
+      :'普段の生活リズムって、どんな感じですか？朝型ですか？',
+    last==='work'?'仕事終わりの夜は、家でゆっくりする派ですか？'
+      :'休みの日は早起き派ですか？それともゆっくり寝ますか？'],
+  values:[H+'みたいに続けられるの、素敵ですね。人と付き合う上で大事にしてることは？',
+    last==='marriage'?'将来を考える上で、絶対に譲れないことってありますか？'
+      :'一緒にいて楽な人って、'+p.name+'さんにとってどんな人ですか？',
+    'どんな人に惹かれますか？'+J+'の人から見た視点も気になります。'],
+  ex:['前の人とは、'+H+'みたいな趣味は合ってたんですか？',
+    '前の恋人とは、どうして別れたんですか？聞いてもいいですか？'],
+  emoji:['やっほー！今日もお疲れさま〜😆✨✨ 週末は'+H+'するの？？',
+    'おつかれさま〜！'+H+'の話、もっと聞きたいな😆✨'],
+  nag:['既読ついてたけど、'+J+'忙しかった？返信待ってました。',
+    '返信ないと少し心配になります。忙しい時は一言もらえると嬉しいです。'],
+  casual:[p.dates>=1?'ねえ、次いつ会える？'+H+'の話、直接聞きたいな。'
+      :'ねえ、今度さ、'+H+'一緒にどう？',
+    'ねえ、今度ごはん行かない？'],
+  photoReq:[H+'してる時の写真とか、見てみたいな。最近の自撮りありますか？',
+    'もっと写真見たいです。普段の雰囲気も気になります。'],
+  family:['ご実家は'+p.area+'の近くですか？ご家族とは仲いいですか？',
+    '家族の話も聞いてみたいです。実家にはよく帰りますか？'],
+  brag:['実は仕事が順調で、年収も上がってきてるんですよ。'+J+'の人から見ても安定して見えますか？',
+    '仕事は自信あります。将来の生活も、任せてもらえるくらいには。']};
+ const pool=pools[t.id];
+ if(!pool)return null; /* prof系は profQ の文面を使う */
+ let q=optPick(p,pool);
+ if(bridge&&last&&last!==t.id&&!p._bridgeUsed&&(p.outcome!=='parallel'||mem.lastDay===G.day)&&!['ex','emoji','nag','casual','photoReq','brag'].includes(t.id)&&R()<0.35)
+   {q=bridge+q;p._bridgeUsed=true}
+ return{q,meta:last===t.id?'follow':'topic'};
+}
+
 function makeOptions(p){
  const inParallel=p.outcome==='parallel';
  let pool=THEMES.filter(t=>inParallel||!t.risky);
@@ -597,25 +825,34 @@ function makeOptions(p){
    sig.includes('marriedTell')||sig.includes('yariTell')?'marriage':
    sig.includes('multiTell')?'work':null;
  const opts=[];
+ p.profQ=profOptionData(p);
+ const profIds=['profIntro','profPref','profTag'].filter(id=>rest.some(t=>t.id===id));
+ const recent=p.asked.slice(-2);
  const add=id=>{const t=rest.find(x=>x.id===id);if(t&&!opts.includes(t))opts.push(t)};
  if(inParallel){
-   /* 安全な信頼づくり1つ＋通常1つ＋地雷かもしれない攻め1つ */
-   add(p.favTheme);add('holiday');
+   /* 安全な信頼づくり1つ＋通常1つ（時々プロフィール突っ込み）＋地雷かもしれない攻め1つ */
+   add(p.favTheme);
+   if(profIds.length&&R()<0.62)add(pick(profIds));else add('holiday');
    const risky=rest.filter(t=>t.risky);
    if(risky.length&&R()<0.8)opts.push(pick(risky));
-   const others=rest.filter(t=>!opts.includes(t)&&!t.risky);
-   while(opts.length<3&&others.length)opts.push(others.splice(Math.floor(R()*others.length),1)[0]);
+   const others=rest.filter(t=>!opts.includes(t)&&!t.risky).sort((a,b)=>(recent.includes(a.id)?1:0)-(recent.includes(b.id)?1:0));
+   while(opts.length<3&&others.length){const pool=others.filter(t=>!recent.includes(t.id));const src=pool.length?pool:others;const t=src[Math.floor(R()*src.length)];others.splice(others.indexOf(t),1);opts.push(t)}
    /* 並びをシャッフルして地雷の位置で分からないように */
    for(let i=opts.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
  }else{
    add('holiday');
    if(probeId&&R()<0.85)add(probeId);
+   if(profIds.length&&opts.length<3&&R()<0.65)add(pick(profIds));
    const others=rest.filter(t=>!opts.includes(t));
    while(opts.length<3&&others.length)opts.push(others.splice(Math.floor(R()*others.length),1)[0]);
  }
  if(opts.length<3){const extra=THEMES.filter(t=>(inParallel||!t.risky)&&!opts.includes(t));
    while(opts.length<3&&extra.length)opts.push(extra.splice(Math.floor(R()*extra.length),1)[0])}
  p.options=opts.slice(0,3).map(t=>t.id);
+ p._optUsed=[];p._bridgeUsed=false;p.optionTexts={};p.optionMeta={};
+ for(const id of p.options){const t=THEMES.find(x=>x.id===id);const c=contextualQ(p,t);
+   if(c){p.optionTexts[id]=c.q;p.optionMeta[id]=c.meta}}
+ p._optUsed=null;p._bridgeUsed=false;
 }
 function V(p,arr){
  /* 同じ相手に同じ文面を繰り返さない */
@@ -624,8 +861,41 @@ function V(p,arr){
  p.seenTexts=p.seenTexts||[];p.seenTexts.push(t);
  return t;
 }
-function answer(p,theme){
+/* 一言返信系の解凍アーク: 序盤は一言、やり取り・信頼・デートが積むほど
+   返信が長くなり、質問が返ってくるようになる。正体（type/danger）では
+   変えないので、解凍の有無から真偽は漏れない。観察できるのは文面だけ。 */
+function thawLevel(p){
+ if(!p||p.arch!=='oneWord')return 2;
+ const talks=(p.asked?p.asked.length:0)+(p.talkCount||0)+(p.dates||0)*2;
+ const score=talks+(p.trust>=55?2:p.trust>=45?1:0)+(p.affection>=65?1:0);
+ return score>=9?2:score>=5?1:0;
+}
+function voice(p,text){
+ /* 一言返信系の「声」を全返信で揃える: 解凍前は一文、途中は二文まで */
+ if(!p||p.arch!=='oneWord'||!text)return text;
+ const lv=thawLevel(p);if(lv>=2)return text;
+ const parts=text.split('。').filter(x=>x.trim());
+ if(parts.length<=1)return text;
+ return parts.slice(0,lv===0?1:2).join('。')+'。';
+}
+function thawMid(p,theme){
+ /* 解凍途中（lv1）で短文に足す一文。テーマごとの具体＋たまに聞き返し */
+ const m={holiday:()=>V(p,['最近も続いてます。そちらは休み、どうしてますか？','今週もやりました。そちらは最近、どうですか？','続いてます。聞いてくれて嬉しいです。']),
+  work:()=>p.busy>=3?'夜勤明けは寝てます。連絡は夜が中心です。':'夜は自分の時間です。そちらは忙しいですか？',
+  money:()=>p.danger==='meshimoku'?'行ってみたいお店があって。素敵なところがいいです。':'話しやすいところがいいです。そちらはどうですか？',
+  marriage:()=>p.intent>=2?'時期も、少し考えてます。そちらはどうですか？':'焦ってはいないです。いい人がいれば、です。',
+  photo:()=>p.danger==='photo'?'…すみません。実物は、会ってからで。':'雰囲気は変わってないと思います。',
+  contact:()=>V(p,['急かされなければ大丈夫です。そちらのペースも教えてください。','返信は短いですけど、ちゃんと返します。']),
+  habit:()=>'生活リズムは安定してます。そちらは朝型ですか？',
+  values:()=>V(p,['急かす人は苦手です。そちらはどうですか？','地味ですけど、大事にしてます。','そちらは、何を大事にしてますか？']),
+  profIntro:()=>'読んでくれて、嬉しいです。',
+  profPref:()=>'書いた通りです。そちらはどうですか？',
+  profTag:()=>hobbyEp(p)+'。'}[theme];
+ return m?m():'';
+}
+function answer(p,theme,variant,meta){
  let chips=[];let delta=4,text='';
+ const v=variant||0;
  const repeat=p.asked.filter(x=>x===theme).length>=2;
  const riskyAnswers={
   ex:['前のことは、あまり話したくないです…。今の話をしましょう。','別れた理由ですか…。ちょっと重い話になっちゃいますね。','前の人の話を聞きたいんですか？少し複雑な気持ちです。','過去の恋愛は、もう少し仲良くなってからでもいいですか？'],
@@ -637,116 +907,241 @@ function answer(p,theme){
   brag:['そうなんですね。仕事が順調なのはいいことですね。','へえ…。私は、人の話を聞くのが好きな人に惹かれます。','自慢できるのは素敵ですけど、私は中身を見たい派です。']};
  if(riskyAnswers[theme]){
    text=V(p,riskyAnswers[theme]);
-   /* 踏まなければ「踏み込めた」分だけ距離が縮む。地雷回避は攻めの判断 */
-   delta=theme==='brag'?(G.mori.income>=3?6:3):9;
-   chips.push({t:'💬 距離感を測ってる反応',c:'info'});
-   if(p.arch==='emoji'&&theme==='emoji'){text+='😆';delta=13;chips=[{t:'💡 ノリが合ってる。踏み込んで正解',c:''}]}
-   if(p.danger==='yarimoku'&&theme==='casual'){text=V(p,['いいですね！夜に飲みに行きましょう。','そのノリ、好きです。今週末どうですか？']);delta=13;chips=[{t:'⚠️ 距離の詰め方が早い',c:'warn'}]}
-   if(p.type==='hidden'&&theme==='family'){text+=' でも、聞いてくれるのは嬉しいです。';delta=11}
-   if(p.criteria.includes('sincere')&&theme==='brag'){delta=1;chips=[{t:'👀 誠実さで採点されてる。自慢は逆効果',c:'warn'}]}
-   if(p.criteria.includes('income')&&theme==='brag'){delta=11;chips=[{t:'💰 年収アピールが刺さった。でも盛りは台帳に残る',c:'info'}]}
+   /* 攻めの選択肢は、相手のノリと合った時だけ伸びる。防御的な返事は報酬にならない */
+   delta={ex:4,emoji:3,nag:2,casual:3,photoReq:3,family:5,brag:(G.mori.income>=3?5:2)}[theme];
+   chips.push({t:'💬 返事は短めで、少し距離を取られた',c:'info'});
+   if(p.arch==='emoji'&&theme==='emoji'){text+='😆 同じノリですね！';delta=12;chips=[{t:'💡 絵文字のノリが合って、返事が長くなった',c:''}]}
+   if(p.danger==='yarimoku'&&theme==='casual'){text=V(p,['いいですね！夜に飲みに行きましょう。','そのノリ、好きです。今週末どうですか？']);delta=12;chips=[{t:'⚠️ 誘いに即答で、夜の話になった',c:'warn'}]}
+   if(p.type==='hidden'&&theme==='family'){text+=' でも、聞いてくれるのは嬉しいです。';delta=8;chips=[{t:'💡 家族の話を、少しだけしてくれた',c:''}]}
+   if(p.criteria.includes('sincere')&&theme==='brag'){delta=0;chips=[{t:'👀 自慢話のあと、返事が素っ気なくなった',c:'warn'}]}
+   if(p.criteria.includes('income')&&theme==='brag'){delta=10;chips=[{t:'💰 年収の話に食いついてきた。盛りは台帳に残る',c:'info'}]}
+   if(p.arch==='oneWord'&&delta<9)text=voice(p,text);
    return{text,chips,delta};
  }
  const probe=(theme==='money'||theme==='photo');
+ if(theme==='profIntro'||theme==='profPref'||theme==='profTag'){
+   const info=(p.profQ||{})[theme]||{kind:'',quote:''};
+   if(theme==='profPref'&&info.kind==='お会計'){
+     if(p.danger==='meshimoku'){text=V(p,['「男性が全て奢る」って、正直に書いちゃいました。美味しいお店に連れて行ってほしいです。','お会計は、余裕のある人に奢ってもらえると嬉しいです。行ってみたいお店があって。']);chips.push({t:'⚠️ お会計設定を突っ込んだら、店の話になった',c:'warn'});p.suspicion+=2;delta=1}
+     else if(p.type==='takanozomi'){text=V(p,['生活水準の合う方と進みたいので、正直に書きました。','お店選びも含めて、感覚が合う方と進みたいんです。']);chips.push({t:'⚠️ お会計設定の理由が「生活水準」だった',c:'warn'});p.suspicion+=1;delta=shownIncome()>=p.demandIncome?6:1}
+     else if(p.prefs[0].v==='割り勘でOK'){text=V(p,['割り勘で大丈夫って書いた通りです。無理のない関係がいいです。','お互い無理しないのが一番だと思って、割り勘でOKにしました。']);chips.push({t:'💡 「割り勘でOK」の理由まで答えた',c:''});delta=6}
+     else{text=V(p,['そのあたりは、相手と相談して決めたいです。','無理のない範囲で、という感じです。']);delta=4;chips.push({t:'💬 お会計の考え方を答えた',c:'info'})}
+   }else if(theme==='profPref'&&info.kind==='結婚観'){
+     if(p.intent>=2){text=V(p,['「'+info.quote+'」って書いた通り、真剣に考えてます。'+surname()+'さんはどうですか？','結婚観は正直に書きました。時期も含めて、前向きです。']);chips.push({t:'💡 結婚観の設定通り、具体的に答えた',c:''});delta=6}
+     else if(p.danger==='married'||p.danger==='yarimoku'){text=V(p,['結婚観ですか…。まずは楽しく話せたら、という感じです。','その設定は、なんとなくで選びました。深い意味はないです。']);chips.push({t:'⚠️ 結婚観の設定を突っ込んだら、話を逸らされた',c:'warn'});p.suspicion+=2;delta=1}
+     else{text=V(p,['いい人がいれば、という感じで書きました。','焦ってはいないですけど、前向きではあります。']);delta=4;chips.push({t:'💬 結婚観の設定について答えた',c:'info'})}
+   }else if(theme==='profPref'){
+     const byKind={'初回デート':'最初は'+info.quote+'が理想です。話しやすいところがいいですね。',
+       '休日の過ごし方':'休みは「'+info.quote+'」な過ごし方が多いです。'+hobbyEp(p),
+       '連絡の頻度':'連絡は「'+info.quote+'」くらいが心地いいです。無理のないペースで。',
+       '会える時間':'会えるのは「'+info.quote+'」が中心です。仕事の都合で。',
+       'お酒':'お酒は「'+info.quote+'」くらいです。無理に飲むのは苦手で。',
+       '子供':'子供のことは「'+info.quote+'」と思ってます。相手と相談したいです。'};
+     text=byKind[info.kind]||('「'+info.quote+'」って書いた通りです。');
+     if(p.danger==='married'&&info.kind==='会える時間'){chips.push({t:'⚠️ 会える時間が偏っている理由は曖昧だった',c:'warn'});p.suspicion+=1;delta=2}
+     else if(p.danger==='yarimoku'&&info.kind==='お酒'){text='お酒大好きです。今度、夜に飲みに行きましょうよ。';chips.push({t:'⚠️ お酒の設定から夜の誘いになった',c:'warn'});p.suspicion+=2;delta=1}
+     else{delta=5;chips.push({t:'💡 設定の理由を、自分の言葉で答えた',c:''})}
+   }else if(theme==='profTag'){
+     if(info.kind===p.hobby){const e=hobbyEp(p);text=V(p,['#'+info.kind+'、本当に好きなんです。'+e,'タグまで見てくれたんですね。'+e]);delta=6;chips.push({t:'💡 タグの趣味の話が具体的に続いた',c:''})}
+     else if(info.kind.includes('コミュニティ')){const e=jobEp(p);text=V(p,['同じ仕事の人と、たまに情報交換してます。'+e,'コミュニティはゆるく入ってます。'+e]);delta=5;chips.push({t:'💬 仕事コミュニティの話をしてくれた',c:'info'})}
+     else if(info.kind==='結婚に前向き'){text=p.intent>=2?V(p,['結婚には前向きです。だからこそ、相手は慎重に選びたいです。','前向きだからこそ、誠実な人と進みたいです。']):V(p,['前向きではありますけど、焦ってはいないです。','いい人がいれば、という感じです。']);delta=p.intent>=2?6:4;chips.push({t:'💬 「結婚に前向き」のタグについて答えた',c:'info'})}
+     else{text=V(p,['#'+info.kind+'は本当です。'+hobbyEp(p),'そのタグ、見てくれたんですね。嬉しいです。']);delta=5;chips.push({t:'💡 タグを見てたのが伝わった',c:''})}
+     if(p.danger==='gyosha'){text='タグ見てくれてありがとうございます✨素敵な出会いを探してます✨';chips.push({t:'⚠️ タグの質問にも定型文が返ってきた',c:'warn'});p.suspicion+=2;delta=0}
+   }else{ /* profIntro */
+     if(p.danger==='multi'){text=V(p,['あの文章、書きました。自己投資を始めてから、人生が変わったんです。興味ありますか？','コミュニティとの出会いで考え方が変わって。'+surname()+'さんも前向きな方ですか？']);chips.push({t:'⚠️ 自己紹介文を突っ込んだら、勧誘の話になった',c:'warn'});p.suspicion+=2;delta=1}
+     else if(p.danger==='meshimoku'){text=V(p,['美味しいお店のリスト、実は溜まってるんです。連れて行ってくれますか？','グルメな方に惹かれるって書いた通りです。素敵なお店、知ってますか？']);chips.push({t:'⚠️ 自己紹介文の「お店」話が本気だった',c:'warn'});p.suspicion+=2;delta=1}
+     else if(p.danger==='yarimoku'){text=V(p,['堅苦しいのは苦手って書いた通りです。まずは楽しく飲みましょう。','ノリの合う人がいいんです。今週末、何してますか？']);chips.push({t:'⚠️ 自己紹介文通り、夜・飲みの話になった',c:'warn'});p.suspicion+=2;delta=1}
+     else if(p.danger==='married'){text=V(p,['連絡の時間帯は仕事の都合で…。日中が中心になります。','平日昼間が連絡しやすいのは、本当です。理由は仕事で。']);chips.push({t:'⚠️ 連絡時間帯の理由が曖昧だった',c:'warn'});p.suspicion+=1;delta=2}
+     else if(p.danger==='photo'){text=V(p,['写真の説明、正直に書きました。少し前の写真ですけど…。','自撮りが苦手なのは本当です。加工も少しだけ。']);chips.push({t:'⚠️ 写真の説明を突っ込んだら、時期が曖昧だった',c:'warn'});p.suspicion+=2;delta=1}
+     else if(p.danger==='gyosha'){text='プロフィール見てくれてありがとうございます✨よろしくお願いします✨';chips.push({t:'⚠️ 自己紹介文の質問に定型文が返ってきた',c:'warn'});p.suspicion+=2;delta=0}
+     else if(p.type==='hidden'){text=V(p,['あ、その文章…下手ですけど本当です。読んでくれて嬉しいです。','プロフィール、頑張って書いたところです。'+hobbyEp(p)]);chips.push({t:'💡 自己紹介文を読んでたのが、かなり伝わった',c:''});delta=7}
+     else if(p.type==='takanozomi'){text=V(p,['将来の生活のことは、正直に書きました。感覚の合う方と進みたいです。','条件というより、生活の感覚が合うかどうかだと思ってます。']);chips.push({t:'⚠️ 自己紹介文の中心は生活水準の話だった',c:'warn'});delta=shownIncome()>=p.demandIncome?6:1}
+     else{const e=hobbyEp(p),j=jobEp(p);text=V(p,['あ、それ書きましたね。'+e,'読んでくれたんですね。'+j]);delta=p.quality>=4?6:5;chips.push({t:'💡 プロフィールを読んでるのが伝わった',c:''})}
+   }
+   if(p.arch==='oneWord'&&delta>0){
+     const lv=thawLevel(p);
+     if(lv===0)text=V(p,['書いた通りです','あ、それ本当です','プロフィール通りです']);
+     else if(lv===1)text=V(p,['書いた通りです。読んでくれて嬉しいです','あ、それ本当です。'+p.hobby+'の話ならできます','プロフィール通りです。ありがとうございます'])+' '+thawMid(p,theme);
+     /* lv2 は元の文面のまま（具体的に語るようになる） */
+   }
+   if(p.suspicion>=3)p.knownDanger=true;
+   return{text,chips,delta};
+ }
  if(theme==='holiday'){
-   text=V(p,['休みの日は'+p.hobby+'をすることが多いです。','予定がない日は家でゆっくりして、たまに'+p.hobby+'をします。',
+   if(v===1)text=V(p,['最近も'+p.hobby+'してますよ。先週も行きました。','やってます！'+p.hobby+'が一番の息抜きです。',p.hobby+'は続いてます。'+surname()+'さんは最近どうですか？']);
+   else if(v===2)text=V(p,['次の休みは'+p.hobby+'の予定です。楽しみにしてて。','まだ決めてないですけど、'+p.prefs[2].v+'な過ごし方が理想です。','次の休みはゆっくりして、時間があれば'+p.hobby+'かな。'+surname()+'さんは？']);
+   else text=V(p,[p.hobby==='犬と過ごすこと'?'休みの日は犬と過ごすことが多いです。':'休みの日は'+p.hobby+'をすることが多いです。','予定がない日は家でゆっくりして、たまに'+p.hobby+'をします。',
      p.hobby+'でリフレッシュしてます。'+surname()+'さんはどうですか？',
      '最近は'+p.hobby+'にハマってて。休みが待ち遠しいです。',
      p.hobby+'をしたり、友達とごはんに行ったり。'+surname()+'さんの休みはどんな感じですか？']);
-   delta=7;chips.push({t:'💡 趣味の話が合ってる',c:''});
-   if(p.type==='hidden'){text+=V(p,[' あまり上手く話せなくてすみません…でも、話すのは好きです。',' 文章下手ですけど、こうやって聞いてくれるの嬉しいです。']);chips.push({t:'💡 不器用だけど誠実そう',c:''});delta+=2}
-   if(p.criteria.includes('talk')){text+=' 会話が続く人って、いいですよね。';chips.push({t:'👀 会話の質で採点されてる',c:'info'})}
+   delta=7;chips.push({t:'💡 '+p.hobby+'の話が続いた',c:''});
+   if(p.type==='hidden'){text+=V(p,[' あまり上手く話せなくてすみません…でも、話すのは好きです。',' 文章下手ですけど、こうやって聞いてくれるの嬉しいです。']);chips.push({t:'💡 文章は不器用だが、返事は丁寧',c:''});delta+=2}
+   if(p.criteria.includes('talk')){text+=' 会話が続く人って、いいですよね。';chips.push({t:'👀 「会話が続く人がいい」と言った',c:'info'})}
  }
  if(theme==='work'){
-   text=p.busy>=3?V(p,['正直、かなり忙しいです。でも仕事自体は好きですよ。','夜勤もあるので生活は不規則です。でも、やりがいはあります。','忙しいですけど、休みの日はしっかり切り替えます。'])
+   if(v===1)text=p.busy>=3?V(p,['終わるのは遅めです。夜勤の日は朝帰りです。','だいたい20時過ぎですね。シフト次第です。','不規則です。連絡は夜か休みの日が中心になります。'])
+     :V(p,['だいたい18時過ぎには終わります。','定時で帰れる日が多いです。夜は自分の時間です。','19時くらいですね。残業は少なめです。']);
+   else if(v===2)text=V(p,['誰かの役に立てたな、と思う瞬間ですね。地味ですけど。','任された仕事をやり切った時です。'+surname()+'さんはどうですか？','人と関わる場面が多いので、感謝されると嬉しいです。']);
+   else text=p.busy>=3?V(p,['正直、かなり忙しいです。でも仕事自体は好きですよ。','夜勤もあるので生活は不規則です。でも、やりがいはあります。','忙しいですけど、休みの日はしっかり切り替えます。'])
      :V(p,['忙しい時期もありますが、休みはちゃんと取れてます。','仕事は真面目にやってます。残業は少なめです。','平日は仕事、週末は自分の時間、という生活です。']);
-   if(p.danger==='married'){text+=' 平日夜か週末の昼なら会いやすいです。';chips.push({t:'⚠️ 会える時間帯が限られてる',c:'warn'});p.suspicion+=2}
-   if(p.danger==='multi'){text+=V(p,[' 最近は将来のために、副収入の勉強もしてて。興味ありますか？',' 仕事以外に、人生を変える学びも始めたんです。']);chips.push({t:'⚠️ 副収入の話が出てきた',c:'warn'});p.suspicion+=2}
-   if(p.danger==='gyosha'){text='お仕事頑張ってます✨素敵な出会いを探してます✨';chips.push({t:'⚠️ 定型文っぽい',c:'warn'});p.suspicion+=1}
-   if(p.busy>=3)chips.push({t:'⚠️ 忙しくて会う時間は少なそう',c:'warn'});
-   if(p.criteria.includes('income')){text+=' '+surname()+'さんのお仕事は順調ですか？';chips.push({t:'👀 仕事・安定感で採点されてる',c:'info'})}
+   if(p.danger==='married'){text+=' 平日夜か週末の昼なら会いやすいです。';chips.push({t:'⚠️ 会える時間帯が「平日夜か週末の昼」に限られた',c:'warn'});p.suspicion+=2}
+   if(p.danger==='multi'){text+=V(p,[' 最近は将来のために、副収入の勉強もしてて。興味ありますか？',' 仕事以外に、人生を変える学びも始めたんです。']);chips.push({t:'⚠️ 副収入・学びの話が出てきた',c:'warn'});p.suspicion+=2}
+   if(p.danger==='gyosha'){text='お仕事頑張ってます✨素敵な出会いを探してます✨';chips.push({t:'⚠️ 質問と関係ない定型文が返ってきた',c:'warn'});p.suspicion+=1}
+   if(p.busy>=3)chips.push({t:'🕐 仕事は忙しく、会える日は少なそうだと言った',c:'info'});
+   if(p.criteria.includes('income')){text+=' '+surname()+'さんのお仕事は順調ですか？';chips.push({t:'👀 あなたの仕事・安定感を聞いてきた',c:'info'})}
    delta=5;
  }
  if(theme==='money'){
-   if(p.danger==='meshimoku'){text=V(p,['焼肉とかお寿司とか、美味しいところが好きです！気になってるお店があるんです。','せっかくなら美味しいお店がいいですよね。コース料理とか好きです。','素敵なお店でゆっくり話せるのが理想です。予約、取れますか？']);chips.push({t:'⚠️ 高い店の話ばかり。メシモクかも',c:'warn'});p.suspicion+=3;delta=1}
-   else if(p.type==='takanozomi'){text=V(p,['生活水準が合う方と進みたいので、お店選びも大事だと思ってます。','せっかくの時間ですから、素敵なお店がいいですよね。']);chips.push({t:'⚠️ 条件提示が多い。高望みかも',c:'warn'});p.suspicion+=1;delta=shownIncome()>=p.demandIncome?6:0}
-   else if(p.quality>=4){text=V(p,['美味しいごはんは好きですけど、無理のない範囲で。割り勘でも全然大丈夫ですよ。','お店は雰囲気より、話しやすいところがいいです。お会計は割り勘で。','背伸びしたお店より、落ち着くところが好きです。']);chips.push({t:'💡 お金の感覚がまとも',c:''});delta=7}
-   else{text=V(p,['美味しいものは好きです。普通のお店で十分ですよ。','カフェとか、気軽なところが好きです。','美味しければ、値段は気にしない派です。']);delta=4;chips.push({t:'💡 お金の感覚は普通',c:''})}
+   if(p.danger==='meshimoku'){text=V(p,['焼肉とかお寿司とか、美味しいところが好きです！気になってるお店があるんです。','せっかくなら美味しいお店がいいですよね。コース料理とか好きです。','素敵なお店でゆっくり話せるのが理想です。予約、取れますか？']);chips.push({t:'⚠️ 高い店の名前が次々に出てきた',c:'warn'});p.suspicion+=3;delta=1}
+   else if(p.type==='takanozomi'){text=V(p,['生活水準が合う方と進みたいので、お店選びも大事だと思ってます。','せっかくの時間ですから、素敵なお店がいいですよね。']);chips.push({t:'⚠️ 生活水準・条件の話が続いた',c:'warn'});p.suspicion+=1;delta=shownIncome()>=p.demandIncome?6:0}
+   else if(p.prefs[0].v==='割り勘でOK'){text=V(p,['美味しいごはんは好きですけど、無理のない範囲で。割り勘でも全然大丈夫ですよ。','お店は雰囲気より、話しやすいところがいいです。お会計は割り勘で。','背伸びしたお店より、落ち着くところが好きです。']);chips.push({t:'💡 「割り勘で大丈夫」と自分から言った',c:''});delta=7}
+   else{text=V(p,['美味しいものは好きです。普通のお店で十分ですよ。','カフェとか、気軽なところが好きです。','美味しければ、値段は気にしない派です。']);delta=4;chips.push({t:'💬 お店の希望は「普通のところ」と言った',c:'info'})}
+   if(v===2&&p.danger!=='meshimoku')text+=' 雰囲気より、話しやすさ重視です。';
  }
  if(theme==='marriage'){
-   if(p.intent>=2){text=V(p,['結婚は真剣に考えてます。'+(p.intent>=3?'1年以内に、いい人と進めたら。':'2年以内には、と思ってます。'),
+   if(p.intent>=2){text=v===1?V(p,['穏やかに暮らして、休みは一緒に出かけられる生活が理想です。','お互い仕事を続けながら、家ではゆっくりできる家庭がいいです。'])
+     :v===2?V(p,[(p.intent>=3?'1年以内に、いい人と進めたらと思ってます。':'2年以内には、と思ってます。'),'年齢というより、相手が決まったら早めに進みたいです。'])
+     :V(p,['結婚は真剣に考えてます。'+(p.intent>=3?'1年以内に、いい人と進めたら。':'2年以内には、と思ってます。'),
      '将来は家庭を持ちたいです。'+surname()+'さんはどう考えてますか？',
-     '結婚は前向きです。ただ、焦って相手を間違えたくはないです。']);chips.push({t:'💡 結婚観が合ってる',c:''});delta=8}
-   else if(p.danger==='married'){text=V(p,['結婚は…まだ先かなと思ってます。まずは楽しく話せたら。','今は仕事が忙しくて。結婚の話は、また今度でも。']);chips.push({t:'⚠️ 結婚の話を避けてる',c:'warn'});p.suspicion+=2;delta=1}
-   else if(p.danger==='yarimoku'){text=V(p,['結婚はまだ考えてないですね。まずは楽しく飲めたら。','堅い話は置いといて、まずは会いましょうよ。']);chips.push({t:'⚠️ 結婚願望はなさそう',c:'warn'});p.suspicion+=2;delta=1}
-   else{text=V(p,['いい人がいれば、という感じです。焦ってはいないです。','結婚は、相手次第かなと思ってます。']);delta=4;chips.push({t:'💬 結婚は焦ってなさそう',c:'info'})}
-   if(p.criteria.includes('marriage')&&p.intent>=2){text+=' 本気度って、言葉より行動に出ますよね。';chips.push({t:'👀 結婚への本気度を測られてる',c:'info'})}
+     '結婚は前向きです。ただ、焦って相手を間違えたくはないです。']);
+     chips.push({t:'💡 結婚の時期まで具体的に答えた',c:''});delta=8}
+   else if(p.danger==='married'){text=V(p,['結婚は…まだ先かなと思ってます。まずは楽しく話せたら。','今は仕事が忙しくて。結婚の話は、また今度でも。']);chips.push({t:'⚠️ 結婚の話題を、はっきり避けた',c:'warn'});p.suspicion+=2;delta=1}
+   else if(p.danger==='yarimoku'){text=V(p,['結婚はまだ考えてないですね。まずは楽しく飲めたら。','堅い話は置いといて、まずは会いましょうよ。']);chips.push({t:'⚠️ 結婚の話を飲みの誘いにすり替えた',c:'warn'});p.suspicion+=2;delta=1}
+   else{text=V(p,['いい人がいれば、という感じです。焦ってはいないです。','結婚は、相手次第かなと思ってます。']);delta=4;chips.push({t:'💬 結婚は「いい人がいれば」と答えた',c:'info'})}
+   if(p.criteria.includes('marriage')&&p.intent>=2){text+=' 本気度って、言葉より行動に出ますよね。';chips.push({t:'👀 あなたの結婚への本気度を聞いてきた',c:'info'})}
  }
  if(theme==='photo'){
-   if(p.danger==='photo'){text=V(p,['あれは少し前の写真で…加工も少ししてます。会ったら印象違うかもです。','写真は盛れてるやつを選んでます。実物は…お楽しみに。']);chips.push({t:'⚠️ 写真と実物が違いそう',c:'warn'});p.suspicion+=3;delta=0}
-   else if(p.type==='hidden'){text=V(p,['去年の旅行の写真です。だいたいこんな感じですよ。','写真は苦手で、あれが一番マシなやつです。盛ってはないです。']);chips.push({t:'💡 写真に正直',c:''});delta=6}
-   else if(p.lieKind==='photo'){text='友達に撮ってもらった写真です。少しだけ加工してますけど…。';delta=4;chips.push({t:'💬 写真は少し盛ってるみたい',c:'info'});p.lieSuspect+=1}
-   else{text=V(p,['友達に撮ってもらった写真です。だいたいこんな感じです。','去年の写真ですけど、雰囲気は変わってないと思います。']);delta=4;chips.push({t:'💡 写真の説明は自然',c:''})}
-   if(p.criteria.includes('clean')){text+=' 清潔感って大事ですよね。';chips.push({t:'👀 清潔感で採点されてる',c:'info'})}
+   const place={ 'カフェ巡り':'気になってたカフェ','旅行':'去年の旅行先','登山':'山の頂上','写真':'散歩中の公園','犬と過ごすこと':'実家'}[p.hobby]||'休みの日に出かけた先';
+   if(p.danger==='photo'){text=v===0?V(p,['あれは…前に出かけた時の写真で。場所は、えっと、思い出せなくて。','写真の場所ですか？友達が撮ってくれたやつで、詳しくは覚えてないです。'])
+       :v===1?V(p,['少し前の写真で…加工も少ししてます。会ったら印象違うかもです。','最近の、ではないです。盛れてるやつを選んでます。'])
+       :V(p,['友達に撮ってもらいました。実物は…お楽しみに。','撮ってもらった写真です。加工は、少しだけ。']);
+     chips.push({t:'⚠️ 写真の時期・場所の答えが曖昧だった',c:'warn'});p.suspicion+=3;delta=0}
+   else if(p.type==='hidden'){text=v===0?'去年の旅行の写真です。だいたいこんな感じですよ。':v===1?'去年の写真です。盛ってはないです。':'友達に撮ってもらった、一番マシなやつです。';
+     chips.push({t:'💡 写真は「去年のもの」と時期まで答えた',c:''});delta=6}
+   else if(p.lieKind==='photo'){text=v===0?place+'で撮った写真です。少しだけ加工してますけど…。':'友達に撮ってもらった写真です。少しだけ加工してますけど…。';delta=4;chips.push({t:'💬 写真は「少し加工してる」と言った',c:'info'});p.lieSuspect+=1}
+   else{text=v===0?place+'で撮った写真です。だいたいこんな感じです。':v===1?'去年の写真ですけど、雰囲気は変わってないと思います。':'友達に撮ってもらった写真です。普段もだいたいこんな感じです。';
+     delta=4;chips.push({t:'💬 写真の場所・時期を具体的に答えた',c:'info'})}
+   if(p.criteria.includes('clean')){text+=' 清潔感って大事ですよね。';chips.push({t:'👀 清潔感の話を自分から出した',c:'info'})}
  }
  if(theme==='contact'){
-   if(p.arch==='oneWord'){text=V(p,['ゆっくりで大丈夫です。','マイペースで大丈夫ですよ。']);chips.push({t:'💡 一言返信だけど、誠実さが伝わる',c:''});delta=4}
-   else if(p.busy>=3){text=V(p,['仕事中は返せないことも多いです。でも、夜には返します。','返信は夜にまとめてになります。急かされないと助かります。']);chips.push({t:'⚠️ 返信は遅めになりそう',c:'warn'});delta=4}
-   else{text=V(p,['毎日少しずつ話せたら嬉しいです。無理のないペースで。','連絡はマメな方です。'+surname()+'さんはどうですか？','短くても、毎日やり取りできると安心します。']);chips.push({t:'💡 連絡のペースが合いそう',c:''});delta=7}
-   if(p.danger==='gyosha'){text+=' 他のアプリでも話せますよ？LINE交換しませんか？';chips.push({t:'⚠️ すぐ外部連絡に誘ってくる',c:'bad'});p.suspicion+=3;delta=0}
-   if(p.danger==='married'){text+=' 夜は返信できないことが多いです。';chips.push({t:'⚠️ 夜に連絡が取れない',c:'warn'});p.suspicion+=1}
+   if(v===2){text=p.danger==='gyosha'?'電話でも大丈夫ですよ？LINE交換しませんか？':p.arch==='oneWord'?'メッセージ派です。電話は苦手で。':p.danger==='married'?'メッセージ派です。電話は日中なら…。':V(p,['メッセージ派です。仲良くなったら電話も嬉しいです。','最初はメッセージで、慣れたら電話もいいですね。']);
+     chips.push({t:'💬 連絡手段は「メッセージ派」と答えた',c:'info'});delta=5}
+   else if(p.arch==='oneWord'){text=V(p,['ゆっくりで大丈夫です。','マイペースで大丈夫ですよ。']);chips.push({t:'💬 返信は短いが、毎回返ってくる',c:'info'});delta=4}
+   else if(p.busy>=3){text=V(p,['仕事中は返せないことも多いです。でも、夜には返します。','返信は夜にまとめてになります。急かされないと助かります。']);chips.push({t:'🕐 返信は夜にまとめて、と言った',c:'info'});delta=4}
+   else{text=v===1?V(p,['相手のペースに合わせる派です。急かすのは苦手で。','無理のないペースが一番です。返せない日は一言くれると安心します。'])
+     :V(p,['毎日少しずつ話せたら嬉しいです。無理のないペースで。','連絡はマメな方です。'+surname()+'さんはどうですか？','短くても、毎日やり取りできると安心します。']);
+     chips.push({t:'💬 連絡の希望ペースを具体的に答えた',c:'info'});delta=7}
+   if(p.danger==='gyosha'&&v!==2){text+=' 他のアプリでも話せますよ？LINE交換しませんか？';chips.push({t:'⚠️ すぐ外部連絡に誘ってきた',c:'bad'});p.suspicion+=3;delta=0}
+   if(p.danger==='gyosha'&&v===2){chips.push({t:'⚠️ すぐ外部連絡に誘ってきた',c:'bad'});p.suspicion+=3;delta=0}
+   if(p.danger==='married'){text+=' 夜は返信できないことが多いです。';chips.push({t:'⚠️ 夜は連絡が取れない、と言った',c:'warn'});p.suspicion+=1}
  }
  if(theme==='habit'){
-   if(p.danger==='yarimoku'){text=V(p,['お酒大好きです。今度、夜に飲みに行きましょうよ。','夜型です。飲みに行ける人、好きですよ。']);chips.push({t:'⚠️ 夜の誘いが早い',c:'warn'});p.suspicion+=2;delta=1}
-   else if(p.danger==='multi'){text=V(p,['健康のために、生活習慣を見直してるんです。素敵な先生に出会って…','体にいい習慣を学んでます。人生が変わりました。']);chips.push({t:'⚠️ 勧誘っぽい話が出てきた',c:'warn'});p.suspicion+=2;delta=1}
-   else{text=V(p,['たまに飲むくらいです。朝型ですね。','お酒はほどほどに。生活リズムは安定してます。','家で少し飲むくらいです。夜更かしは苦手で。','飲み会は好きですけど、終電では帰ります。']);delta=5;chips.push({t:'💡 生活習慣が安定してそう',c:''})}
+   if(p.danger==='yarimoku'){text=V(p,['お酒大好きです。今度、夜に飲みに行きましょうよ。','夜型です。飲みに行ける人、好きですよ。']);chips.push({t:'⚠️ 生活習慣の話が夜の誘いになった',c:'warn'});p.suspicion+=2;delta=1}
+   else if(p.danger==='multi'){text=V(p,['健康のために、生活習慣を見直してるんです。素敵な先生に出会って…','体にいい習慣を学んでます。人生が変わりました。']);chips.push({t:'⚠️ 習慣の話から「先生」「学び」が出てきた',c:'warn'});p.suspicion+=2;delta=1}
+   else{text=v===2?V(p,['休みの日も早起き派です。午前中から動くと得した気分で。','休みはゆっくり寝ます。起きるのは昼前くらい。'])
+     :v===1?V(p,['平日は仕事、夜は家でゆっくり。リズムは安定してます。','朝型ですね。夜更かしは苦手です。'])
+     :V(p,p.prefs[5].v==='よく飲む'?['お酒は好きです。飲み会も楽しいですよ。朝は弱いですけど。','よく飲みます。でも、終電では帰る派です。']
+       :p.prefs[5].v==='飲まない'?['お酒は飲まないです。朝型で、生活リズムは安定してます。','飲まない分、朝は早いです。夜更かしは苦手で。']
+       :p.prefs[5].v==='家で少しだけ'?['家で少し飲むくらいです。夜更かしは苦手で。','お酒は家で少しだけ。朝型ですね。']
+       :['たまに飲むくらいです。朝型ですね。','お酒はほどほどに。生活リズムは安定してます。','飲み会は好きですけど、終電では帰ります。']);
+     delta=5;chips.push({t:'💬 お酒・起床時間まで具体的に答えた',c:'info'})}
  }
  if(theme==='values'){
-   if(p.quality>=4){text=V(p,['誠実さと、約束を守ることですね。あとは、お互いを尊重できること。','嘘をつかないことと、話し合いができること。地味ですけど大事です。','相手のペースを尊重できる人がいいです。急かす人は苦手で。']);chips.push({t:'💡 価値観がまとも',c:''});delta=8}
-   else if(p.type==='takanozomi'){text=V(p,['将来の生活を一緒に考えられること。経済的に安定してることも大事です。','生活の感覚が合うことですね。水準を落としたくはないです。']);chips.push({t:'⚠️ 条件の話が多い',c:'warn'});delta=shownIncome()>=p.demandIncome?6:1}
-   else if(p.danger){text=V(p,['楽しく過ごせることが一番ですね。細かいことは気にしないです。','ノリが合えば、それで十分ですよ。']);delta=2;chips.push({t:'⚠️ 価値観の話がぼんやりしてる',c:'warn'})}
-   else{text=V(p,['思いやりと、話し合えることですね。','約束を守ることと、笑いのツボが合うこと。']);delta=6;chips.push({t:'💡 価値観はまともそう',c:''})}
-   if(p.criteria.includes('sincere')){text+=' プロフィール通りの人だと、安心します。';chips.push({t:'👀 誠実さを見抜こうとしてる',c:'info'})}
+   if(p.quality>=4){text=v===1?V(p,['約束を守る人、話し合いができる人に惹かれます。','誠実で、相手のペースを尊重できる人がいいです。'])
+     :v===2?V(p,['急かさず、嘘のない人ですね。地味ですけど大事です。','一緒にいて、無理しなくていい人が楽です。'])
+     :V(p,['誠実さと、約束を守ることですね。あとは、お互いを尊重できること。','嘘をつかないことと、話し合いができること。地味ですけど大事です。','相手のペースを尊重できる人がいいです。急かす人は苦手で。']);
+     chips.push({t:'💡 大事にしたいことを具体的に語った',c:''});delta=8}
+   else if(p.type==='takanozomi'){text=V(p,['将来の生活を一緒に考えられること。経済的に安定してることも大事です。','生活の感覚が合うことですね。水準を落としたくはないです。']);chips.push({t:'⚠️ 価値観の話が経済条件に寄った',c:'warn'});delta=shownIncome()>=p.demandIncome?6:1}
+   else if(p.danger){text=V(p,['楽しく過ごせることが一番ですね。細かいことは気にしないです。','ノリが合えば、それで十分ですよ。']);delta=2;chips.push({t:'⚠️ 価値観の質問に、具体的な答えがなかった',c:'warn'})}
+   else{text=v===1?V(p,['思いやりがあって、話し合える人に惹かれます。','笑いのツボが合う人がいいですね。'])
+     :V(p,['思いやりと、話し合えることですね。','約束を守ることと、笑いのツボが合うこと。']);
+     delta=6;chips.push({t:'💬 大事にしたいことを言葉にした',c:'info'})}
+   if(p.criteria.includes('sincere')){text+=' プロフィール通りの人だと、安心します。';chips.push({t:'👀 「プロフィール通りだと安心」と言った',c:'info'})}
  }
  if(repeat&&text){text=V(p,['その話、前もしましたね。','あ、それ前にも聞かれました。'])+' '+text;delta=Math.round(delta*0.5)}
- if(p.arch==='oneWord'&&theme!=='contact'&&text.length>26)text=text.split('。')[0]+'。';
+ /* 一言返信系は専用の短文プール（長文の切り捨てで会話が壊れないように） */
+ let burst=false;
+ if(p.arch==='oneWord'){
+   const lv=thawLevel(p);
+   const short={
+    holiday:['休みは'+p.hobby+'してます','だいたい'+p.hobby+'です','家でゆっくりが多いです'],
+    work:p.busy>=3?['忙しいです。夜勤もあります','仕事は詰まってます']:['忙しくないです','定時で帰れます'],
+    money:p.danger==='meshimoku'?['美味しいお店がいいです','焼肉とか好きです']:['普通のお店で大丈夫です','カフェが好きです','割り勘で大丈夫です'],
+    marriage:p.intent>=2?['結婚は考えてます','前向きです']:['まだ考えてないです','いい人がいれば'],
+    photo:p.danger==='photo'?['少し前の写真です','加工してます']:['去年の写真です','だいたいこんな感じです'],
+    contact:v===2?['メッセージ派です','電話は苦手です']:v===1?['合わせる派です。急かすのは苦手で','無理のないペースがいいです']:['ゆっくりで大丈夫です','毎日少しずつが嬉しいです'],
+    habit:p.prefs[5].v==='よく飲む'?['よく飲みます','お酒は好きです']:p.prefs[5].v==='飲まない'?['飲まないです。朝型です','お酒は苦手です']:['たまに飲みます。朝型です','お酒は少しだけです'],
+    values:['誠実な人がいいです','約束を守ることです']}[theme];
+   if(short){
+     const shortText=V(p,short);
+     /* ギャップ萌え: 趣味／得意テーマだけ、解凍前でも急に長文が来ることがある */
+     const memB=memOf(p);
+     const burstTheme=(theme==='holiday'||theme===p.favTheme)&&delta>0&&(p.asked?p.asked.length:0)>=2;
+     if(burstTheme&&R()<(memB.burst?0.28:0.55)){
+       burst=true;memB.burst=(memB.burst||0)+1;
+       text=theme==='holiday'
+         ?'あ、'+p.hobby+'の話なら…。'+hobbyEp(p)+'。つい長くなりました。そちらは最近、どうですか？'
+         :text+' '+hobbyEp(p)+'。…つい長くなりました。';
+       chips.push({t:'💬 その話題だけ、急に長文が来た',c:''});
+     }else if(lv===0)text=shortText;
+     else if(lv===1)text=shortText.replace(/。$/,'')+'。'+thawMid(p,theme);
+     else if(delta>0&&!text.includes('？')&&R()<0.45)text+=' そちらはどうですか？';
+     /* lv2 は元の文面（具体＋聞き返し）＝序盤より情報量が増える */
+   }
+ }
  if(p.arch==='emoji'&&R()<0.7)text+='😊';
  if(p.arch==='selfTalk'&&R()<0.5)text+=V(p,[' 私の話ばかりですみません。でも、こういう話ができるの嬉しいです。',' つい話しすぎちゃいます。聞き上手ですね。']);
- if(p.arch==='money'&&theme!=='money'&&R()<0.45){text+=V(p,[' ところで、美味しいお店とか知ってますか？',' 行ってみたいお店があって。今度どうですか？']);chips.push({t:'⚠️ 話がお店・お金に寄っていく',c:'warn'});p.suspicion+=1}
+ if(p.arch==='money'&&theme!=='money'&&R()<0.45){text+=V(p,[' ところで、美味しいお店とか知ってますか？',' 行ってみたいお店があって。今度どうですか？']);chips.push({t:'⚠️ 話がお店・ごはんに寄っていく',c:'warn'});p.suspicion+=1}
  if(probe&&!p.danger&&p.type!=='takanozomi')delta-=2;
+ /* 定型返答感を消す一言: 相手のタイプ・時期で変わる付け足し（好感度には影響しない） */
+ /* 具体エピソードを足して、採点返事でなく会話にする（好感度には影響しない） */
+ if(p.arch!=='oneWord'&&delta>=4&&text&&R()<0.42){
+   const detail={holiday:()=>hobbyEp(p),work:()=>jobEp(p),
+     money:()=>'話しやすいお店が一番です',
+     marriage:()=>'時期より、相手が大事だと思ってます',
+     contact:()=>p.prefs[1].v.includes('毎日')?'短くても毎日だと安心します':'返せない日は一言あると安心します',
+     habit:()=>p.prefs[5].v==='よく飲む'?'飲み会は好きですけど、終電では帰ります':'無理に飲むのは苦手です',
+     values:()=>p.hobby+'みたいに、続けられることを大事にしてます'}[theme];
+   if(detail){const d=detail();if(d&&!text.includes(d.slice(0,10)))text+=' '+d+'。'}
+ }
+ if(p.arch!=='oneWord'&&delta>=4&&text&&R()<0.34){
+   const tail=p.type==='hidden'?V(p,[' こうやって話せるの、実は嬉しいです。',' 文章下手ですけど、返事はちゃんとしますね。',' 聞いてくれるの、ありがたいです。'])
+     :p.type==='showy'?V(p,[' 丁寧に話してくれる方、安心します。',' 価値観の話ができるの、いいですね。',' 言葉選びが丁寧ですね。'])
+     :p.type==='takanozomi'?V(p,[' 生活の感覚が合うかどうか、大事だと思ってます。',' 将来の話ができる方、いいですね。'])
+     :p.arch==='slow'?V(p,[' 返信遅くてすみません。でも、話すのは楽しいです。',' マイペースですけど、よろしくお願いします。'])
+     :p.arch==='emoji'?V(p,[' 話してて楽しいです😊',' また聞いてくださいね✨'])
+     :daysLeft()<=5?V(p,[' クリスマス、近づいてきましたね。',' 年末の予定、そろそろ決めたい頃ですね。'])
+     :V(p,[' '+surname()+'さんと話すの、楽しいです。',' こういう話ができるの、嬉しいです。',' 最近、寒くなってきましたね。',surname()+'さんの話も聞きたいです。']);
+   if(tail&&!text.includes(tail.trim()))text+=tail;
+ }
  if(p.suspicion>=3)p.knownDanger=true;
- return{text,chips,delta};
+ return{text,chips,delta,burst};
 }
 function judgeChips(p){
+ /* チップは観察できる事実だけ。正体や性格の断定は書かない */
  const chips=[];
- if(p.arch==='oneWord')chips.push({t:'💬 一言返信系',c:'info'});
- if(p.arch==='slow')chips.push({t:'🕐 返信は遅め',c:'info'});
- if(p.arch==='emoji')chips.push({t:'😊 絵文字多め',c:'info'});
- if(p.danger==='meshimoku')chips.push({t:'⚠️ お店の話が多い',c:'warn'});
- if(p.danger==='yarimoku')chips.push({t:'⚠️ 会う話が早い',c:'warn'});
- if(p.danger==='multi')chips.push({t:'⚠️ 前向きアピールが強い',c:'warn'});
- if(p.danger==='gyosha')chips.push({t:'⚠️ 定型文っぽい',c:'warn'});
- if(!p.verified)chips.push({t:'⚠️ 本人確認なし',c:'warn'});
+ if(p.arch==='oneWord')chips.push({t:thawLevel(p)===0?'💬 返信は一言〜二言':thawLevel(p)===1?'💬 返信が少し長くなってきた':'💬 返信に質問が混じるようになった',c:'info'});
+ if(p.arch==='slow'||p.busy>=3)chips.push({t:'🕐 返信ペースは半日〜1日',c:'info'});
+ if(p.arch==='emoji')chips.push({t:'😊 絵文字が多め',c:'info'});
+ if(!p.verified)chips.push({t:'⚠️ 本人確認バッジなし',c:'warn'});
+ if(p.photos<=1)chips.push({t:'📸 写真は1枚だけ',c:'info'});
  const sig=profileSignals(p);
- if(sig.includes('billAll'))chips.push({t:'⚠️ お会計は「全て奢る」設定',c:'warn'});
- if(sig.includes('meshiTell'))chips.push({t:'⚠️ プロフィールがお店・ご馳走寄り',c:'warn'});
- if(sig.includes('multiTell'))chips.push({t:'⚠️ 自己投資・コミュニティの話',c:'warn'});
- if(sig.includes('marriedTell'))chips.push({t:'⚠️ 連絡できる時間帯が偏ってる',c:'warn'});
- if(sig.includes('yariTell'))chips.push({t:'⚠️ 夜・飲みの話が中心',c:'warn'});
+ if(sig.includes('billAll'))chips.push({t:'💬 お会計設定は「'+p.prefs[0].v+'」',c:'info'});
+ if(sig.includes('meshiTell'))chips.push({t:'⚠️ プロフィールにお店・ご馳走の話が多い',c:'warn'});
+ if(sig.includes('multiTell'))chips.push({t:'⚠️ プロフィールに自己投資・コミュニティの話',c:'warn'});
+ if(sig.includes('marriedTell'))chips.push({t:'⚠️ 連絡できる時間帯が偏っている',c:'warn'});
+ if(sig.includes('yariTell'))chips.push({t:'⚠️ プロフィールの中心が夜・飲みの話',c:'warn'});
  if(sig.includes('photoTell'))chips.push({t:'⚠️ 写真の説明が曖昧',c:'warn'});
- if(sig.includes('honestTell'))chips.push({t:'💡 プロフィール文が誠実',c:''});
- if(sig.includes('gemSignal'))chips.push({t:'💡 いいね少なめ・返信率高め',c:''});
- if(p.type==='hidden')chips.push({t:'💡 不器用だけど誠実そう',c:''});
- if(p.type==='showy')chips.push({t:'✨ プロフィール通り丁寧',c:'info'});
- chips.push({t:criteriaHint(p),c:'info'});
+ if(sig.includes('gyoshaTell'))chips.push({t:'⚠️ プロフィールが短く、絵文字だけ目立つ',c:'warn'});
+ if(sig.includes('clumsy'))chips.push({t:'💬 「文章が下手」と自分で書いている',c:'info'});
+ if(p.likes<=30&&p.replyRate>=75)chips.push({t:'💡 いいね少なめ・返信率は高め',c:'info'});
+ if(p.likes>=180)chips.push({t:'♥ もらったいいねが多い',c:'info'});
+ if(/2年以内|1年以内/.test(p.prefs[3].v))chips.push({t:'💬 結婚観は「'+p.prefs[3].v+'」',c:'info'});
  const lh=landmineHint(p);
  if(lh&&!p.landmineKnown)chips.push({t:LANDMINES[lh].clue,c:'info'});
- if(p.caution>=3)chips.push({t:'🛡️ まともだけど慎重。信頼が要る',c:'info'});
- else if(p.caution===0)chips.push({t:'⚡ 会いやすそう。でも軽いかも',c:'warn'});
- if(!chips.length)chips.push({t:'💡 プロフィールと話が合ってる',c:''});
+ if(!chips.length)chips.push({t:'💬 プロフィールと最初の返事に矛盾はない',c:'info'});
  return chips.slice(0,4);
 }
-
 /* ================= 進行 ================= */
 function startRun(){
  G.wallet=G.setup.savings;G.day=1;G.partners=[];G.parallel=[];G.likesToday=3;G.skipsToday=6;G.actionsToday=2;G.confessFails=0;
@@ -761,8 +1156,17 @@ function candidate(){return byId(G.candidateId)}
 function endDay(involvedId){
  /* 放置・冷却 */
  const notes=[];
+ /* ライバル期限切れ: デートか告白で決めなければ取られる */
  for(const p of parallelPartners()){
-   if(p.id===involvedId){p.neglect=0;continue}
+   if(p.rivalDeadline&&G.day>=p.rivalDeadline){
+     p.outcome='taken';G.parallel=G.parallel.filter(id=>id!==p.id);
+     p.msgs.push({who:'them',text:'ごめんなさい。別の方と、進めることにしました。今までありがとうございました。'});
+     notes.push('⚔️ '+p.name+'さんはライバルに取られた…');
+   }
+ }
+ for(const p of parallelPartners()){if(p.decline){p.decline=null;p.needTalk=true}}
+ for(const p of parallelPartners()){
+   if(p.id===involvedId||p.dates>=3){p.neglect=0;continue} /* リーチ相手はクリスマスまで待ってくれる（ダブルリーチを狙える） */
    p.neglect++;
    p.affection=clamp(p.affection-(p.neglect>=4?5:p.neglect>=2?2:1),0,100);
    if(p.neglect>=5||p.affection<=10){
@@ -772,28 +1176,41 @@ function endDay(involvedId){
      p.msgs.push({who:'them',text:p.danger==='meshimoku'?'最近、美味しいお店見つけたんです。いつ誘ってくれるんですか？'
        :p.caution>=3?'お忙しいですか？無理のないペースで大丈夫ですけど、少し寂しいです。'
        :p.arch==='oneWord'?'元気ですか？':'最近どうですか？他の人と話してるのかな、なんて。笑'});
-     p.chips=[{t:'📩 追いメッセージが来てる。放置は採点に響く',c:'warn'}];}
+     if(!p.replyEvent)p.replyEvent={kind:'neglect'};
+     p.chips=[{t:'📩 追いメッセージが来てる',c:'warn'}];}
  }
  /* 相手側から動いてくる: ライバル接近・生活イベント・嫉妬（読み合いを相手も仕掛けてくる） */
  for(const p of parallelPartners()){
-   if(p.dates>=2&&R()<0.16){
+   if(p.replyEvent||p.probe)continue;
+   if(p.dates>=2&&!p.rivalDeadline&&R()<0.10){
      p.rival=(p.rival||0)+1;G.stats.rivalEvents=(G.stats.rivalEvents||0)+1;
+     p.rivalDeadline=G.day+3; /* 明日から数えて2日以内にデートか告白 */
+     p.replyEvent={kind:'rival'};
      p.affection=clamp(p.affection-4,0,100);
-     p.msgs.push({who:'them',text:V(p,['最近、別の方とも少し話してて…。'+surname()+'さんとは、どう進めたいですか？','他の人からも誘われてるんですけど、正直、'+surname()+'さんが一番話しやすくて。','クリスマスの予定、そろそろ決めたいなと思ってて…'])});
-     p.chips=[{t:'⚔️ ライバルが接近してる。放置すると取られる',c:'warn'}];
-     notes.push(p.name+'さんにライバルが接近してる');
-   }else if(R()<0.10){
+     p.msgs.push({who:'them',text:voice(p,V(p,['最近、別の方とも少し話してて…。'+surname()+'さんとは、どう進めたいですか？','他の人からも誘われてるんですけど、正直、'+surname()+'さんが一番話しやすくて。','クリスマスの予定、そろそろ決めたいなと思ってて…']))});
+     p.chips=[{t:'⚔️ ライバル接近。2日以内にデートか告白で決めないと取られる',c:'warn'}];
+     notes.push(p.name+'さんにライバルが接近してる（期限2日）');
+   }else if(R()<0.12){
+     if(R()<0.45){
+       const topic=partnerTopic(p);
+       p.msgs.push({who:'them',text:topic.text});
+       p.chips=[{t:'💬 相手から話題が来た',c:'info'}];
+       p.replyEvent={kind:'topic',topic:topic.kind};
+       notes.push(p.name+'さんからメッセージが来てる');
+       continue;
+     }
      p.lifeEvent=(p.lifeEvent||0)+1;
-     const ev=pick([
-       ['仕事で少し落ち込むことがあって…。話を聞いてもらえますか？','💬 弱さを見せてきた。誠実に応えると信頼が上がる',3],
-       ['友達に「いい人見つかった？」って聞かれて。少し焦ってます。笑','🎄 クリスマス圧が相手にもかかってる',2],
-       ['最近、写真を撮り直そうか迷ってて。今の写真、どう思います？','📸 写真の話。盛りの読み合いが始まる',1],
-       ['実は昨日、別の人と会ったんですけど、全然ダメで。'+surname()+'さんは誠実そうで安心します。','👀 他の相手と比較されてる',4]]);
-     p.msgs.push({who:'them',text:ev[0]});p.chips=[{t:ev[1],c:'info'}];
-     p.trust=clamp(p.trust+ev[2],0,100);
+     const ev=[
+       ['weak',V(p,['仕事で少し落ち込むことがあって…。話を聞いてもらえますか？','今日、仕事でミスしちゃって。少し落ち込んでます。',p.job+'の仕事、たまにしんどくなるんです。話聞いてもらえますか？']),'💬 弱さを見せてきた'],
+       ['friend',V(p,['友達に「いい人見つかった？」って聞かれて。少し焦ってます。笑','友達の結婚式が近くて、将来のことを考えちゃいました。','クリスマスの予定、友達に聞かれて。少し焦ってます。']),'🎄 友達・クリスマスの話が出た'],
+       ['photo',V(p,['最近、写真を撮り直そうか迷ってて。今の写真、どう思います？','プロフィールの写真、古い気がして。撮り直した方がいいですか？',p.hobby+'してる時の写真、載せた方がいいですかね？']),'📸 写真の話が出た'],
+       ['compare',V(p,['実は昨日、別の人と会ったんですけど、全然ダメで。'+surname()+'さんは誠実そうで安心します。','他の人とも話してますけど、'+surname()+'さんが一番話しやすいです。','この前会った人は、自慢話ばかりで。'+surname()+'さんは聞き上手ですね。']),'👀 他の相手の話が出た']][(p.lifeEvent-1)%4];
+     p.msgs.push({who:'them',text:voice(p,ev[1])});p.chips=[{t:ev[2],c:'info'}];
+     p.replyEvent={kind:'life',sub:ev[0]};
    }
  }
  G.day++;G.likesToday=3;G.skipsToday=6;G.actionsToday=2;G.pendingDay=false;G.pendingInvolved=null;
+ G.dayBanner=G.day<=14?('🌅 '+(G.day)+'日目　🎄クリスマスまであと'+daysLeft()+'日'):'🎄 クリスマス当日';
  G.footprints=ri(0,4);G.likesReceived=G.footprints;
  if(notes.length)G.toast=notes.join(' ');
  if(G.wallet<=0&&!reachPartners().length)return finish('broke');
@@ -818,7 +1235,7 @@ function endDay(involvedId){
 function swipe(like){
  const p=candidate();if(!p)return;
  G.stats.met++;
- if(!like){
+ if(!like){lastSwipeDir='L';
    if(G.skipsToday<=0){G.toast='今日はもう候補を見すぎた。育成するか、寝て明日へ。';save();return}
    G.skipsToday--;
    p.outcome='skipped';newCandidate();G.screen='search';
@@ -836,10 +1253,11 @@ function swipe(like){
  if(R()*100<clamp(rate,3,97)){
    G.stats.matched++;p.outcome='matched';
    p.affection=clamp(27+ri(0,6)+Math.round(G.mori.photo*0.9+G.mori.text*0.7)+(p.type==='hidden'?4:0)-(p.type==='showy'?6:0),0,100);
-   G.toast='💘 '+p.name+'さんとマッチング！挨拶は自分から。';
-   G.screen='greet';
+   G.toast='';
+   if(!SIM&&typeof navigator!=='undefined'&&navigator.vibrate)navigator.vibrate([40,40,80]);
+   G.screen='matching';
  }else{
-   p.outcome='nomatch';newCandidate();G.screen='search';
+   p.outcome='nomatch';lastSwipeDir='R';newCandidate();G.screen='search';
    G.toast=p.name+'さんとはマッチしなかった。今日のいいね残り'+G.likesToday+'回';
  }
  save();
@@ -848,7 +1266,7 @@ function greet(id){
  const p=candidate(),g=GREETINGS.find(x=>x.id===id);
  p.greeted=true;
  p.msgs.push({who:'me',text:g.q(p)});
- let delta=(id==='profile'?7:id==='safe'?3:-10)+Math.round(G.mori.text*0.8);
+ let delta=(id==='profile'?6:id==='safe'?3:-5)+Math.round(Math.min(G.mori.text,3)*0.9+Math.min(G.mori.photo,3)*0.4);
  if(p.type==='hidden'&&id==='profile')delta+=4;
  if(p.type==='showy'&&id==='pushy')delta-=8;
  if(p.caution>=3&&id==='pushy')delta-=8;
@@ -856,20 +1274,71 @@ function greet(id){
  p.trust=clamp(p.trust+(id==='profile'?8:id==='safe'?5:p.caution>=2?-8:6),0,100);
  if(G.setup.trait==='元バンドマン'&&p.hobby==='音楽ライブ')delta+=5;
  p.affection=clamp(p.affection+delta,0,100);
+ memOf(p).greet=id;
  p.msgs.push({who:'them',text:greetReply(p,id)});
  p.chips=judgeChips(p);
+ if(R()<0.35&&p.danger!=='gyosha'){
+   p.msgs.push({who:'them',text:p.arch==='oneWord'&&id!=='profile'?'そういえば、'+p.hobby+'、最近もやってます。':'そういえば、'+hobbyEp(p)+'。'});
+   p.chips.push({t:'💬 相手からも話題を振ってきた',c:'info'});
+ }
  makeOptions(p);
  G.screen='screenChat';save();
 }
+function memOf(p){p.mem=p.mem||{};p.mem.topics=p.mem.topics||[];return p.mem}
+function partnerTopic(p){
+ /* 相手から振ってくる話題。趣味・仕事・デートの記憶・クリスマス・自分の盛りまで材料にする */
+ const mem=memOf(p);const cands=[];
+ if(R()<0.5){const line=memoryLine(p,null);if(line)return{kind:'date',text:line}}
+ if(p.danger==='meshimoku')cands.push({kind:'danger',text:V(p,['そういえば、行ってみたいお店が増えちゃって。今度どうですか？','美味しいお店の話、もっとしたいです。'+surname()+'さんはグルメですか？'])});
+ else if(p.danger==='multi')cands.push({kind:'danger',text:V(p,['最近、素敵なセミナーに行って考え方が変わったんです。'+surname()+'さんは自己投資してますか？','夢を語れる人と話すと、元気が出ます。将来の夢、ありますか？'])});
+ else if(p.danger==='yarimoku')cands.push({kind:'danger',text:V(p,['今週末、飲みに行ける人いないかなって。'+surname()+'さん、どうですか？','堅い話より、楽しく飲める関係がいいですよね？'])});
+ else if(p.danger==='gyosha')cands.push({kind:'danger',text:'素敵な出会いを探してます✨もっとお話ししませんか？✨'});
+ else if(p.danger==='married')cands.push({kind:'danger',text:V(p,['日中ならゆっくり話せます。'+surname()+'さんは平日、どう過ごしてますか？','平日夜か週末の昼なら会いやすいです。予定、どうですか？'])});
+ cands.push({kind:'hobby',make:()=>'そういえば、'+hobbyEp(p)+'。'+surname()+'さんは最近、何かありましたか？'});
+ cands.push({kind:'job',make:()=>jobEp(p)+'。'+surname()+'さんのお仕事はどうですか？'});
+ if(mem.lastDate&&mem.lastDate.surprise)cands.push({kind:'date',text:'この前のデートの「'+mem.lastDate.surprise+'」、今でも覚えてます。楽しかったですね。'});
+ else if(p.dates>=1)cands.push({kind:'date',text:'この前のデート、楽しかったです。'+p.hobby+'の話、もっと聞きたかったです。'});
+ if(p.confessed)cands.push({kind:'lie',text:'盛りの話、言ってくれてから話しやすくなりました。私も、素で話せてる気がします。'});
+ else if(p.ownMoriKnown)cands.push({kind:'lie',text:'私の盛り、見抜かれたのまだ恥ずかしいです。笑　でも、隠し事がない方が楽ですね。'});
+ if(daysLeft()<=9)cands.push({kind:'christmas',text:V(p,['クリスマスまであと'+daysLeft()+'日ですね。予定、決まってますか？','クリスマス、近づいてきましたね。誰と過ごすか、そろそろ決めたいです。'])});
+ cands.push({kind:'friend',text:V(p,['友達に「最近どう？」って聞かれて。少し焦ってます。笑','友達の結婚式が近くて、将来のことを考えちゃいました。'])});
+ cands.push({kind:'hobby',text:V(p,['週末、'+p.hobby+'の予定を入れたんです。'+surname()+'さんの休みはどうですか？','最近、'+p.hobby+'がますます楽しくて。聞いてもらえますか？'])});
+ if(p.dates>=1)cands.push({kind:'date',text:V(p,['この前のデート、帰ってからも思い出してました。また会いたいです。','デートの帰り道、楽しかったですね。次はいつ会えますか？'])});
+ if(p.type==='hidden')cands.push({kind:'hobby',text:'文章下手ですけど、'+p.hobby+'の話ならできます。最近もやってます。'});
+ const chosen=pick(cands);if(chosen.make)chosen.text=chosen.make();chosen.text=voice(p,chosen.text);return chosen;
+}
+function memoryLineRaw(p,themeId){
+ /* 前の話題・デート・盛りの記憶を、会話の途中で思い出す（各1回まで） */
+ const mem=memOf(p);
+ if(mem.lastDate&&mem.dateShown!==mem.lastDate.n&&p.dates>=1){
+   mem.dateShown=mem.lastDate.n;
+   return mem.lastDate.surprise?'そういえば、この前のデートの「'+mem.lastDate.surprise+'」、楽しかったですね。'
+     :'この前のデート（'+mem.lastDate.venue+'）、楽しかったです。また行きたいです。';
+ }
+ if(p.confessed&&!mem.confessShown){mem.confessShown=true;
+   return '盛りのこと、言ってくれたの覚えてます。正直な人だなって思いました。'}
+ if(p.ownMoriKnown&&!mem.lieShown){mem.lieShown=true;
+   return '私の盛り、見抜かれたのまだ恥ずかしいです。笑　でも、隠し事がない方が楽ですね。'}
+ if(mem.topics.includes('holiday')&&themeId!=='holiday'&&!mem.hobbyShown){mem.hobbyShown=true;
+   return 'そういえば前に話した'+p.hobby+'、今週もやりました。'+hobbyEp(p)}
+ if(mem.greet==='profile'&&p.asked.length>=3&&!mem.greetShown){mem.greetShown=true;
+   return '最初に'+p.hobby+'の話を聞いてくれたの、覚えてます。プロフィール読んでくれたんだなって。'}
+ return null;
+}
+function memoryLine(p,themeId){const t=memoryLineRaw(p,themeId);return t?voice(p,t):t}
 function applyAnswer(p,themeId){
  const t=THEMES.find(x=>x.id===themeId);
  const repeat=p.asked.includes(themeId);
+ const variant=themeVariant(p,t);
+ const qText=themeQ(p,t); /* asked に積む前に確定させる（積んだ後だと variant がずれて質問と返事が噛み合わない） */
+ const qMeta=p.optionMeta?p.optionMeta[themeId]:null;
+ p.optionTexts={};p.optionMeta={};
  p.asked.push(themeId);
- p.msgs.push({who:'me',text:themeQ(p,t)});
- const ans=answer(p,themeId);
+ p.msgs.push({who:'me',text:qText});
+ const ans=answer(p,themeId,variant,qMeta);
  let delta=ans.delta;
  /* 地雷判定: 攻めの選択肢とお金の話が地雷になりうる */
- const stepped=p.landmine&&((t.risky&&t.risky===p.landmine)||(themeId==='money'&&p.landmine==='money'));
+ const stepped=p.landmine&&((t.risky&&t.risky===p.landmine)||(themeId==='money'&&p.landmine==='money')||(themeId==='profPref'&&p.profQ&&p.profQ.profPref.kind==='お会計'&&p.landmine==='money'));
  if(stepped){
    p.landmineKnown=true;p.landmineHits++;G.stats.landmines++;
    const cold=pick(['…その話は、ちょっと苦手です。','あ、そういう感じなんですね。','…すみません、少し引いてしまいました。']);
@@ -883,8 +1352,20 @@ function applyAnswer(p,themeId){
    }
    return ans;
  }
+ if(qMeta==='memory'&&ans.delta>0){
+   const ack=p.arch==='oneWord'?V(p,['覚えててくれたんですね。嬉しいです','あ、覚えてましたか。ありがとうございます'])
+     :p.type==='hidden'?V(p,['覚えててくれたんですね…。そういうの、すごく嬉しいです。','前の話を覚えててくれる人、初めてかもしれません。'])
+     :V(p,['覚えててくれたんですね。嬉しいです。','前の話、覚えててくれたんですね。そういうところ、好感が持てます。','あ、その話覚えてましたか。嬉しいです。']);
+   ans.text=ack+' '+ans.text;ans.delta+=1;
+   ans.chips.push({t:'🧠 前の話を覚えてたのが伝わって、返事が嬉しそうだった',c:''});
+ }
  p.msgs.push({who:'them',text:ans.text});
  p.chips=ans.chips;
+ if(p.arch==='oneWord'){
+   const lv=thawLevel(p);
+   if(lv>(p.thawSeen||0)){p.thawSeen=lv;
+     p.chips.push({t:lv===1?'💬 返信が少し長くなった':'💬 返信に質問が混じるようになった',c:''});}
+ }
  /* 相手の嘘のほころび: テーマが嘘と噛み合うと話が合わなくなる */
  const crackTheme={photo:'photo',income:'money',age:'habit',hobby:'holiday',intent:'marriage',job:'work'}[p.lieKind];
  if(p.lieKind&&themeId===crackTheme&&!p.ownMoriKnown){
@@ -900,29 +1381,269 @@ function applyAnswer(p,themeId){
    else if(p.criteria.includes('income')){delta+=5;p.chips.push({t:'💰 年収アピールが刺さった。でも盛りは台帳に残る',c:'info'})}
  }
  if(repeat)delta=Math.round(delta*0.7);
- if(themeId===p.favTheme){delta+=3;p.trust=clamp(p.trust+7,0,100);p.chips.push({t:'💞 相手の好きな話題だった',c:''})}
+ if(themeId===p.favTheme){delta+=3;p.trust=clamp(p.trust+7,0,100);if(!ans.burst)p.chips.push({t:'💞 その話題で、返事が長くなった',c:''})}
  else if(['holiday','values','contact'].includes(themeId))p.trust=clamp(p.trust+4,0,100);
  else if(themeId==='marriage')p.trust=clamp(p.trust+(p.intent>=2?6:-2),0,100);
+ else if(['profIntro','profPref','profTag'].includes(themeId))p.trust=clamp(p.trust+(p.type==='hidden'||p.quality>=4?5:3),0,100);
  else if(['money','photo'].includes(themeId))p.trust=clamp(p.trust+(p.quality>=4?3:p.caution>=2?-2:2),0,100);
  else p.trust=clamp(p.trust+3,0,100);
  if(t.risky&&delta>=9){p.trust=clamp(p.trust+8,0,100);p.chips.push({t:'💞 踏み込んだのに、むしろ距離が縮んだ',c:''})}
- delta=Math.round(delta*0.70)+Math.round(G.mori.text*0.4);
+ delta=Math.round(delta*0.64)+Math.round(Math.min(G.mori.text,3)*0.7);
  if(G.setup.trait==='聞き上手')delta+=2;
  if(G.setup.weak==='既読無視癖')delta-=2;
  p.affection=clamp(p.affection+delta,0,100);
  /* 記憶と聞き返し: 会話が一往復で終わらず、相手もこちらを知ろうとしてくる */
- p.mem=p.mem||{};
- if(themeId==='holiday'&&!p.mem.hobby){p.mem.hobby=true}
- else if(themeId==='holiday'&&p.mem.hobby&&R()<0.6){p.msgs.push({who:'them',text:V(p,['そういえば、'+p.hobby+'の話、覚えててくれたんですね。','前も'+p.hobby+'の話しましたね。聞いてくれるの嬉しいです。'])});p.affection=clamp(p.affection+2,0,100)}
- if(p.outcome==='parallel'&&!p.probe&&R()<0.34){
-   const back={holiday:'ところで、'+surname()+'さんの休みはどんな感じですか？',work:'そちらは仕事、忙しいですか？',
-     values:'逆に、'+surname()+'さんは何を大事にしてますか？',contact:'そちらは連絡、どのくらいが心地いいですか？',
-     marriage:''+surname()+'さんは将来、どう考えてますか？',habit:'そちらはお酒、飲みますか？'}[themeId];
-   if(back){p.askedBack=(p.askedBack||0)+1;p.msgs.push({who:'them',text:back});
-     p.chips.push({t:'💬 相手もこちらを知ろうとしてる',c:'info'});}
+ const mem=memOf(p);
+ if(!mem.topics.includes(themeId))mem.topics.push(themeId);
+ mem.lastTheme=themeId;mem.lastDay=G.day;
+ if(themeId==='holiday'&&!mem.hobby){mem.hobby=true}
+ let memoryFired=false;
+ if(p.outcome==='parallel'&&(mem.count||0)<3&&R()<0.45){
+   const line=memoryLine(p,themeId);
+   if(line){memoryFired=true;mem.count=(mem.count||0)+1;p.msgs.push({who:'them',text:line});
+     p.affection=clamp(p.affection+1,0,100);
+     p.chips.push({t:'🧠 前の話を覚えてた。距離が縮んだ',c:''});}
  }
- if(p.outcome==='parallel')maybeProbe(p,0.42);
+ if(!memoryFired&&p.outcome==='parallel'&&!p.probe&&!p.replyEvent&&R()<0.34){
+   if(R()<0.5){
+     const back={holiday:'ところで、'+surname()+'さんの休みはどんな感じですか？',work:'そちらは仕事、忙しいですか？',
+       values:'逆に、'+surname()+'さんは何を大事にしてますか？',contact:'そちらは連絡、どのくらいが心地いいですか？',
+       marriage:''+surname()+'さんは将来、どう考えてますか？',habit:'そちらはお酒、飲みますか？',
+       profIntro:'逆に、'+surname()+'さんのプロフィールで一番盛ってるところは？笑',
+       profPref:'そちらは、どういう設定にしてますか？',profTag:'そちらは、どんなタグ付けてますか？'}[themeId];
+     if(back){p.askedBack=(p.askedBack||0)+1;p.msgs.push({who:'them',text:back});
+       p.replyEvent={kind:'askback',theme:themeId};
+       p.chips.push({t:'💬 相手から質問が返ってきた',c:'info'});}
+   }else{
+     /* 相手から話題を振ってくる */
+     const topic=partnerTopic(p);
+     p.msgs.push({who:'them',text:topic.text});
+     p.replyEvent={kind:'topic',topic:topic.kind};
+     p.chips.push({t:'💬 相手から話題が来た',c:'info'});
+   }
+ }
+ if(p.outcome==='parallel')maybeProbe(p,0.30);
  return ans;
+}
+function rot(p,key,arr){p.rot=p.rot||{};const i=p.rot[key]||0;p.rot[key]=i+1;return arr[i%arr.length]}
+/* ---- 相手発イベントの返信選択肢 ----
+   誠実/盛る/流すの汎用三択ではなく、状況ごとに実際の送信文と
+   トレードオフ（信頼／好感度／情報／リスク）が変わる3択にする。
+   内部モード honest/mori/dodge はシミュレーション互換のために残すが、
+   効果はイベント種別ごとに上書きする。 */
+function replyChoices(p){
+ const ev=p.replyEvent;if(!ev)return[];
+ if(ev.choices)return ev.choices;
+ const H=p.hobby,J=p.job,nm=p.name;
+ const C=(mode,q)=>({mode,q});
+ let ch;
+ if(ev.kind==='rival')ch=[
+   C('honest','正直に言います。'+nm+'さんと、ちゃんと進めたいです。'+(p.dates>=3?'クリスマス、一緒に過ごしたいです。':'次のデート、誘ってもいいですか？')),
+   C('mori','その人より、僕との方が楽しいはずです。クリスマスは素敵なところに連れて行きますよ。'),
+   C('dodge',nm+'さんは、どうしたいですか？急かしたくないので、本音を聞かせてください。')];
+ else if(ev.kind==='neglect')ch=[
+   C('honest','返事が遅れてごめんなさい。'+nm+'さんのことは、ちゃんと考えてました。'),
+   C('mori','ごめんなさい、仕事が立て込んでて。でも会いたい気持ちは本当です。今度、素敵なお店に行きましょう。'),
+   C('dodge','ごめんね。最近どうですか？'+H+'の話、また聞きたいです。')];
+ else if(ev.kind==='askback'){
+   const honest={holiday:'休みは家でのんびりか、散歩してます。地味ですけど落ち着きます。'+H+'の話を聞くのも好きです。',
+     work:'仕事は普通に忙しいです。でも、休みはきちんと取れてます。'+J+'の忙しさには敵わないと思います。',
+     values:'約束を守ることと、話し合えることです。地味ですけど大事にしてます。',
+     contact:'毎日少しずつが嬉しいです。無理のないペースで。',
+     marriage:'将来は、いい人と穏やかに暮らしたいです。真剣に考えてます。',
+     habit:'お酒はほどほどに。朝型で、生活リズムは安定してます。'}[ev.theme]
+     ||'正直に答えると、背伸びしない範囲で、誠実に進めたいと思ってます。';
+   const mori={holiday:'休みは充実してますよ。素敵な場所にもよく行きます。',
+     work:'仕事は順調です。収入も上がってきて、任せてください。',
+     values:'大事にしてるのは、相手を幸せにすることですね。',
+     contact:'連絡はマメな方です。いつでも返しますよ。',
+     marriage:'結婚したら、安定した生活を約束できますよ。',
+     habit:'お酒も生活も、きっちり管理してます。'}[ev.theme]||'順調ですよ。任せてください。';
+   const dodge={holiday:'はは、どうでしょうね。会って判断してください。',
+     work:'まあ、普通ですよ。'+nm+'さんの話の方が聞きたいです。',
+     values:'ふふ、秘密です。少しずつ知ってください。',
+     contact:'相手に合わせますよ。'+nm+'さんのペースで。',
+     marriage:'焦らずいきましょう。まずは仲良くなることから。',
+     habit:'ほどほどですよ。会ったら分かります。'}[ev.theme]||'はは、どうでしょうね。';
+   ch=[C('honest',honest),
+       C('mori',mori),
+       C('dodge',dodge)];
+ }
+ else if(ev.kind==='life'){
+   if(ev.sub==='weak')ch=[
+     C('honest','話してくれてありがとうございます。無理しないでくださいね。よければ、ゆっくり聞きます。'),
+     C('mori','僕も前に似たことがあって。でも大丈夫、僕がついてますから安心してください。'),
+     C('dodge','気分転換に、今度お茶でもどうですか？'+H+'の話でもしましょう。')];
+   else if(ev.sub==='friend')ch=[
+     C('honest','僕も友達に聞かれて、少し焦ってます。笑　でも、無理のないペースで進めたいです。'),
+     C('mori','クリスマスは、'+nm+'さんと過ごせたらと思ってます。素敵な予定を考えますね。'),
+     C('dodge','はは、友達って聞いてきますよね。まあ、焦らずいきましょう。')];
+   else if(ev.sub==='photo')ch=[
+     C('honest','今の写真、自然でいいと思います。雰囲気が伝わってきます。'),
+     C('mori','撮り直したら、ぜひ見せてください。'+H+'してる時の写真とか気になります。'),
+     C('dodge','写真より、実際に会って話したいです。今度お茶どうですか？')];
+   else /* compare */ ch=[
+     C('honest','誠実って言ってもらえて嬉しいです。'+nm+'さんとは、ちゃんと向き合って進めたいです。'),
+     C('mori','その人より、僕との時間の方が楽しいはずです。次のデート、期待しててください。'),
+     C('dodge','比べられてるのは少し複雑ですけど…。僕は'+nm+'さんと話すのが楽しいです。')];
+ }
+ else{ /* topic */
+   const t=ev.topic;
+   if(t==='hobby')ch=[
+     C('honest',H+'の話、もっと聞きたいです。最近いちばん楽しかったのはどんな時ですか？'),
+     C('mori',H+'、今度一緒にやってみたいです。素敵な場所、知ってますよ。'),
+     C('dodge','いいですね。僕も'+H+'、やってみたくなりました。')];
+   else if(t==='job')ch=[
+     C('honest',J+'のお仕事、お疲れさまです。無理しないでくださいね。'),
+     C('mori','僕の仕事も順調ですよ。将来の生活は、任せてください。'),
+     C('dodge','仕事の話もいいですけど、休みの日の'+H+'の話も聞きたいです。')];
+   else if(t==='christmas')ch=[
+     C('honest','クリスマス、'+nm+'さんと過ごせたら嬉しいです。予定、空けておいてもいいですか？'),
+     C('mori','クリスマスは素敵なお店を予約しますね。期待しててください。'),
+     C('dodge','クリスマスの予定は、まだ決めてないです。焦らず決めたいですね。')];
+   else if(t==='date')ch=[
+     C('honest','あのデート、僕も楽しかったです。'+(memOf(p).lastDate&&memOf(p).lastDate.surprise?'「'+memOf(p).lastDate.surprise+'」、今でも覚えてます。':'また行きましょう。')),
+     C('mori','次はもっと素敵なところに連れて行きますね。楽しみにしててください。'),
+     C('dodge','そう言ってもらえると、照れます。また話しましょう。')];
+   else if(t==='lie')ch=[
+     C('honest','そう言ってもらえると安心します。僕も、素で話せてます。'),
+     C('mori','はは、お互い様ですね。でも、僕の方が少し格好よく盛ってたかも。'),
+     C('dodge',nm+'さんは、どこを盛ってたんですか？聞いてもいいですか？')];
+   else if(t==='danger')ch=[
+     C('honest','そうなんですね。もう少し、ゆっくり話してから決めたいです。'+nm+'さんのことも、もっと知りたいです。'),
+     C('mori','いいですね、乗り気ですよ。もっと聞かせてください。'),
+     C('dodge','はは、そうなんですね。また話しましょう。')];
+   else ch=[ /* friend / その他 */
+     C('honest','焦る気持ち、分かります。でも、無理のないペースで進めましょう。'),
+     C('mori','大丈夫ですよ。クリスマスは、いい方向に進めましょう。'),
+     C('dodge','はは、そうなんですね。また話しましょう。')];
+ }
+ for(let i=ch.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[ch[i],ch[j]]=[ch[j],ch[i]]} /* 並びで正解が分からないように */
+ ev.choices=ch;return ch;
+}
+function replyEffect(p,ev,mode){
+ /* 返り値 {aff,trust,reply,chip,suspect}。状況ごとにトレードオフが違う */
+ const kind=ev.kind,sub=ev.sub,topic=ev.topic;
+ const one=p.arch==='oneWord';
+ const R2=(aff,trust,reply,chip)=>({aff,trust,reply,chip});
+ if(kind==='rival'){
+   if(mode==='honest')return R2(7,10,V(p,['…本気で言ってくれてるんですね。嬉しいです。じゃあ、次のデート、楽しみにしてます。','そう言ってもらえると、安心します。私も、'+surname()+'さんと進めたいです。']),{t:'💡 本気度が伝わって、返事が前向きになった',c:''});
+   if(mode==='mori')return R2(9,2,V(p,['頼もしいですね…。期待しちゃいます。','そこまで言ってくれるんですね。少しドキドキしました。']),{t:'🎭 勢いが刺さった。でも約束は台帳に残る',c:'info'});
+   return p.intent>=2?R2(3,5,'正直に言うと、クリスマスまでに決めたいんです。'+surname()+'さんのことは、ちゃんと考えてます。',{t:'💬 「クリスマスまでに決めたい」と本音を聞けた',c:'info'})
+     :p.caution>=3?R2(2,6,'急かされると、少し引いてしまう性格で…。でも、聞いてくれてありがとうございます。',{t:'💬 「急かされると引く」と本音を聞けた',c:'info'})
+     :R2(2,4,'どうしたいか…。まだ迷ってますけど、'+surname()+'さんと話すのは楽しいです。',{t:'💬 まだ迷ってる、と正直に言った',c:'info'});
+ }
+ if(kind==='neglect'){
+   if(mode==='honest')return R2(5,8,V(p,['謝ってくれて、ありがとうございます。少し安心しました。','考えてくれてたんですね。嬉しいです。']),{t:'💡 謝罪が伝わって、空気が戻った',c:''});
+   if(mode==='mori')return R2(7,2,V(p,['仕事なら仕方ないです。お店、楽しみにしてますね。','忙しいんですね。でも、誘ってくれて嬉しいです。']),{t:'🎭 誘いで挽回できた。約束は台帳に残る',c:'info'});
+   return R2(4,4,V(p,['最近は'+p.hobby+'してました。聞いてくれて嬉しいです。','元気ですよ。'+surname()+'さんこそ、どうしてましたか？']),{t:'💬 近況を聞いたら、会話が戻ってきた',c:'info'});
+ }
+ if(kind==='life'&&sub==='weak'){
+   if(mode==='honest')return R2(5,9,V(p,['聞いてくれて、ありがとうございます。少し楽になりました。','弱いところ見せちゃいました。でも、話せてよかったです。']),{t:'💡 弱さを受け止めたのが伝わった',c:''});
+   if(mode==='mori')return R2(7,5,V(p,['そう言ってもらえると、安心します。','似た経験があるんですね。少し救われました。']),{t:'💬 自分の話で励ましたら、距離が縮んだ',c:'info'});
+   return p.caution>=3?R2(-2,0,'ありがとうございます。もう少し、メッセージで話してからでもいいですか？',{t:'💬 誘いは少し早かったみたいだ',c:'warn'})
+     :R2(4,2,'気分転換、いいですね。'+p.hobby+'の話、聞いてください。',{t:'💬 切り替えの誘いが、ちょうどよかった',c:'info'});
+ }
+ if(kind==='life'&&sub==='friend'){
+   if(mode==='honest')return R2(5,7,V(p,['同じですね。笑　焦らず進められるの、安心します。','共感してくれて嬉しいです。']),{t:'💡 焦りを共有できて、空気が和んだ',c:''});
+   if(mode==='mori')return p.intent>=2?R2(9,4,'え、本当ですか？クリスマス、楽しみにしてますね。',{t:'🎄 クリスマスの約束が刺さった',c:''})
+     :R2(2,0,'クリスマスの約束は、まだ早いかな…。もう少し話しましょう。',{t:'💬 約束は少し早かったみたいだ',c:'warn'});
+   return R2(2,1,V(p,['ふふ、まあ焦らずですね。','友達の質問、困りますよね。笑']),{t:'💬 笑って流せた。進展はなし',c:'info'});
+ }
+ if(kind==='life'&&sub==='photo'){
+   if(mode==='honest'){if(p.danger==='photo')p.suspicion+=2;
+     return R2(5,7,p.type==='hidden'?'ありがとうございます…。写真、苦手なので嬉しいです。':V(p,['そう言ってもらえると安心します。','自然って言ってもらえるの、嬉しいです。']),
+       p.danger==='photo'?{t:'⚠️ 写真の話になると、少し言葉が濁った',c:'warn'}:{t:'💡 写真を肯定したら、安心した様子だった',c:''});}
+   if(mode==='mori'){if(p.danger==='photo')p.suspicion+=3;
+     return p.type==='hidden'?R2(0,-4,'写真は苦手で…。今のままで大丈夫ですか？',{t:'💬 写真を求めたら、少し引かれた',c:'warn'})
+       :p.danger==='photo'?R2(2,0,'撮り直したら送りますね。今は忙しくて…。',{t:'⚠️ 新しい写真の話を、はぐらかされた',c:'warn'})
+       :R2(4,2,'じゃあ、いいのが撮れたら送りますね。',{t:'📸 新しい写真を送ってくれることになった',c:'info'});}
+   return p.caution>=3?R2(-3,-2,'会うのは、もう少し話してからでもいいですか？慎重な性格で…。',{t:'💬 会う誘いは早かったみたいだ',c:'warn'})
+     :R2(5,2,'実際に会うの、いいですね。お茶なら大丈夫です。',{t:'💬 会う方向に話が進んだ',c:'info'});
+ }
+ if(kind==='life'&&sub==='compare'){
+   if(mode==='honest')return R2(6,8,V(p,['そう言ってもらえると、安心します。私も向き合って進めたいです。','誠実なところ、好きです。']),{t:'💡 言葉を受け止めたのが伝わった',c:''});
+   if(mode==='mori')return R2(8,1,V(p,['ふふ、期待しちゃいますね。','頼もしいですね。次のデート、楽しみです。']),{t:'🎭 ライバル心が刺さった。約束は台帳に残る',c:'info'});
+   return p.quality>=4?R2(4,6,'正直に言ってくれるんですね。そういうところ、好感が持てます。',{t:'💡 素直な本音が、むしろ響いた',c:''})
+     :R2(1,2,'ごめんなさい、比べるつもりじゃなかったんです。',{t:'💬 本音を言ったら、少し空気が止まった',c:'info'});
+ }
+ if(kind==='askback'){
+   if(mode==='honest')return R2(4,9,V(p,['正直に答えてくれて、ありがとうございます。安心しました。','そういうところ、好感が持てます。','素で答えてくれるの、安心します。','ありがとうございます。信頼できそうです。']),{t:'💡 素で答えたことが伝わった',c:''});
+   if(mode==='mori'){const critMatch=(ev.theme==='work'&&G.mori.income>=3)||(ev.theme==='marriage'&&G.mori.income>=2);
+     return R2(critMatch?11:7,critMatch?3:0,V(p,['へえ、頼もしいですね。','そうなんですね。安心しました。']),
+       {t:critMatch?'🎭 盛りが刺さった。でも台帳に残る':'🎭 盛って返した。好感度は上がったが台帳に残る',c:'info'});}
+   return one||p.busy>=3?R2(2,0,'ふふ、会ってからのお楽しみですね。',{t:'💬 笑ってかわせた。空気は悪くない',c:'info'})
+     :R2(-2,-6,'…はぐらかしましたね。少し気になります。',{t:'💬 はぐらかしたの、伝わってるかも',c:'warn'});
+ }
+ /* topic */
+ if(topic==='hobby'){
+   if(mode==='honest')return R2(5,5,V(p,['聞いてくれてありがとうございます。'+p.hobby+'の話、つい長くなっちゃいます。','話しやすいです。また聞いてください。']),{t:'💡 趣味の話が深まって、返事が長くなった',c:''});
+   if(mode==='mori')return p.caution>=3&&p.dates===0?R2(1,-2,'一緒に、はまだ早いかな…。まずは話しましょう。',{t:'💬 一緒の提案は早かったみたいだ',c:'warn'})
+     :R2(8,2,'一緒に'+p.hobby+'、いいですね。楽しみにしてます。',{t:'💞 一緒にやる約束で距離が縮んだ',c:''});
+   return R2(3,3,V(p,['ぜひやってみてください。おすすめ教えますね。','興味持ってくれて嬉しいです。']),{t:'💬 興味を示したら、嬉しそうだった',c:'info'});
+ }
+ if(topic==='job'){
+   if(mode==='honest')return R2(4,7,V(p,['労ってくれてありがとうございます。少し元気出ました。','仕事の話、聞いてくれるの嬉しいです。']),{t:'💡 労いの言葉が伝わった',c:''});
+   if(mode==='mori')return R2(G.mori.income>=3?10:7,1,V(p,['頼もしいですね。将来の話もできそうです。','仕事が順調なの、いいですね。']),{t:'🎭 仕事アピールが刺さった。台帳には残る',c:'info'});
+   return R2(3,3,'休みの話、いいですね。'+p.hobby+'の話、聞いてください。',{t:'💬 休みの話に切り替わって、空気が軽くなった',c:'info'});
+ }
+ if(topic==='christmas'){
+   if(mode==='honest')return p.intent>=2?R2(8,6,'え、嬉しいです。クリスマス、空けておきますね。',{t:'🎄 クリスマスの約束が前向きに進んだ',c:''})
+     :R2(3,3,'クリスマスですか…。もう少し話してから決めたいです。',{t:'💬 クリスマスの話は、まだ様子見みたいだ',c:'info'});
+   if(mode==='mori')return R2(8,1,V(p,['素敵なお店、楽しみにしてますね。','期待しちゃいます。']),{t:'🎭 豪華な約束が刺さった。台帳には残る',c:'info'});
+   return p.intent>=2?R2(-3,-4,'…そうですか。クリスマス、そろそろ決めたいんですけど。',{t:'💬 流したら、少し寂しそうだった',c:'warn'})
+     :R2(2,1,'焦らず、ですね。私もその方が安心します。',{t:'💬 焦らないペースが合ってるみたいだ',c:'info'});
+ }
+ if(topic==='date'){
+   if(mode==='honest')return R2(6,6,V(p,['覚えててくれたんですね。嬉しいです。また行きましょう。','私も楽しかったです。次も楽しみにしてます。']),{t:'🧠 デートの記憶が合って、距離が縮んだ',c:''});
+   if(mode==='mori')return R2(7,1,'次も素敵なところ、楽しみにしてますね。',{t:'🎭 次の約束が刺さった。台帳には残る',c:'info'});
+   return R2(3,3,V(p,['ふふ、照れてるの可愛いです。','また話しましょうね。']),{t:'💬 照れた返事で、空気が和んだ',c:'info'});
+ }
+ if(topic==='lie'){
+   if(mode==='honest')return R2(5,8,V(p,['素で話せるの、楽ですね。','正直な人と進めたいです。']),{t:'💡 素で向き合えたのが伝わった',c:''});
+   if(mode==='mori')return R2(4,-2,V(p,['ふふ、そうかもしれませんね。','笑っちゃいました。でも、もう盛らなくて大丈夫ですよ。']),{t:'💬 笑って返せたが、信頼は伸びなかった',c:'info'});
+   return R2(3,4,p.ownMoriKnown?'私の盛りは、もう知ってるじゃないですか。笑':'…内緒です。少しずつ知ってください。',{t:'💬 相手の盛りを聞いたら、少し照れてた',c:'info'});
+ }
+ if(topic==='danger'){
+   if(mode==='honest'){p.suspicion+=1;return R2(2,4,V(p,['ゆっくり、ですね。分かりました。','私のことも知りたいって言ってくれるの、嬉しいです。']),{t:'💬 距離を置いたら、相手の様子が少し見えた',c:'info'});}
+   if(mode==='mori'){p.suspicion+=1;return R2(8,0,V(p,['乗り気ですね！もっと話しましょう。','嬉しいです。どんどん進めましょう。']),{t:'⚠️ 乗ったら、相手の勢いが増した',c:'warn'});}
+   return R2(1,2,V(p,['はは、また話しましょう。','分かりました。無理のないペースで。']),{t:'💬 笑って流せた。深入りは避けられた',c:'info'});
+ }
+ /* friend / その他 */
+ if(mode==='honest')return R2(4,6,V(p,['共感してくれて嬉しいです。','無理のないペース、安心します。']),{t:'💡 共感が伝わった',c:''});
+ if(mode==='mori')return R2(7,1,V(p,['頼もしいですね…。期待しちゃいます。','いい方向に進めましょうね。']),{t:'🎭 約束が刺さった。台帳には残る',c:'info'});
+ return R2(2,0,V(p,['ふふ、まあ無理のないペースでいきましょう。','また話しましょうね。']),{t:'💬 笑って流せた。空気は悪くない',c:'info'});
+}
+function replyEventAnswer(id,mode){
+ const p=byId(id);if(!p||!p.replyEvent)return;
+ p.talkCount=(p.talkCount||0)+1;
+ const ev=p.replyEvent;
+ const choice=replyChoices(p).find(c=>c.mode===mode)||replyChoices(p)[0];
+ p.replyEvent=null;
+ p.msgs.push({who:'me',text:choice.q});
+ const eff=replyEffect(p,ev,mode);
+ p.affection=clamp(p.affection+eff.aff,0,100);
+ p.trust=clamp(p.trust+eff.trust,0,100);
+ if(ev.kind==='rival'&&p.rivalDeadline&&(mode==='honest'||mode==='mori'))
+   p.rivalDeadline=Math.min(p.rivalDeadline+1,G.day+3);
+ if(mode==='mori'){
+   p.youSuspect=(p.youSuspect||0)+(moriTotal()>=10?2:1);
+   if(p.youSuspect>=3&&!p.bareKnown){p.bareKnown=true;p.youSuspect=0;
+     p.msgs.push({who:'them',text:voice(p,eff.reply)});
+     p.msgs.push({who:'them',text:'…あの、話を聞いてると、プロフィールと少し違う気がして。'});
+     p.affection=clamp(p.affection-12,0,100);p.trust=clamp(p.trust-14,0,100);
+     p.chips=[{t:'😳 盛って答え続けて、見抜かれた',c:'bad'}];
+     p.neglect=0;p.lastTalkDay=G.day;p.talkSinceDate++;makeOptions(p);consumeAction(id);
+     G.screen='chat';G.chatId=id;save();return;
+   }
+ }
+ if(p.suspicion>=3)p.knownDanger=true;
+ p.msgs.push({who:'them',text:voice(p,eff.reply)});
+ p.chips=[eff.chip];
+ if(ev.kind==='rival'&&p.rivalDeadline)p.chips.push({t:'⚔️ ライバル期限まであと'+Math.max(0,p.rivalDeadline-G.day)+'日。デートか告白で決める',c:'warn'});
+ p.neglect=0;p.lastTalkDay=G.day;p.talkSinceDate++;
+ makeOptions(p);consumeAction(id);
+ G.screen='chat';G.chatId=id;save();
 }
 const PROBE_Q={
  income:['お仕事は順調ですか？将来の生活って、どう考えてます？','年収とか、聞いてもいいですか？将来の計画が気になって。'],
@@ -931,31 +1652,88 @@ const PROBE_Q={
  sincere:['プロフィールって、少し盛ったりしてます？笑','正直に聞きますけど、プロフィール通りですか？'],
  marriage:['結婚したら、どんな生活がしたいですか？','将来のこと、本気で考えてますか？']};
 function maybeProbe(p,prob){
- if(p.probe||p.dates>=3||p.probeStage===p.dates)return;
+ if(p.probe||p.replyEvent||p.dates>=3||p.probeStage===p.dates)return;
  if(p.affection<52&&p.dates===0)return;
  if(R()>=prob)return;
- const crit=p.criteria[0]||'sincere';
- p.probe={crit,text:pick(PROBE_Q[crit])};p.probeStage=p.dates;
+ const crit=(p.criteria.find(c=>c!==p.lastProbeCrit)||p.criteria[0]||'sincere');p.lastProbeCrit=crit;
+ p.probe={crit,text:V(p,PROBE_Q[crit])};p.probeStage=p.dates;
  p.msgs.push({who:'them',text:p.probe.text});
- p.chips=[{t:'👀 相手もこちらを採点してる',c:'info'}];
+ p.chips=[{t:'👀 相手から、こちらへの質問が来た',c:'info'}];
+}
+function probeMoriMatch(crit){
+ /* 盛りが相手の重視ポイントと噛み合うと、盛って答える方が伸びる */
+ return (crit==='income'&&G.mori.income>=3)||(crit==='clean'&&(G.mori.photo>=3||G.mori.style>=3))||
+        (crit==='talk'&&G.mori.text>=3)||(crit==='marriage'&&G.mori.income>=2);
+}
+
+function probeChoices(p){
+ /* 相手の質問への返答も、実際の送信文で選ぶ */
+ if(!p.probe)return[];
+ if(p.probe.choices)return p.probe.choices;
+ const crit=p.probe.crit;
+ const lines={
+  honest:{income:'正直に言うと、年収はプロフィールほど余裕はないです。でも、生活は堅実にしてます。',
+    clean:'正直、写真は一番盛れてるやつです。普段はもう少し普通です。',
+    talk:'文章は少し頑張って書きました。普段はもう少し素朴です。',
+    sincere:'正直に言うと、背伸びしてる部分もあります。でも、嘘はつきたくないです。',
+    marriage:'将来は本気で考えてます。ただ、背伸びした約束はしたくないです。'},
+  mori:{income:'大丈夫ですよ。仕事も収入も、順調な方だと思います。',
+    clean:'普段もだいたいこんな感じですよ。清潔感は気をつけてます。',
+    talk:'会話は得意な方です。任せてください。',
+    sincere:'プロフィール通りですよ。盛ってません。',
+    marriage:'結婚したら、安定した生活を約束できますよ。'},
+  dodge:{income:'はは、どうでしょうね。会って判断してください。',
+    clean:'ふふ、実物を見てのお楽しみで。',
+    talk:'どうですかね。話してて楽しいなら、それで十分かと。',
+    sincere:'はは、どうでしょうね。会って判断してください。',
+    marriage:'まあ、焦らずいきましょう。まずは仲良くなることから。'}};
+
+ p.probe.choices=['honest','mori','dodge'].map(m=>({mode:m,q:lines[m][crit]}));
+ for(let i=2;i>0;i--){const j=Math.floor(R()*(i+1));[p.probe.choices[i],p.probe.choices[j]]=[p.probe.choices[j],p.probe.choices[i]]}
+ return p.probe.choices;
 }
 function probeAnswer(id,mode){
  const p=byId(id);if(!p||!p.probe)return;
- const crit=p.probe.crit;p.probe=null;
+ p.talkCount=(p.talkCount||0)+1;
+ const crit=p.probe.crit;const chosen=(p.probe.choices||[]).find(c=>c.mode===mode);p.probe=null;
+ const meText={
+  honest:{income:'正直に言うと、年収はプロフィールほど余裕はないです。でも、生活は堅実にしてます。',
+    clean:'正直、写真は一番盛れてるやつです。普段はもう少し普通です。',
+    talk:'文章は少し頑張って書きました。普段はもう少し素朴です。',
+    sincere:'正直に言うと、背伸びしてる部分もあります。でも、嘘はつきたくないです。',
+    marriage:'将来は本気で考えてます。ただ、背伸びした約束はしたくないです。'},
+  mori:{income:'大丈夫ですよ。仕事も収入も、順調な方だと思います。',
+    clean:'普段もだいたいこんな感じですよ。清潔感は気をつけてます。',
+    talk:'会話は得意な方です。任せてください。',
+    sincere:'プロフィール通りですよ。盛ってません。',
+    marriage:'結婚したら、安定した生活を約束できますよ。'},
+  dodge:{income:'はは、どうでしょうね。会って判断してください。',
+    clean:'ふふ、実物を見てのお楽しみで。',
+    talk:'どうですかね。話してて楽しいなら、それで十分かと。',
+    sincere:'はは、どうでしょうね。会って判断してください。',
+    marriage:'まあ、焦らずいきましょう。'}}[mode][crit];
+ const probeAlt={honest:'盛らずに言うと、普通の生活です。でも、約束は守る方だと思います。',
+   mori:'任せてください。そのあたりは自信あります。',
+   dodge:'ふふ、会ってから判断してください。'}[mode];
+ p.msgs.push({who:'me',text:chosen?chosen.q:rot(p,'probe'+mode,[meText,probeAlt])});
  if(mode==='honest'){
-   p.msgs.push({who:'me',text:'正直に言うと、背伸びしてない部分もあります。でも、嘘はつきたくないです。'});
-   p.msgs.push({who:'them',text:crit==='sincere'?pick(['…正直な人、好きです。安心しました。','言ってくれてありがとうございます。信頼できます。'])
-     :crit==='income'?pick(['正直なのはいいですね。将来を一緒に考えられる人がいいです。','そうなんですね。無理のない生活が一番です。'])
-     :pick(['正直に答えてくれて、ありがとうございます。','そういうところ、好感が持てます。'])});
+   const incomeHit=crit==='income'&&G.mori.income>=3;
+   p.msgs.push({who:'them',text:crit==='sincere'?V(p,['…正直な人、好きです。安心しました。','言ってくれてありがとうございます。信頼できます。'])
+     :incomeHit?V(p,['そうなんですね…。正直なのはいいですけど、少し考えちゃいます。','正直に言ってくれてありがとうございます。生活のことは、また聞かせてください。'])
+     :crit==='income'?V(p,['正直なのはいいですね。将来を一緒に考えられる人がいいです。','そうなんですね。無理のない生活が一番です。'])
+     :V(p,['正直に答えてくれて、ありがとうございます。','そういうところ、好感が持てます。','素で答えてくれるの、安心します。','ありがとうございます。信頼できそうです。'])});
    p.trust=clamp(p.trust+(crit==='sincere'?16:10),0,100);
-   p.affection=clamp(p.affection+(crit==='income'?1:4),0,100);
-   p.chips=[{t:'💡 正直さが伝わった',c:''}];
+   p.affection=clamp(p.affection+(incomeHit?-4:crit==='income'?1:4),0,100);
+   p.chips=[{t:incomeHit?'💬 正直さは伝わったが、条件の話は響いた':'💡 正直に答えたことが伝わった',c:incomeHit?'warn':''}];
  }else if(mode==='mori'){
-   p.msgs.push({who:'me',text:'大丈夫ですよ。仕事も生活も、順調な方だと思います。'});
-   p.msgs.push({who:'them',text:pick(['そうなんですね！安心しました。','頼もしいです。期待しちゃいますね。','へえ…。楽しみにしてますね。'])});
-   p.affection=clamp(p.affection+8,0,100);
-   p.youSuspect=(p.youSuspect||0)+(moriTotal()>=10?2:1);
-   p.chips=[{t:'🎭 盛って答えた。好感度は上がったが、台帳に残る',c:'info'}];
+   const match=probeMoriMatch(crit);
+   p.msgs.push({who:'them',text:match?V(p,['そうなんですね！安心しました。','頼もしいです。期待しちゃいますね。'])
+     :crit==='sincere'?V(p,['へえ…。本当ですか？','そうなんですね。…覚えておきますね。'])
+     :V(p,['そうなんですね。楽しみにしてますね。','へえ…。会うのが楽しみです。'])});
+   p.affection=clamp(p.affection+(match?12:crit==='sincere'?3:7),0,100);
+   if(match)p.trust=clamp(p.trust+3,0,100);
+   p.youSuspect=(p.youSuspect||0)+(moriTotal()>=10?2:1)+(crit==='sincere'?1:0);
+   p.chips=[{t:match?'🎭 重視ポイントに盛りが刺さった。台帳には残る':'🎭 盛って答えた。好感度は上がったが、台帳に残る',c:'info'}];
    if(p.youSuspect>=3&&!p.bareKnown){
      p.bareKnown=true;p.youSuspect=0;
      p.msgs.push({who:'them',text:'…あの、話を聞いてると、プロフィールと少し違う気がして。'});
@@ -963,12 +1741,16 @@ function probeAnswer(id,mode){
      p.chips=[{t:'😳 盛って答え続けて、見抜かれた',c:'bad'}];
    }
  }else{
-   p.msgs.push({who:'me',text:'はは、どうでしょうね。会って判断してください。'});
-   p.msgs.push({who:'them',text:crit==='sincere'?'…はぐらかしましたね。少し気になります。':'ふふ、会うのが楽しみです。'});
-   p.trust=clamp(p.trust-(crit==='sincere'?10:4),0,100);
-   p.affection=clamp(p.affection+1,0,100);
-   p.chips=[{t:'💬 はぐらかしたの、伝わってるかも',c:'warn'}];
+   const safeDodge=crit==='talk'||crit==='clean'||p.arch==='oneWord'||p.busy>=3;
+   p.msgs.push({who:'them',text:crit==='sincere'?'…はぐらかしましたね。少し気になります。'
+     :safeDodge?V(p,['ふふ、会うのが楽しみです。','まあ、会ってからですね。'])
+     :'…そうですか。少し気になりますけど。'});
+   p.trust=clamp(p.trust-(crit==='sincere'?10:safeDodge?0:4),0,100);
+   p.affection=clamp(p.affection+(safeDodge?3:1),0,100);
+   p.chips=[{t:safeDodge?'💬 笑って流せた。空気は悪くない':'💬 はぐらかしたの、伝わってるかも',c:safeDodge?'info':'warn'}];
  }
+ const lastThem=[...p.msgs].reverse().find(m=>m.who==='them');
+ if(lastThem)lastThem.text=voice(p,lastThem.text);
  p.neglect=0;p.lastTalkDay=G.day;p.talkSinceDate++;
  makeOptions(p);consumeAction(id);
  G.screen='chat';G.chatId=id;save();
@@ -1021,11 +1803,11 @@ function talkAsk(id,themeId){
 }
 function trustNeed(p){return TRUST_THRESH[p.dates]+(p.caution-1)*5}
 function canInvite(p){
- return p.dates<3&&!p.needTalk&&p.affection>=DATE_THRESH[p.dates]&&p.trust>=trustNeed(p)-14&&(p.dates===0||p.talkSinceDate>=1);
+ return p.dates<3&&!p.needTalk&&!p.decline&&p.affection>=DATE_THRESH[p.dates]&&p.trust>=trustNeed(p)-14;
 }
 function inviteRate(p,venue){
  venue=venue||'normal';
- let rate=4-p.dates*6+p.affection*0.52+(p.trust-trustNeed(p))*1.05+playerScoreFor(p)*2.4+G.mori.style*1.6;
+ let rate=0-p.dates*3+ /* 2回目以降は誘いやすい（断られループを減らす） */p.affection*0.48+(p.trust-trustNeed(p))*1.05+playerScoreFor(p)*2.4+G.mori.style*1.6;
  if(p.type==='danger')rate+=24;
  if(p.type==='showy')rate-=10;
  if(p.type==='takanozomi')rate+=shownIncome()>=p.demandIncome?6:-30;
@@ -1033,36 +1815,219 @@ function inviteRate(p,venue){
  if(venue==='normal'&&p.type==='hidden')rate+=8;
  return clamp(Math.round(rate),4,97);
 }
-function inviteFeel(p,venue){const r=inviteRate(p,venue);return r>=68?'ありそう':r>=45?'五分':'厳しい'}
+/* 手応えラベルは出さない。代わりに、相手の言葉・設定・履歴など
+   観察できる事実だけを並べ、読むのはプレイヤーに任せる。
+   各行は画面で確認できる根拠（返事の文面／プロフィール設定／断られた履歴）に紐づく。 */
+function demandGap(p){const m=(p.intro||'').match(/年収(\d+)万円以上/);return m?{demand:+m[1],gap:shownIncome()<+m[1]}:null}
+function toneOf(p){
+ const them=(p.msgs||[]).filter(m=>m.who==='them').slice(-2);
+ const txt=them.map(m=>m.text).join(' ');
+ const last=them.length?them[them.length-1].text:'';
+ return{q:/[？?]/.test(last),
+  pos:/嬉しい|楽しい|楽しみ|ありがとう|また会|会いたい|覚えて/.test(txt),
+  hedge:/もう少し|慎重|不安|ごめん|難しい|考えさせ|ゆっくり|様子見/.test(txt)};
+}
+function inviteSignals(p){
+ const out=[],tone=toneOf(p),dg=demandGap(p);
+ if(dg&&dg.gap)out.push({t:'⚠️ プロフィールに「年収'+dg.demand+'万円以上」。今の表示年収（'+shownIncome()+'万円）だと届いてない',c:'warn',pri:0});
+ else if(dg)out.push({t:'💬 プロフィールの「年収'+dg.demand+'万円以上」は、今の表示年収で届いてる',c:'info',pri:5});
+ if(tone.hedge)out.push({t:'💬 直近の返事に「もう少し／ゆっくり」系の言葉があった',c:'warn',pri:1});
+ else if(tone.q&&tone.pos)out.push({t:'💬 直近の返事は質問返し＋嬉しそうな言葉。文面は温かい',c:'good',pri:2});
+ else if(tone.pos)out.push({t:'💬 直近の返事に「嬉しい／楽しい」系の言葉があった',c:'good',pri:3});
+ else if(tone.q)out.push({t:'💬 直近の返事に質問が返ってきてる',c:'info',pri:4});
+ if(p.arch==='oneWord'){const lv=thawLevel(p);
+  out.push({t:lv===0?'💬 返信はまだ一言〜二言。解凍前っぽい文面':lv===1?'💬 返信が少し長くなってきた':'💬 返信に質問が混じるようになった',c:lv===0?'warn':'info',pri:lv===0?1:4});}
+ const unasked=[];if(!p.asked.includes('values'))unasked.push('大事にしてること');if(!p.asked.includes('marriage'))unasked.push('将来の話');
+ if(unasked.length&&p.trust<trustNeed(p))out.push({t:'💬 '+unasked.join('・')+'はまだ聞いてない。会う前に聞くと安心されそう',c:'warn',pri:1});
+ else if(!unasked.length)out.push({t:'💬 大事にしてることも将来の話も聞けてる',c:'good',pri:4});
+ const fd=p.prefs[6].v,bill=p.prefs[0].v;
+ if(/全て奢る|多めに出してほしい|男性が多めに出す/.test(bill)||fd==='行ってみたかったお店')out.push({t:'🍽 お会計設定は「'+bill+'」・初回は「'+fd+'」。素敵なお店の方が刺さりそう',c:'info',pri:3});
+ else if((fd==='カフェでお茶'||/散歩|ランチ/.test(fd))&&(bill==='割り勘でOK'||bill==='相談して決めたい'))out.push({t:'☕ 初回デート設定は「'+fd+'」・お会計「'+bill+'」。素敵なお店は緊張されそう',c:'info',pri:3});
+ if(p.refusals>0)out.push({t:'💬 前に誘って断られてる（'+p.refusals+'回）。断り文の理由を思い出そう',c:'info',pri:2});
+ if(p.neglect>=2)out.push({t:'📩 少し放置気味。返事の間隔が空いてる',c:'warn',pri:2});
+ if(p.likes>=180)out.push({t:'♥ もらったいいね'+p.likes+'件。人気の相手で、誘うなら早めがよさそう',c:'info',pri:5});
+ if(p.busy>=3)out.push({t:'🕐 会える時間は「'+p.prefs[7].v+'」。'+p.job+'は忙しそう',c:'info',pri:6});
+ if(!out.length)out.push({t:'💬 やり取りは途切れてない。直近の返事を読み返そう',c:'info',pri:9});
+ return out.sort((a,b)=>a.pri-b.pri).slice(0,3);
+}
+function signalsHTML(list,title,compact){
+ return '<div class="signals'+(compact?' compact':'')+'">'+(title?'<div class="st">'+esc(title)+'</div>':'')+
+  list.map(x=>'<div class="sl '+x.c+'">'+esc(x.t)+'</div>').join('')+'</div>';
+}
 function invite(id,venue){
  const p=byId(id);if(!p||!canInvite(p))return;
  venue=venue||'normal';
  if(R()*100>=inviteRate(p,venue)){
-   p.refusals++;G.stats.refusals++;p.neglect=0;p.needTalk=true;
+   /* 断られは「無駄な1日」ではなくシーンにする: 具体的な理由が返ってきて、
+      どう返すか（潔く引く／代替案／押し切る）を選ぶ。理由文が、何が足りないかの
+      具体情報になる（数値は出さない）。育成消費は返しを選んだ時点。 */
+   p.refusals++;G.stats.refusals=(G.stats.refusals||0)+1;p.neglect=0;p.needTalk=true;
    const cautious=p.caution>=2&&p.trust<trustNeed(p);
    p.affection=clamp(p.affection-(cautious?2:6),0,100);
-   if(cautious)p.trust=clamp(p.trust+3,0,100);
    p.msgs.push({who:'me',text:venue==='fancy'?'よかったら、今度素敵なお店でごはんどうですか？':'よかったら、今度お茶でもどうですか？'});
-   let reply,hint;
-   if(venue==='fancy'&&p.type==='hidden'){reply='素敵なお店は、少し緊張しちゃいます。普通のカフェとかだと嬉しいです。';hint='🛡️ 背伸びしたお店は逆効果。普通のお店で'}
-   else if(cautious){reply=V(p,['ありがとうございます。もう少し話してからでもいいですか？信頼できる方だとは思ってるんですけど…','嬉しいです。ただ、会う前に少しだけ、もっと話したいです。','もう少しだけ、やり取りしてからでもいいですか？慎重な性格で…']);hint='🛡️ まともすぎて、まだ進まない（信頼を積もう）'}
-   else if(p.type==='takanozomi'&&shownIncome()<p.demandIncome){reply='ありがとうございます。もう少し、お互いの生活感を知ってからがいいかなと。';hint='⚠️ 条件に届いてないと見られてる'}
-   else if(p.busy>=3){reply=V(p,['今週は仕事が詰まってて…。来週なら大丈夫かもしれません。','シフトが読めなくて。少し待ってもらえますか？']);hint='🕐 忙しい相手。会話で温めてから再挑戦'}
-   else{reply=V(p,['ありがとうございます。もう少し話してからでもいいですか？','嬉しいです。あと少し、話してから誘ってくれると安心します。','もう少し仲良くなってからがいいです。話すのは楽しいですよ。']);hint='🙅 デートを断られた。会話で好感度を上げよう'}
-   p.msgs.push({who:'them',text:reply});
+   let reason,reply,hint;
+   if(venue==='fancy'&&p.type==='hidden'){reason='venue';
+     reply='素敵なお店は、少し緊張しちゃいます。普通のカフェで短くなら、嬉しいです。';
+     hint='💬 断り文に「普通のカフェで短くなら」とあった'}
+   else if(cautious){reason='cautious';
+     const missing=!p.asked.includes('values')?'大事にしてることとか、もう少し聞きたいです'
+       :!p.asked.includes('marriage')?'将来の話も、少しだけできたら安心します'
+       :'休みの日の過ごし方とか、あなたのこともう少し知りたいです';
+     reply=V(p,['ありがとうございます。もう少し話してからでもいいですか？'+missing+'。',
+       '嬉しいです。ただ、会う前に少しだけ、もっと話したいです。'+missing+'。',
+       'もう少しだけ、やり取りしてからでもいいですか？慎重な性格で…。'+missing+'。']);
+     hint='💬 断り文に「もう少し話してから」とあった'}
+   else if(p.type==='takanozomi'&&shownIncome()<p.demandIncome){reason='condition';
+     reply='ありがとうございます。お互いの生活感が合うか、もう少し知ってからがいいかなと。';
+     hint='💬 断り文に「生活感が合うか知ってから」とあった'}
+   else if(p.busy>=3){reason='busy';
+     reply=V(p,['今週は'+p.job+'が詰まってて…。来週の休みなら、短くでも大丈夫かもしれません。',
+       'シフトが読めなくて、今週は難しそうです。来週なら、少しだけなら。']);
+     hint='💬 断り文に「来週なら短くでも」とあった'}
+   else{reason='vague';
+     reply=V(p,['ありがとうございます。話すのは楽しいです。あと少しだけ、やり取りできたら安心します。',
+       '嬉しいです。あと少し、話してから誘ってくれると安心します。',
+       'もう少し仲良くなってからがいいです。話すのは楽しいですよ。']);
+     hint='💬 断り文に「あと少し話してから」とあった'}
+   p.msgs.push({who:'them',text:voice(p,reply)});
    p.chips=[{t:hint,c:'warn'}];
-   if(p.refusals>=3&&p.caution<2){p.outcome='vanished';G.parallel=G.parallel.filter(x=>x!==id);
-     G.toast=p.name+'さんとは、そのまま自然消滅した…';consumeAction(id);G.screen='messages';save();return}
-   consumeAction(id);G.screen='chat';G.chatId=id;save();return;
+   p.decline={reason,venue,day:G.day};
+   G.screen='chat';G.chatId=id;save();return;
  }
- resolveDate(p,venue);
+ const memLine=(memOf(p).lastDate&&memOf(p).lastDate.surprise)?'「この前の'+memOf(p).lastDate.surprise+'、覚えてます。今日も楽しみです」':null;
+ G.dateScene={partnerId:p.id,venue,n:p.dates+1,line:memLine&&R()<0.6?memLine:V(p,(p.dates+1)===3?['「3回目ですね。今日も楽しみにしてました」','「クリスマス、近づいてきましたね」']:(p.dates+1)===2?['「前回より、緊張しなくなりました」','「今日も話しやすくて、嬉しいです」']:['「来てくれてありがとうございます。少し緊張してます」','「プロフィールの印象通りですね」'])};
+ G.screen='dateScene';save();
 }
-function resolveDate(p,venue){
+function declineChoices(p){
+ const r=(p.decline||{}).reason||'vague';
+ const grace=r==='busy'?'分かりました。無理しないでください。落ち着いたら、また誘ってもいいですか？'
+   :r==='venue'?'ごめんなさい、背伸びしすぎました。無理にとは言いません。また話しましょう。'
+   :'分かりました。無理にとは言いません。また話しましょう。';
+ const alt=r==='venue'?'じゃあ、普通のカフェで30分だけどうですか？無理なら大丈夫です。'
+   :r==='busy'?'じゃあ、来週の休みに30分だけ、近くのカフェでどうですか？'
+   :r==='condition'?'じゃあ、気軽なカフェで短く、生活の話でもしませんか？'
+   :'じゃあ、まずは短く通話で話しませんか？声だけでも、少し安心できたら。';
+ const push='そこをなんとか。今週末、少しだけでも会えませんか？';
+ const ch=[{mode:'grace',q:grace},{mode:'alt',q:alt},{mode:'push',q:push}];
+ /* 並びは相手ごとに固定シャッフル（位置で正解が分からないように） */
+ const seed=(p.refusals*7+p.name.length)%3;
+ return ch.slice(seed).concat(ch.slice(0,seed));
+}
+function declineReply(id,mode){
+ const p=byId(id);if(!p||!p.decline)return;
+ const reason=p.decline.reason;p.decline=null;p.talkCount=(p.talkCount||0)+1;
+ const q=(declineChoices(p).find(c=>c.mode===mode)||{}).q||'';
+ p.msgs.push({who:'me',text:q});
+ G.stats['decline_'+mode]=(G.stats['decline_'+mode]||0)+1;
+ const toDate=line=>{p.needTalk=false;p.neglect=0;
+   G.dateScene={partnerId:p.id,venue:'normal',n:p.dates+1,line};G.screen='dateScene';save();};
+ if(mode==='grace'){
+   /* 潔く引く: 信頼が積める。次に誘う前に会話が要る（needTalk） */
+   p.trust=clamp(p.trust+(reason==='cautious'?5:3),0,100);
+   p.msgs.push({who:'them',text:voice(p,V(p,['ありがとうございます。そう言ってもらえると、安心します。','無理に誘わないところ、好感が持てます。また話しましょう。','そう言ってくれて、嬉しいです。']))});
+   p.chips=[{t:'💬 引いたら、返事が少し柔らかくなった',c:''}];
+ }else if(mode==='alt'){
+   /* 代替案: 理由に合った代替（店を下げる／短時間／通話）ほど通る */
+   const base={venue:45,busy:30,cautious:20,vague:15,condition:8}[reason]||15;
+   const rate=clamp(base+(p.affection-70)*0.3+(p.trust-50)*0.15,5,75);
+   if(R()*100<rate){
+     p.msgs.push({who:'them',text:voice(p,reason==='cautious'||reason==='vague'
+       ?'通話なら…。少しだけ、話してみたいです。'
+       :'30分だけなら、大丈夫です。ありがとうございます。')});
+     p.chips=[{t:'💬 代替案に乗ってくれた',c:''}];
+     toDate(reason==='cautious'||reason==='vague'
+       ?'「通話で話したら、会ってみたくなりました」'
+       :'「30分だけ、って言ってくれたので来ました」');
+     return;
+   }
+   p.affection=clamp(p.affection-3,0,100);p.trust=clamp(p.trust+2,0,100);
+   p.msgs.push({who:'them',text:voice(p,V(p,['やっぱり、もう少し話してからがいいです。ごめんなさい。','ありがとうございます。でも、もう少しだけ話したいです。']))});
+   p.chips=[{t:'💬 代替案も、今回は見送られた',c:'warn'}];
+ }else{ /* push: 押し切る。通れば早いが、慎重な相手には地雷級 */
+   const rate=clamp((p.caution>=3?3:p.caution===2?7:p.caution===1?16:30)+(p.type==='danger'?15:0),2,60);
+   if(R()*100<rate){
+     p.trust=clamp(p.trust-4,0,100);
+     p.msgs.push({who:'them',text:voice(p,'…そこまで言われたら、少しだけ。')});
+     p.chips=[{t:'💬 押し切ったら、渋々OKが出た',c:'warn'}];
+     toDate('「そこまで言われたら、少しだけ…」');
+     return;
+   }
+   p.affection=clamp(p.affection-8,0,100);p.trust=clamp(p.trust-8,0,100);
+   p.msgs.push({who:'them',text:voice(p,V(p,['…そういう感じなんですね。少し引いてしまいました。','ごめんなさい。今は、そういう気分じゃなくて。']))});
+   p.chips=[{t:'💬 押し切ろうとしたら、返事が短くなった',c:'bad'}];
+   if(p.refusals>=2&&p.caution<2&&R()<0.6){
+     p.outcome='vanished';G.parallel=G.parallel.filter(x=>x!==id);
+     G.toast=p.name+'さんとは、そのまま自然消滅した…';
+     consumeAction(id);G.screen='messages';save();return;
+   }
+ }
+ p.neglect=0;makeOptions(p);consumeAction(id);
+ G.screen='chat';G.chatId=id;save();
+}
+const DATE_LINES={
+ hidden:{1:['「来てくれて、ありがとうございます。緊張してますけど、話しやすいです」','「私みたいなのと話してて、楽しいですか？…嬉しいです」'],
+   2:['「前回より、緊張しなくなりました。'+'覚えててくれるの、嬉しいです」','「文章だと下手ですけど、会うと話せるんです」'],
+   3:['「3回も会ってくれるなんて。クリスマス、どうしますか…？」','「私、'+'こんなに誰かと続いたの初めてです」']},
+ showy:{1:['「プロフィールの印象通りでした。そういうの、大事だと思います」','「今日はありがとうございました。丁寧な方ですね」'],
+   2:['「価値観の話ができて、安心しました」','「無理のないペースで進めるの、いいですね」'],
+   3:['「クリスマスの予定、そろそろ決めたいですね」','「ここまで誠実に進めてくれて、ありがとうございます」']},
+ takanozomi:{1:['「素敵なお店ですね。生活の感覚が合う方と進みたいです」','「今日はありがとうございました。将来の話もできて良かったです」'],
+   2:['「結婚後の生活も、具体的に考えたいですね」','「水準の合う方と、穏やかに暮らしたいです」'],
+   3:['「クリスマスは、素敵なところで過ごしたいですね」','「ここまで来たら、本気で考えてます」']},
+ normal:{1:['「今日、楽しかったです。また会いたいです」','「思ってたより、話しやすい方ですね」'],
+   2:['「時間があっという間でした」','「次はどこに行きましょうか？」'],
+   3:['「3回目ですね。クリスマス、一緒に過ごせたら嬉しいです」','「もう、いい感じって言っていいですか？」']},
+ danger:{1:['「今日は楽しかったです。また誘ってくださいね」','「思った通りの方でした」'],
+   2:['「次も楽しみにしてます」','「もう少し、仲良くなりたいです」'],
+   3:['「クリスマス、楽しみにしてますね」','「ここまで来たら、決めたいですね」']}};
+function dateChoices(p){
+ const opts=[
+  {id:'treat',q:'「今日は、僕が出しますね」と財布を出す'},
+  {id:'split',q:'「割り勘にしませんか」と伝える'},
+  {id:'photo',q:'「記念に写真、撮ってもいいですか？」'}];
+ if(moriTotal()>=6&&!p.confessed&&!p.bareKnown)
+   opts[2]={id:'confessLie',q:'「実は、プロフィールで少し盛ってました」と打ち明ける'};
+ return opts;
+}
+function dateChoice(mode){
+ const ds=G.dateScene;if(!ds)return;
+ const p=byId(ds.partnerId);G.dateScene=null;
+ resolveDate(p,ds.venue,mode);
+}
+function resolveDate(p,venue,choice){
  const n=p.dates+1;G.stats.dated++;
  let cost=[ri(7,12)/10,ri(10,18)/10,ri(16,28)/10][n-1];
  if(venue==='fancy')cost+=1.6;
  if(p.type==='showy')cost+=0.6;
  const facts=[];let removed=false;
+ const venueName=venue==='fancy'?'素敵なお店':(p.prefs[6].v.includes('カフェ')?'カフェ':'普通のお店');
+ facts.push({ic:'📍',t:venueName+'でデート'+n+'回目',d:p.hobby+'の話で盛り上がった。'+(venue==='fancy'?'背伸びしたお店だった。':'無理のないお店選びだった。')});
+ if(choice==='treat'){cost+=0.5;
+   if(p.danger==='meshimoku')facts.push({ic:'🍣',t:'奢ったら、次々と注文が増えた',d:'「せっかくだから」と高いものばかり頼まれた。'});
+   else if(p.prefs[0].v==='割り勘でOK'){facts.push({ic:'💬',t:'奢ると言ったら、少し恐縮された',d:'「割り勘で大丈夫ですよ」と言われた。お金の感覚は堅実。'});p.trust=clamp(p.trust+3,0,100);p.affection=clamp(p.affection+2,0,100)}
+   else{facts.push({ic:'💐',t:'奢ったら、素直に喜んでくれた',d:'「ありがとうございます」と笑顔だった。'});p.affection=clamp(p.affection+5,0,100)}
+ }
+ if(choice==='split'){
+   if(p.danger==='meshimoku'){facts.push({ic:'😒',t:'割り勘を提案したら、空気が冷めた',d:'「え、割り勘ですか…？」と露骨に残念がられた。'});p.suspicion+=3;p.knownDanger=true}
+   else if(p.type==='takanozomi'){facts.push({ic:'😒',t:'割り勘の提案に、少し引かれた',d:'生活水準の話をされた。'});p.affection=clamp(p.affection-6,0,100)}
+   else if(p.prefs[0].v==='割り勘でOK'){facts.push({ic:'✅',t:'割り勘の提案に、ほっとした顔',d:'「助かります。無理のない関係がいいです」と言われた。'});p.trust=clamp(p.trust+6,0,100);p.affection=clamp(p.affection+4,0,100)}
+   else{facts.push({ic:'💬',t:'割り勘は、普通に受け入れられた',d:'お会計で揉めることはなかった。'});p.affection=clamp(p.affection+1,0,100)}
+ }
+ if(choice==='photo'){
+   if(p.danger==='photo'){facts.push({ic:'📸',t:'ツーショットで、写真との差がはっきりした',d:'並んで撮ると、プロフィール写真とはだいぶ違った。'});p.suspicion+=3;p.knownDanger=true}
+   else if(p.type==='hidden'){facts.push({ic:'📸',t:'ツーショットに、照れながら応じてくれた',d:'「私、写真苦手なんですけど…」と言いながら笑ってた。'});p.affection=clamp(p.affection+5,0,100)}
+   else{facts.push({ic:'📸',t:'ツーショットを撮った',d:'プロフィール写真より、自然な笑顔だった。'});p.affection=clamp(p.affection+3,0,100)}
+   if(G.mori.photo>=4&&R()<0.4){facts.push({ic:'👀',t:'自分の写真との差を見比べられた気がした',d:'写真加工の盛りは、並ぶと分かりやすい。'});p.youSuspect=(p.youSuspect||0)+1}
+ }
+ if(choice==='confessLie'&&!p.confessed&&!p.bareKnown&&moriTotal()>0){
+   p.confessed=true;const big=moriTotal()>=8;
+   const tg=[3,7,11,14][Math.min(3,n)]+(p.criteria.includes('sincere')?4:0);
+   p.trust=clamp(p.trust+Math.round(tg*0.6),0,100);
+   p.affection=clamp(p.affection-(big?9:6)+(p.ownMoriKnown?4:0),0,100);
+   if(p.lieKind&&p.type!=='danger'&&!p.ownMoriKnown&&R()<0.65)p.ownMoriKnown=true;
+   memOf(p).confessedDay=G.day;
+   facts.push({ic:'🤫',t:'デート中に盛りを白状した',d:p.ownMoriKnown?'相手も盛ってたらしい。「お互い様ですね」と笑い合った。':'驚かれたが、正直に言ったことは伝わった。'});
+ }
  const dangerReveal=(n===1&&['photo','meshimoku','yarimoku','gyosha'].includes(p.danger))||
                     (n===2&&['married','multi'].includes(p.danger));
  if(dangerReveal){
@@ -1077,7 +2042,8 @@ function resolveDate(p,venue){
  if(!removed){
    if(n===1){
      facts.push({ic:'✅',t:'写真通りだった',d:p.type==='hidden'?'「去年の写真」と正直に書いていた通り。むしろ実物の方が雰囲気がいい。':'プロフィールの印象そのままだった。'});
-     if(p.quality>=4)facts.push({ic:'✅',t:'お会計は割り勘を提案してくれた',d:'お金の感覚がまとも。'});
+     if(p.prefs[0].v==='割り勘でOK')facts.push({ic:'✅',t:'お会計は割り勘を提案してくれた',d:'プロフィールの「割り勘でOK」通りだった。'});
+     else if(/全て奢る|多めに出してほしい/.test(p.prefs[0].v))facts.push({ic:'💬',t:'お会計は、こちらが多めに出す流れに',d:'プロフィールの設定通り。無理のない範囲で収めた。'});
      else facts.push({ic:'✅',t:'お会計は自然に割り勘',d:'無理のないお店選びだった。'});
      if(p.busy>=3)facts.push({ic:'⚠️',t:'忙しくて、会える日は少なめ',d:JOB_TRAIT[p.job].note});
    }
@@ -1111,24 +2077,23 @@ function resolveDate(p,venue){
        {ic:'🍮',t:'デザートを取り合った',d:'最後の一口を譲り合って、結局半分こした。',a:4},
        {ic:'🚶',t:'帰り道を遠回りした',d:'もう少し話したくて、駅までゆっくり歩いた。',a:3}];
      const ev=pick(surprises);facts.push(ev);p.affection=clamp(p.affection+ev.a,0,100);
+     memOf(p).surprise=ev.a>0?ev.t:null;
      if(ev.ic==='📱'&&p.lieKind)p.lieSuspect+=1;
    }
    if(n===3){
      facts.push({ic:'🎄',t:'3回目のデート完了',d:p.name+'さんとは、もう「いい感じ」と言っていい距離。リーチ！'});
      if(p.intent>=2)facts.push({ic:'✅',t:'結婚観が合う',d:'クリスマスの予定の話も出た。'});
    }
-   const quote=p.caution>=3&&n===1?'「今日はありがとうございました。思ってたより、話しやすい方ですね」'
-     :p.type==='hidden'?'「私みたいなのと話してて、楽しいですか？…嬉しいです」'
-     :p.type==='showy'?'「プロフィールの印象通りでした。そういうの、大事だと思います」'
-     :p.criteria.includes('sincere')?'「嘘のない人って、話してて分かりますね」'
-     :pick(['「今日、楽しかったです。また会いたいです」','「時間があっという間でした」','「次はどこに行きましょうか？」']);
+   const pool=(DATE_LINES[p.type]||DATE_LINES.normal)[n]||DATE_LINES.normal[n];
+   var quote=V(p,pool); /* sys行でも使うので var */
+   if(n===3)quote+='（3回目のデートの帰り道、少し名残惜しそうだった）';
    facts.push({ic:'💬',t:p.name+'さんの一言',d:quote});
    p.affection=clamp(p.affection+6+G.mori.style+(venue==='fancy'&&(p.type==='showy'||p.type==='takanozomi')?5:venue==='normal'&&p.type==='hidden'?4:0),0,100);
    p.trust=clamp(p.trust+10,0,100);
    const gap=Math.max(0,moriTotal()-8);
    if(gap>0){p.affection=clamp(p.affection-gap*1.1,0,100);p.trust=clamp(p.trust-gap*0.8,0,100);
      if(gap>=6)facts.push({ic:'👀',t:'プロフィールとの差を感じてる様子',d:'盛りすぎると、会うたびに小さな違和感が積もる。'})}
-   if(p.lieKind&&!p.ownMoriKnown&&(n>=2||p.lieLevel>=3)){
+   if(p.lieKind&&p.type!=='danger'&&!p.ownMoriKnown&&n>=2){
      p.ownMoriKnown=true;
      const lieName={photo:'写真',income:'年収',age:'年齢',hobby:'趣味',intent:'結婚願望',job:'仕事'}[p.lieKind];
      facts.push({ic:'🤫',t:'相手も'+lieName+'を盛ってた',d:p.lieLevel>=3?'プロフィールと実態の差が大きい。':'小さな盛り。お互い様かもしれない。'});
@@ -1155,40 +2120,112 @@ function resolveDate(p,venue){
  if(!removed&&!bare&&moriTotal()>0&&n===3&&!p.bareKnown)
    facts.push({ic:'✅',t:'あなたの盛りはバレなかった',d:'年収の盛りは、まだ内緒のまま。'});
  G.wallet=Math.round((G.wallet-cost)*10)/10;
- p.dates=n;p.talkSinceDate=0;p.neglect=0;
+ if(!removed)memOf(p).lastDate={n,venue:venueName,choice,surprise:memOf(p).surprise||null,day:G.day};
+ p.dates=n;p.talkSinceDate=0;p.neglect=0;p.rivalDeadline=0;if(p.replyEvent&&p.replyEvent.kind==='rival')p.replyEvent=null;
  if(removed)G.parallel=G.parallel.filter(x=>x!==p.id);
  if(n===3&&!removed){G.stats.reached++;if(reachPartners().length>=2)G.doubleReach=true}
  if(!removed&&n<3)maybeProbe(p,0.5);
+ p.msgs.push({who:'sys',text:'📍 デート'+n+'回目（'+venueName+'）'+(removed?'':'　'+p.name+'さん：'+(typeof quote!=='undefined'?quote:''))});
  G.dateInfo={partnerId:p.id,n,cost:Math.round(cost*10)/10,facts,bare,removed};
- G.actionsToday=0;G.pendingDay=true;G.pendingInvolved=p.id;
+ consumeAction(p.id);
  G.screen='dateResult';save();
 }
 function confessRate(p){
- let r=-19+p.affection*0.52+(p.intent-1)*8+(p.quality-3)*5+(p.compat-2)*4;
- if(p.type==='showy')r-=11;
+ /* 手応えは読める欠点で決まる: 好感度・信頼・条件が揃えばほぼ成功し、
+    失敗は盛りバレ未白状・条件未達・結婚観のズレ・危険属性といった見える理由に寄せる */
+ let r=-61+p.affection*0.78+(p.trust-50)*0.34+(p.intent-1)*7+(p.compat-2)*3;
+ if(p.affection>=88&&p.trust>=72)r+=10;
+ if(p.affection<75)r-=(75-p.affection)*0.7;
+ if(p.trust<55)r-=(55-p.trust)*0.5;
+ if(p.type==='showy')r-=12;
+ if(p.likes>=180)r-=14; /* 人気の相手は競争率が高い（いいね数で読める） */
+ if(p.quality>=5)r-=8;
  if(p.type==='hidden')r+=4;
- if(p.type==='danger')r-=30;
- if(p.type==='takanozomi')r+=shownIncome()>=p.demandIncome?6:-22;
- if(p.bareKnown&&!p.ownMoriKnown)r-=22;
- if(p.confessed)r+=moriTotal()>=6?9:2;
- if(p.ownMoriKnown&&(p.confessed||p.bareKnown))r+=6;
- r+=(p.trust-60)*0.18+playerScoreFor(p)*2.2-(p.confessPenalty||0)-(7+moriTotal()*0.35);
- if(G.setup.weak==='母と同居'&&p.intent>=2)r-=6;
- return clamp(Math.round(r),2,96);
+ if(p.type==='danger')r-=48;
+ if(p.type==='takanozomi')r+=shownIncome()>=p.demandIncome?5:-36;
+ if(p.bareKnown&&!p.ownMoriKnown)r-=38;
+ if(p.bareKnown&&p.ownMoriKnown)r-=6;
+ if(p.confessed)r+=moriTotal()>=6?5:2;
+ if(p.ownMoriKnown&&(p.confessed||p.bareKnown))r+=5;
+ if(p.intent===0)r-=25;else if(p.intent===1)r-=2; /* 結婚観設定「まだ考えてない／いい人がいれば」は読める温度差 */
+ r+=playerScoreFor(p)*1.4-(p.confessPenalty||0);
+ if(parallelPartners().filter(x=>x.dates>=3).length>=2)r+=4; /* 保険のリーチがあると強気に出られる */
+ if(G.setup.weak==='母と同居'&&p.intent>=2)r-=5;
+ return clamp(Math.round(r),2,97);
 }
-function feelLabel(p){const r=confessRate(p);return r>=65?'ありそう':r>=42?'五分':'厳しい'}
-function confess(id){
+function confessSignals(p){
+ /* 好感度・信頼の数値チップは出さない（ゲージで既に見えてる）。
+    告白前に読めるのは、結婚観設定・盛りの状態・人気・条件の文面・直近の言葉。 */
+ const out=[],tone=toneOf(p),dg=demandGap(p);
+ if(p.bareKnown&&!p.ownMoriKnown)out.push({t:'😳 盛りはバレたまま。謝らずに告白すると響きそう',c:'bad',pri:0});
+ else if(p.confessed&&p.ownMoriKnown)out.push({t:'🤝 お互いの盛りは白状済み。「お互い様」で笑い合えた',c:'good',pri:3});
+ else if(p.confessed)out.push({t:'🤫 盛りは白状済み。正直に言ったことは伝わってる',c:'good',pri:3});
+ else if(moriTotal()>0)out.push({t:'🎭 盛りはまだバレてない。告白の言葉で打ち明ける手もある',c:'info',pri:2});
+ else out.push({t:'💡 盛りなしでここまで来た',c:'good',pri:4});
+ const mar=p.prefs[3].v;
+ if(mar==='まだ考えてない')out.push({t:'⚠️ 結婚観設定は「まだ考えてない」。温度差が残ってそう',c:'warn',pri:0});
+ else if(mar==='いい人がいれば')out.push({t:'💬 結婚観設定は「いい人がいれば」。決め手が要りそう',c:'info',pri:2});
+ else out.push({t:'🎄 結婚観設定は「'+mar+'」。将来の話は前向き',c:'good',pri:3});
+ if(dg&&dg.gap)out.push({t:'⚠️ プロフィールに「年収'+dg.demand+'万円以上」。今の表示年収（'+shownIncome()+'万円）だと届いてない',c:'warn',pri:0});
+ else if(/全て奢る|多めに出してほしい/.test(p.prefs[0].v))out.push({t:'💬 お会計設定は「'+p.prefs[0].v+'」',c:'info',pri:5});
+ if(p.likes>=180)out.push({t:'♥ もらったいいね'+p.likes+'件の人気相手。競争率は高そう',c:'warn',pri:3});
+ if(p.rivalDeadline)out.push({t:'⚔️ ライバル期限が近い。温存しすぎると取られる',c:'warn',pri:1});
+ if(tone.hedge)out.push({t:'💬 直近の返事に「もう少し／ゆっくり」系の言葉があった',c:'warn',pri:2});
+ else if(tone.q&&tone.pos)out.push({t:'💬 直近の返事は質問返し＋嬉しそうな言葉。文面は温かい',c:'good',pri:4});
+ if(p.mem&&p.mem.lastDate&&p.mem.lastDate.surprise)out.push({t:'🧠 この前のデートの「'+p.mem.lastDate.surprise+'」を覚えてた',c:'good',pri:5});
+ if(parallelPartners().filter(x=>x.dates>=3).length>=2)out.push({t:'🎄 ダブルリーチ。失敗しても、もう一人が残ってる',c:'good',pri:4});
+ return out.sort((a,b)=>a.pri-b.pri).slice(0,4);
+}
+function confessModeMod(p,mode){
+ if(mode==='honest'){
+   let m=0;
+   if(moriTotal()>0&&!p.confessed&&!p.bareKnown)m+=moriTotal()>=12?0:p.criteria.includes('sincere')?7:3; /* 告白直前の白状は、早めの白状ほど効かない */
+   if(p.bareKnown&&!p.ownMoriKnown)m+=10; /* バレたままより、謝ってからが効く */
+   if(p.confessed||p.ownMoriKnown)m+=4;
+   if(moriTotal()===0)m+=1;
+   return m;
+ }
+ if(mode==='push'){
+   let m=p.affection>=90?7:2;
+   if(p.bareKnown&&!p.ownMoriKnown)m-=14;
+   if(p.caution>=3)m-=7;
+   if(p.criteria.includes('sincere')&&moriTotal()>=8&&!p.confessed)m-=6;
+   return m;
+ }
+ /* christmas promise */
+ let m=0;
+ if(p.intent>=2)m+=9;else if(p.intent===0)m-=8;
+ if(p.caution>=3)m+=5;
+ if(p.type==='takanozomi'&&shownIncome()<p.demandIncome)m-=6;
+ return m;
+}
+function confessFailReason(p,mode){
+ if(p.type==='danger')return '相手の目的は、最初から結婚じゃなかった。';
+ if(p.type==='takanozomi'&&shownIncome()<p.demandIncome)return '「生活の感覚が合わない」と、条件で切られた。';
+ if(p.bareKnown&&!p.ownMoriKnown&&mode!=='honest')return '盛りがバレたままだったことが、最後まで響いた。';
+ if(p.intent===0)return '「結婚はまだ考えてない」と、温度差があった。';
+ if(p.trust<55)return '「もう少し、信頼できるまで時間がほしい」と言われた。';
+ if(p.affection<78)return '「いい人だとは思うけど、友達のままがいい」と言われた。';
+ return '「ごめんなさい。決めきれなくて」と、静かに断られた。';
+}
+function confess(id,mode){
  const p=byId(id);if(!p)return;
- G.stats.confessed++;
- if(R()*100<confessRate(p)){p.outcome='win';finish('win',p);return}
+ mode=mode||'honest';
+ G.stats.confessed++;p.confessMode=mode;p.rivalDeadline=0;
+ const rate=clamp(confessRate(p)+confessModeMod(p,mode),2,98);
+ if(mode==='honest'&&moriTotal()>0&&!p.confessed&&!p.bareKnown)p.confessed=true;
+ if(R()*100<rate){p.outcome='win';finish('win',p);return}
  p.outcome='confessFail';G.parallel=G.parallel.filter(x=>x!==id);G.confessFails++;
+ const reason=confessFailReason(p,mode);
  const others=reachPartners();
  if(others.length){
-   others.forEach(o=>{o.confessPenalty=(o.confessPenalty||0)+8;o.affection=clamp(o.affection-4,0,100);o.trust=clamp(o.trust-4,0,100)});
-   G.toast=p.name+'さんへの告白は実らなかった…でも、もう一人のリーチが残ってる。空気は少し冷めた。';
+   others.forEach(o=>{o.confessPenalty=(o.confessPenalty||0)+4;o.affection=clamp(o.affection-4,0,100);o.trust=clamp(o.trust-4,0,100)});
+   G.toast=p.name+'さんへの告白は実らなかった。'+reason+' でも、もう一人のリーチが残ってる。';
    G.screen='reach';save();return;
  }
  finish('confessFail',p);
+ if(G.ending)G.ending.failReason=reason;
+ save();
 }
 function pointOutLie(id){
  const p=byId(id);if(!p||p.ownMoriKnown)return;
@@ -1199,6 +2236,7 @@ function pointOutLie(id){
    p.msgs.push({who:'them',text:p.lieLevel>=3?'…バレましたか。すみません。':'…気づいてましたか。少し盛ってました。ごめんなさい。'});
    p.chips=[{t:'🎯 相手の嘘を見抜いた（'+lieName+'）',c:''}];
    p.trust=clamp(p.trust+8,0,100);p.affection=clamp(p.affection+4,0,100);
+   memOf(p).lieKnownDay=G.day;
    G.toast=p.name+'さんの盛りを見抜いた。主導権はこっち。';
  }else{
    p.msgs.push({who:'me',text:'あの、プロフィールと少し違う気がして…'});
@@ -1213,13 +2251,17 @@ function confessOwnLie(id){
  const p=byId(id);if(!p||p.confessed||p.bareKnown||moriTotal()===0)return;
  p.confessed=true;
  const big=moriTotal()>=8;
- p.affection=clamp(p.affection-(big?9:5)+(p.ownMoriKnown?6:0),0,100);
- p.trust=clamp(p.trust+(p.criteria.includes('sincere')?14:7),0,100);
+ /* 早い白状ほど信頼の伸びは小さい（まだ関係ができていない）。育成1回分を使う */
+ const trustGain=[3,7,11,14][Math.min(3,p.dates)]+(p.criteria.includes('sincere')?4:0);
+ p.affection=clamp(p.affection-(big?9:5)+(p.ownMoriKnown?6:0)+(p.dates>=2?3:0),0,100);
+ p.trust=clamp(p.trust+trustGain,0,100);
  if(p.lieKind&&!p.ownMoriKnown&&R()<0.65){p.ownMoriKnown=true}
  p.msgs.push({who:'me',text:'実は、プロフィール少し盛ってました。ごめんなさい。'});
- p.msgs.push({who:'them',text:p.ownMoriKnown?'…実は私もです。お互い様ですね。':big?'え…そうだったんですね。少し考えさせてください。':'正直に言ってくれて、ありがとうございます。'});
- p.chips=[{t:p.ownMoriKnown?'🤝 お互い様になった':'🤫 盛りを白状した',c:p.ownMoriKnown?'':'info'}];
+ p.msgs.push({who:'them',text:p.ownMoriKnown?'…実は私もです。お互い様ですね。':big?(p.dates>=2?'え…そうだったんですね。でも、言ってくれてありがとうございます。':'え…そうだったんですね。少し考えさせてください。'):'正直に言ってくれて、ありがとうございます。'});
+ memOf(p).confessedDay=G.day;
+ p.chips=[{t:p.ownMoriKnown?'🤝 「私も盛ってた」と返ってきた':'🤫 盛りを白状した（信頼+'+trustGain+'）',c:p.ownMoriKnown?'':'info'}];
  G.toast=p.name+'さんに盛りを白状した。'+(p.ownMoriKnown?'相手も盛ってた。':'');
+ if(G.actionsToday>0&&G.screen==='chat'){p.neglect=0;p.lastTalkDay=G.day;consumeAction(id)}
  save();
 }
 function judgeAccuracy(){
@@ -1302,19 +2344,35 @@ function profileCardHTML(p,detail){
   '<div class="stat3"><div class="k">返信率</div><div class="v">'+p.replyRate+'%</div></div>'+
   '<div class="stat3"><div class="k">返信ペース</div><div class="v" style="font-size:13px">'+esc(p.replyPace)+'</div></div></div>';
  if(!detail)h+='<div class="tags">'+p.tags.map(t=>'<span class="tag">#'+esc(t)+'</span>').join('')+'</div>';
- h+='<div class="intro"'+(detail?'':' style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden"')+'>'+esc(p.intro)+'</div>';
+ h+='<div class="intro">'+esc(p.intro)+'</div>'; /* 自己紹介は見切れさせない（tellが末尾にある） */
  if(detail)h+='<h2>価値観・嗜好</h2><div class="prefs">'+
    p.prefs.map(x=>'<div class="pref'+(x.warn?' warn':'')+'"><div class="k">'+esc(x.k)+'</div><div class="v">'+esc(x.v)+'</div></div>').join('')+'</div>';
- else h+='<div class="prefs">'+p.prefs.slice(0,4).map(x=>'<div class="pref'+(x.warn?' warn':'')+'"><div class="k">'+esc(x.k)+'</div><div class="v">'+esc(x.v)+'</div></div>').join('')+'</div>'+
+ else h+='<div class="prefs">'+[p.prefs[0],p.prefs[3],p.prefs[1],p.prefs[7]].map(x=>'<div class="pref'+(x.warn?' warn':'')+'"><div class="k">'+esc(x.k)+'</div><div class="v">'+esc(x.v)+'</div></div>').join('')+'</div>'+
    '<div class="note tapnote" style="margin:-4px 0 8px">写真をタップでプロフィール詳細</div>';
  return h;
 }
+let seenMsgCount={},typingFor=null,prevScreen='',prevChatKey='',seenCandidateId=null,seenFactKey='',confirmKey='',lastSwipeDir='',typingTimer=null;
 function msgsHTML(p){
- return '<div class="msgs" id="msgs">'+p.msgs.map((m,i)=>{
-   let s='<div class="bub '+m.who+'">'+esc(m.text)+'</div>';
-   if(m.who==='me'&&i===p.msgs.length-2)s+='<div class="readmark">既読</div>';
-   return s}).join('')+
-  (p.chips.length?'<div class="chips">'+p.chips.map(c=>'<span class="chip '+c.c+'">'+esc(c.t)+'</span>').join('')+'</div>':'')+'</div>';
+ const seen=seenMsgCount[p.id]==null?p.msgs.length:seenMsgCount[p.id];
+ const hide=(typingFor&&typingFor.id===p.id)?typingFor.hide:0;
+ const shown=p.msgs.slice(0,p.msgs.length-hide);
+ let h='<div class="msgs" id="msgs">'+shown.map((m,i)=>{
+   let s='<div class="bub '+m.who+(i>=seen?' new':'')+'">'+esc(m.text)+'</div>';
+   if(m.who==='me'&&i===shown.length-2)s+='<div class="readmark">既読</div>';
+   return s}).join('');
+ if(hide>0)h+='<div class="bub them typing new"><i></i><i></i><i></i></div>';
+ else if(p.chips.length)h+='<div class="chips'+(shown.length>seen?' new':'')+'">'+p.chips.map(c=>'<span class="chip '+c.c+'">'+esc(c.t)+'</span>').join('')+'</div>';
+ h+='</div>';
+ if(!hide)seenMsgCount[p.id]=p.msgs.length;
+ return h;
+}
+function sleepBarHTML(notab){
+ return '<div class="stickybar'+(notab?' notab':'')+'"><button class="btn ghost small" onclick="act(\'sleep\')">🌙 今日はここまで（明日へ）</button></div>';
+}
+function cutConfirmHTML(kind,id,name){
+ if(confirmKey===kind+':'+id)
+   return '<div class="confirmbox">'+esc(name)+'さんを本当に切る？<div class="row" style="margin-top:9px"><button class="btn small" onclick="act(\''+kind+'\',\''+id+'\')">✂️ 切る</button><button class="btn ghost small" onclick="act(\'cancelConfirm\')">やめる</button></div></div>';
+ return '<button class="btn ghost small" onclick="act(\'askCut\',\''+kind+'\',\''+id+'\')">✂️ この人は切る</button>';
 }
 function affHTML(p){
  const label=p.dates>=3?'リーチ！':p.affection>=70?'いい感じ':p.affection>=52?'まあまあ':p.affection>=38?'微妙':'冷めてる';
@@ -1326,6 +2384,7 @@ function dateProgHTML(p){
 function render(){
  if(!G)G=defaultState();
  const sc=G.screen;let h=topHTML();
+ if(G.dayBanner&&!G.toast&&!['title','setup','roulette','mori'].includes(sc))h+='<div class="daybanner">'+esc(G.dayBanner)+'</div>'; /* toastと重なる日はバナーを省いて選択肢を見せる */
  if(G.toast&&!['title'].includes(sc))h+='<div class="toast">'+esc(G.toast)+'</div>';
  if(sc==='title'){
    const saved=loadSave();const coll=collection();
@@ -1350,21 +2409,23 @@ function render(){
     ['trait','🌟','特技',s.trait,(TRAITS.find(t=>t[0]===s.trait)||[])[1]||''],
     ['weak','🌀','弱点',s.weak,(WEAKS.find(t=>t[0]===s.weak)||[])[1]||'']];
    h+='<h1>'+esc(G.name)+'の人生</h1><div class="sub">回し直しあと'+G.rerolls+'回。気に入った項目は2つまでロックできる。</div>';
-   h+=reels.map(x=>'<div class="reel"><div class="ic">'+x[1]+'</div><div><div class="k">'+x[2]+'</div><div class="v">'+esc(x[3])+'</div>'+(x[4]?'<div class="d">'+esc(x[4])+'</div>':'')+'</div>'+
+   h+=reels.map((x,i)=>'<div class="reel'+(G.rerolls<2?' spin':'')+'"'+(G.rerolls<2?' style="animation-delay:'+(i*0.05)+'s"':'')+'><div class="ic">'+x[1]+'</div><div><div class="k">'+x[2]+'</div><div class="v">'+esc(x[3])+'</div>'+(x[4]?'<div class="d">'+esc(x[4])+'</div>':'')+'</div>'+
      '<button class="lock'+(G.locks.includes(x[0])?' on':'')+'" onclick="act(\'lock\',\''+x[0]+'\')">'+(G.locks.includes(x[0])?'🔒 ロック中':'ロック')+'</button></div>').join('');
    h+='<div class="rank">総合ランク <b>'+r+'</b>'+(r==='D'?'　どん底スタート。スコア倍率が高い':r==='S'?'　神引き！':'')+'</div>';
-   h+='<div class="row"><button class="btn ghost" '+(G.rerolls<=0?'disabled':'')+' onclick="act(\'reroll\')">🎰 回し直す（あと'+G.rerolls+'）</button>'+
-      '<button class="btn" onclick="act(\'toMori\')">この人生で進む</button></div>';
+   h+='<div class="stickycta"><div class="row"><button class="btn ghost" '+(G.rerolls<=0?'disabled':'')+' onclick="act(\'reroll\')">🎰 回し直す（あと'+G.rerolls+'）</button>'+
+      '<button class="btn" onclick="act(\'toMori\')">この人生で進む</button></div></div>';
  }
  if(sc==='mori'){
    const m=G.mori;
    const sliders=[['income','年収の盛り','表示年収 '+fmtIncome(shownIncome())+'／高望みに効く'],['photo','写真加工','マッチ率に一番効く'],['style','身長・スタイルの盛り','デートの好感度に効く'],['text','プロフィール文の盛り','挨拶・会話に効く']];
    h+='<h1>マイページ編集</h1><div class="sub">'+esc(G.name)+'（'+esc(G.setup.job)+'）のプロフィール。盛るほどマッチしやすくなる。でもデートでバレるリスクも上がる。</div>';
-   h+=sliders.map(x=>'<div class="slider"><div class="hd"><span>'+x[1]+(x[2]?' <small style="color:var(--sub)">'+x[2]+'</small>':'')+'</span><span>'+m[x[0]]+'</span></div>'+
-     '<input type="range" min="0" max="5" step="1" value="'+m[x[0]]+'" oninput="act(\'mori\',\''+x[0]+'\',this.value)"></div>').join('');
-   h+='<div class="meters"><div class="meter"><div class="k">マッチング力</div><div class="v">'+matchRate()+'%</div><div class="bar"><i style="width:'+matchRate()+'%"></i></div></div>'+
-      '<div class="meter"><div class="k">デート3回でバレる率</div><div class="v">'+bareCumulative()+'%</div><div class="bar"><i style="width:'+bareCumulative()+'%"></i></div></div></div>';
-   h+='<div class="spacer"></div><button class="btn" onclick="act(\'start\')">🎄 クリスマスまで14日、探しに行く</button>';
+   h+='<div class="presetrow">'+[['honest','正直にいく'],['normal','普通に盛る'],['max','限界まで盛る']].map(x=>'<button class="fchip" onclick="act(\'moriPreset\',\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>';
+   h+=sliders.map(x=>'<div class="slider"><div class="hd"><span>'+x[1]+(x[2]?' <small style="color:var(--sub)" id="moriSub-'+x[0]+'">'+x[2]+'</small>':'')+'</span><span id="moriVal-'+x[0]+'">'+m[x[0]]+'</span></div>'+
+     '<input type="range" min="0" max="5" step="1" value="'+m[x[0]]+'" data-mori="'+x[0]+'" oninput="moriInput(this)">'+
+     '<div class="scale"><span>0 正直</span><span>1 少し</span><span>2 普通</span><span>3 盛り</span><span>4 大盛り</span><span>5 限界</span></div></div>').join('');
+   h+='<div class="meters"><div class="meter"><div class="k">マッチング力</div><div class="v" id="matchVal">'+matchRate()+'%</div><div class="bar"><i id="matchBar" style="width:'+matchRate()+'%"></i></div></div>'+
+      '<div class="meter"><div class="k">デート3回でバレる率</div><div class="v" id="bareVal">'+bareCumulative()+'%</div><div class="bar"><i id="bareBar" style="width:'+bareCumulative()+'%"></i></div></div></div>';
+   h+='<div class="stickycta"><button class="btn" onclick="act(\'start\')">🎄 クリスマスまで14日、探しに行く</button></div>';
  }
  if(sc==='search'||sc==='profile'){
    const p=candidate();
@@ -1374,12 +2435,13 @@ function render(){
      h+='<div class="banner">👣 足あと'+G.footprints+'人　♥ いいね'+G.likesReceived+'件届いてます</div>';
    if(p){
      if(p.likesYou)h+='<div class="banner">♥ '+esc(p.name)+'さんが、あなたにいいねしてます</div>';
-     h+=profileCardHTML(p,sc==='profile');
-     h+='<div class="swipebtns"><button class="roundbtn no" '+((G.skipsToday||0)<=0?'disabled style="opacity:.35"':'')+' onclick="act(\'swipe\',0)">✕</button>'+
+     const isNewCard=seenCandidateId!==p.id;seenCandidateId=p.id;
+     h+='<div class="'+(isNewCard&&sc==='search'?(lastSwipeDir==='L'?'cardenterL':lastSwipeDir==='R'?'cardenterR':'cardenter'):'')+'">'+profileCardHTML(p,sc==='profile')+'</div>';
+     h+='<div class="note" style="margin:0 0 4px">いいね残り'+G.likesToday+'／スキップ残り'+(G.skipsToday==null?6:G.skipsToday)+'（1日まで）・同時進行'+G.parallel.length+'/3人</div><div class="swipebtns"><button class="roundbtn no" '+((G.skipsToday||0)<=0?'disabled style="opacity:.35"':'')+' onclick="act(\'swipe\',0)">✕</button>'+
         '<button class="roundbtn yes" '+(G.likesToday<=0?'disabled style="opacity:.35"':'')+' onclick="act(\'swipe\',1)">♥</button></div>'+
-        '<div class="note">いいね残り'+G.likesToday+'回／スキップ残り'+(G.skipsToday==null?6:G.skipsToday)+'回（1日まで）。同時進行 '+G.parallel.length+'/3人</div>';
+        '';
    }
-   h+='<div style="height:10px"></div><button class="btn ghost small" onclick="act(\'sleep\')">🌙 今日はここまで（明日へ）</button>';
+   h+='<div class="note" style="margin:2px 0 6px"><button class="fchip" onclick="act(\'sleep\')">🌙 今日はここまで（明日へ）</button></div>';
  }
  if(sc==='matching'){
    const p=candidate();
@@ -1390,16 +2452,18 @@ function render(){
  }
  if(sc==='greet'||sc==='screenChat'){
    const p=candidate();
-   h+='<div class="chathead"><div class="avatar">'+p.face+(p.online?'<span class="odot"></span>':'')+'</div>'+
-   '<div><div class="nm">'+esc(p.name)+'（'+p.age+'）'+esc(p.job)+'</div><div class="st">'+(p.online?'オンライン中':esc(p.lastLogin))+'</div></div>'+
+   h+='<div class="chathead" onclick="act(\'partnerProfile\',\''+p.id+'\')" style="cursor:pointer"><div class="avatar">'+p.face+(p.online?'<span class="odot"></span>':'')+'</div>'+
+   '<div><div class="nm">'+esc(p.name)+'（'+p.age+'）'+esc(p.job)+' <span style="color:var(--pink);font-size:12px">プロフィール ›</span></div><div class="st">'+(p.online?'オンライン中':esc(p.lastLogin))+'</div></div>'+
    '<div class="qdots">見抜き質問<br>あと'+p.qLeft+'回</div></div>'+affHTML(p)+msgsHTML(p);
-   if(sc==='greet'){
+   if(typingFor&&typingFor.id===p.id){
+     h+='<div class="note">返信を待ってる…</div>';
+   }else if(sc==='greet'){
      h+='<div class="qhead">最初の挨拶を送ろう</div>'+
-     GREETINGS.map(g=>'<button class="qbtn" onclick="act(\'greet\',\''+g.id+'\')"><div class="q">'+esc(g.q(p))+'</div><div class="aim">'+g.aim+'</div></button>').join('');
+     (p.greetOrder||(p.greetOrder=GREETINGS.slice().sort(()=>R()-0.5))).map(g=>'<button class="qbtn" onclick="act(\'greet\',\''+g.id+'\')"><div class="q">'+esc(g.q(p))+'</div></button>').join('');
    }else if(p.qLeft>0){
      h+='<div class="qhead">次に何を聞く？（あと'+p.qLeft+'回で、入れるか切るか決める）</div>'+
-     p.options.map(id=>{const t=THEMES.find(x=>x.id===id);return '<button class="qbtn" onclick="act(\'screenAsk\',\''+id+'\')"><div class="q">'+esc(themeQ(p,t))+'</div><div class="aim">'+t.aim+'</div></button>'}).join('')+
-     '<button class="btn ghost small" onclick="act(\'cutCandidate\')">✂️ この人は切る</button>';
+     p.options.map(id=>{const t=THEMES.find(x=>x.id===id);return '<button class="qbtn" onclick="act(\'screenAsk\',\''+id+'\')"><div class="q">'+esc(themeQ(p,t))+'</div></button>'}).join('')+
+     cutConfirmHTML('cutCandidate',p.id,p.name);
    }else{
      h+='<div class="qhead">見抜きはここまで。'+esc(p.name)+'さんをどうする？</div>';
      if(G.parallel.length<3){
@@ -1408,15 +2472,16 @@ function render(){
        h+='<div class="sub">同時進行は3人で満員。誰かと入れ替える？</div>'+
        parallelPartners().map(x=>'<button class="qbtn" onclick="act(\'enter\',\''+x.id+'\')"><div class="q">'+esc(x.name)+'さん（'+esc(x.job)+'）と入れ替える</div><div class="aim">デート'+x.dates+'回・好感度'+x.affection+'</div></button>').join('');
      }
-     h+='<button class="btn ghost" onclick="act(\'cutCandidate\')">✂️ 切る（次の人を探す）</button>';
+     h+=cutConfirmHTML('cutCandidate',p.id,p.name);
    }
  }
  if(sc==='messages'){
    const list=parallelPartners();
-   h+='<h1>メッセージ</h1><div class="sub">同時進行 '+list.length+'/3人。1日にできる育成は2つまで（デートは1日分）。放置3日で冷めかけ、5日で自然消滅。</div>';
+   h+='<h1>メッセージ</h1><div class="sub">同時進行 '+list.length+'/3人。1日にできる育成は2つまで（デートも1回分）。放置3日で冷めかけ、5日で自然消滅。</div>';
    if(reachPartners().length)
      h+='<button class="btn" onclick="act(\'toReach\')">🎄 リーチ中！告白する相手を選ぶ</button><div style="height:12px"></div>';
    if(!list.length)h+='<div class="card center">まだ同時進行中の相手がいない。<br>さがすタブでいいねを送ろう。</div>';
+   else if(list.length<3&&G.day<=10&&G.likesToday>0)h+='<div class="banner">💡 同時進行は'+list.length+'/3人。保険に、もう1人育てるとダブルリーチが狙える（いいね残り'+G.likesToday+'回）</div>';
    h+=list.map(p=>{
      const last=p.msgs.length?p.msgs[p.msgs.length-1].text:'';
      return '<button class="msgrow" onclick="act(\'openChat\',\''+p.id+'\')">'+
@@ -1428,9 +2493,9 @@ function render(){
      '<div class="last">デート '+dateProgHTML(p)+'　♥'+p.affection+'　信頼'+(p.trust>=65?'高':p.trust>=45?'中':'低')+(canInvite(p)?'　☕誘える':'')+'</div></div>'+
      '<div class="meta"><div class="time">'+(p.online?'オンライン中':esc(p.lastLogin))+'</div>'+
      (p.neglect>=3||p.dates>=3?'<span class="unread">!</span>':'')+'</div></button>'+
-     (canInvite(p)?'<div class="row" style="margin:-4px 0 10px"><button class="btn small" onclick="act(\'invite\',\''+p.id+'\',\'normal\')">☕ 普通のお店に誘う</button><button class="btn ghost small" onclick="act(\'invite\',\''+p.id+'\',\'fancy\')">🍽 素敵なお店（+1.5万）</button></div>':'')}).join('');
-   h+='<div class="spacer"></div><button class="btn ghost small" onclick="act(\'tab\',\'search\')">🔍 新しい人を探す（いいね残り'+G.likesToday+'回）</button>'+
-      '<div style="height:9px"></div><button class="btn ghost small" onclick="act(\'sleep\')">🌙 今日はここまで（明日へ）</button>';
+     ((p.probe||p.replyEvent||p.decline)?'<div class="row" style="margin:-4px 0 10px"><button class="btn small" onclick="act(\'openChat\',\''+p.id+'\')">💬 未返信のメッセージに返す</button></div>':canInvite(p)?signalsHTML(inviteSignals(p).slice(0,1),'',true)+'<div class="row" style="margin:0 0 10px"><button class="btn small" onclick="act(\'invite\',\''+p.id+'\',\'normal\')">☕ 誘う</button><button class="btn ghost small" onclick="act(\'invite\',\''+p.id+'\',\'fancy\')">🍽 素敵なお店 +1.6万</button></div>':'')+
+     (p.lastTalkDay===G.day&&!canInvite(p)?'<div class="row" style="margin:-4px 0 10px;align-items:center"><div class="note" style="margin:0;text-align:left">今日はもう話した</div><button class="btn small" onclick="act(\'sleep\')">🌙 明日へ</button></div>':'')}).join('');
+   h+='<div class="spacer"></div><button class="btn ghost small" onclick="act(\'tab\',\'search\')">🔍 新しい人を探す（いいね残り'+G.likesToday+'回）</button>'+sleepBarHTML(false);
  }
  if(sc==='chat'){
    const p=byId(G.chatId);
@@ -1438,70 +2503,129 @@ function render(){
      const others=parallelPartners();
      if(others.length>1)h+='<div class="switchrow">'+others.map(x=>'<button class="switchchip'+(x.id===p.id?' on':'')+'" onclick="act(\'openChat\',\''+x.id+'\')"><span class="avatar">'+x.face+'</span>'+esc(x.name)+(x.dates>=3?' 🎄':x.neglect>=3?' ⚠️':canInvite(x)?' ☕':'')+'</button>').join('')+'</div>';
      h+='<div class="chathead"><button class="backbtn" onclick="act(\'tab\',\'messages\')">‹</button>'+
-     '<div class="avatar">'+p.face+(p.online?'<span class="odot"></span>':'')+'</div>'+
-     '<div><div class="nm">'+esc(p.name)+'（'+p.age+'）'+esc(p.job)+'</div><div class="st">デート '+dateProgHTML(p)+(p.dates>=3?' リーチ中':'')+'</div></div></div>'+
+     '<div onclick="act(\'partnerProfile\',\''+p.id+'\')" style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1"><div class="avatar">'+p.face+(p.online?'<span class="odot"></span>':'')+'</div>'+
+     '<div><div class="nm">'+esc(p.name)+'（'+p.age+'）'+esc(p.job)+' <span style="color:var(--pink);font-size:12px">プロフィール ›</span></div><div class="st">デート '+dateProgHTML(p)+(p.dates>=3?' リーチ中':'')+(p.rivalDeadline?'　⚔️期限あと'+Math.max(0,p.rivalDeadline-G.day)+'日':'')+'</div></div></div></div>'+
      affHTML(p)+msgsHTML(p);
-     if(G.pendingDay){
-       h+='<button class="btn" onclick="act(\'doneDay\')">明日へ</button>';
+     if(typingFor&&typingFor.id===p.id){
+       h+='<div class="note">返信を待ってる…</div>';
+     }else if(p.decline){
+       h+='<div class="probebox"><div class="t">🙅 誘いを断られた</div><div class="d">どう返す？</div></div>'+
+       declineChoices(p).map(c=>'<button class="qbtn" onclick="act(\'declineReply\',\''+p.id+'\',\''+c.mode+'\')"><div class="q">'+esc(c.q)+'</div></button>').join('');
+     }else if(G.pendingDay){
+       h+='<button class="btn" onclick="act(\'doneDay\')">🌙 明日へ</button>';
+     }else if(p.replyEvent){
+       const evLabel={rival:'⚔️ ライバル接近。どう返す？（期限まであと'+Math.max(0,(p.rivalDeadline||G.day)-G.day)+'日）',
+         life:{weak:'💬 相手が弱さを見せてきた。どう返す？',friend:'🎄 友達・クリスマスの話。どう返す？',photo:'📸 写真の相談。どう返す？',compare:'👀 他の相手と比べられた。どう返す？'}[p.replyEvent.sub]||'💬 相手からメッセージ。どう返す？',
+         askback:'💬 相手から質問が返ってきた。どう答える？',
+         topic:'💬 相手から話題が来た。どう返す？',
+         neglect:'📩 放置への追いメッセージ。どう返す？'}[p.replyEvent.kind];
+       h+='<div class="probebox"><div class="t">'+evLabel+'</div><div class="d">どう返す？（育成あと'+(G.actionsToday==null?2:G.actionsToday)+'回）</div></div>'+
+       replyChoices(p).map(c=>'<button class="qbtn" onclick="act(\'replyEvent\',\''+p.id+'\',\''+c.mode+'\')"><div class="q">'+esc(c.q)+'</div></button>').join('');
      }else if(p.probe){
-       h+='<div class="probebox"><div class="t">👀 '+esc(p.name)+'さんが、こちらを採点してる</div>'+
+       h+='<div class="probebox"><div class="t">👀 '+esc(p.name)+'さんが、こちらを見てる</div>'+
        '<div class="d">「'+esc(p.probe.text)+'」どう答える？（育成あと'+(G.actionsToday==null?2:G.actionsToday)+'回）</div></div>'+
-       '<button class="qbtn" onclick="act(\'probeAnswer\',\''+p.id+'\',\'honest\')"><div class="q">正直に答える</div><div class="aim">信頼は上がる。条件で見てる相手には響きにくい</div></button>'+
-       '<button class="qbtn" onclick="act(\'probeAnswer\',\''+p.id+'\',\'mori\')"><div class="q">少し盛って答える</div><div class="aim">好感度は上がる。繰り返すと見抜かれる</div></button>'+
-       '<button class="qbtn" onclick="act(\'probeAnswer\',\''+p.id+'\',\'dodge\')"><div class="q">笑ってはぐらかす</div><div class="aim">無難。誠実さで見てる相手には逆効果</div></button>';
+       probeChoices(p).map(c=>'<button class="qbtn" onclick="act(\'probeAnswer\',\''+p.id+'\',\''+c.mode+'\')"><div class="q">'+esc(c.q)+'</div></button>').join('');
      }else if(p.lastTalkDay===G.day&&!canInvite(p)){
-       h+='<div class="note">今日はもう話した。別の相手を育てるか、明日へ。</div><button class="btn" onclick="act(\'tab\',\'messages\')">メッセージ一覧へ</button>';
+       const others2=parallelPartners().filter(x=>x.id!==p.id);
+       h+='<div class="note">今日はもう話した。</div><button class="btn" onclick="act(\'sleep\')">🌙 明日へ</button>';
+       if(others2.length)h+='<div class="qhead" style="margin-top:12px">他の相手を見る</div><div class="switchrow">'+
+         others2.map(x=>'<button class="switchchip" onclick="act(\'openChat\',\''+x.id+'\')"><span class="avatar">'+x.face+'</span>'+esc(x.name)+(x.dates>=3?' 🎄':x.neglect>=3?' ⚠️':canInvite(x)?' ☕':'')+'</button>').join('')+'</div>';
+       h+='<button class="btn ghost small" onclick="act(\'tab\',\'messages\')">メッセージ一覧へ</button>';
      }else{
-       h+='<div class="qhead">今日の育成：'+esc(p.name)+'さんと何をする？</div>';
-       if(p.dates>=3)h+='<button class="btn" onclick="act(\'toReach\')">🎄 告白する相手を選ぶ（手応え：'+feelLabel(p)+'）</button><div style="height:9px"></div>';
+       h+='<div class="qhead">今日の育成：'+esc(p.name)+'さんと何をする？（育成あと'+(G.actionsToday==null?2:G.actionsToday)+'回）</div>';
+       if(p.dates>=3)h+=signalsHTML(confessSignals(p),'告白前に見えてること')+'<button class="btn" onclick="act(\'toReach\')">🎄 告白する相手を選ぶ</button><div style="height:9px"></div>';
        if(canInvite(p))
-         h+='<div class="row"><button class="btn" onclick="act(\'invite\',\''+p.id+'\',\'normal\')">☕ 普通のお店に誘う</button><button class="btn ghost" onclick="act(\'invite\',\''+p.id+'\',\'fancy\')">🍽 素敵なお店（+1.5万）</button></div><div style="height:9px"></div>';
+         h+=signalsHTML(inviteSignals(p),'誘う前に見えてること')+'<div class="row"><button class="btn" onclick="act(\'invite\',\''+p.id+'\',\'normal\')">☕ 誘う</button><button class="btn ghost" onclick="act(\'invite\',\''+p.id+'\',\'fancy\')">🍽 素敵なお店 +1.6万</button></div><div style="height:9px"></div>';
        else if(p.dates<3)
-         h+='<div class="note" style="margin:0 0 9px">デート'+(p.dates+1)+'回目には好感度'+DATE_THRESH[p.dates]+'（今'+p.affection+'）と信頼'+Math.max(0,trustNeed(p)-14)+'（今'+p.trust+'）'+(p.talkSinceDate<1?'と会話あと1回':'')+'が必要'+(p.caution>=3?'。まともで慎重な相手ほど、信頼が要る':'')+'</div>';
+         h+='<div class="note" style="margin:0 0 9px">デート'+(p.dates+1)+'回目：好感度'+DATE_THRESH[p.dates]+'（今'+p.affection+'）・信頼'+Math.max(0,trustNeed(p)-14)+'（今'+p.trust+'）</div>';
        if(p.lieSuspect>=2&&!p.ownMoriKnown)
          h+='<button class="btn ghost small" onclick="act(\'pointOut\',\''+p.id+'\')">🎯 話の矛盾をやんわり指摘する（外すと警戒される）</button><div style="height:9px"></div>';
        if(moriTotal()>0&&!p.confessed&&!p.bareKnown&&p.dates>=1)
          h+='<button class="btn ghost small" onclick="act(\'confessOwnLie\',\''+p.id+'\')">🤫 自分の盛りを白状する</button><div style="height:9px"></div>';
-       h+=(p.lastTalkDay===G.day?'<button class="btn ghost" onclick="act(\'tab\',\'messages\')">別の相手を育てる／明日へ</button><div style="height:9px"></div>':p.options.map(id=>{const t=THEMES.find(x=>x.id===id);return '<button class="qbtn" onclick="act(\'talkAsk\',\''+p.id+'\',\''+id+'\')"><div class="q">'+esc(themeQ(p,t))+'</div><div class="aim">'+t.aim+'（育成あと'+(G.actionsToday==null?2:G.actionsToday)+'回）</div></button>'}).join(''))+
-       '<button class="btn ghost small" onclick="act(\'cutParallel\',\''+p.id+'\')">✂️ この人は切る</button>';
+       h+=(p.lastTalkDay===G.day?'<button class="btn" onclick="act(\'sleep\')">🌙 明日へ</button><div style="height:9px"></div><button class="btn ghost" onclick="act(\'tab\',\'messages\')">別の相手を育てる</button><div style="height:9px"></div>':p.options.map(id=>{const t=THEMES.find(x=>x.id===id);return '<button class="qbtn" onclick="act(\'talkAsk\',\''+p.id+'\',\''+id+'\')"><div class="q">'+esc(themeQ(p,t))+'</div></button>'}).join(''))+
+       cutConfirmHTML('cutParallel',p.id,p.name);
      }
+   }
+ }
+ if(sc==='dateScene'){
+   const ds=G.dateScene,p=byId(ds.partnerId);
+   const place=ds.venue==='fancy'?'少し背伸びした、素敵なお店':(p.prefs[6].v.includes('カフェ')?'落ち着くカフェ':'普通のお店');
+   h+='<div class="sceneplace">📍 '+place+'　デート'+ds.n+'回目</div>'+
+   '<div class="chathead"><div class="avatar">'+p.face+'</div><div><div class="nm">'+esc(p.name)+'（'+p.age+'・'+esc(p.job)+'）</div>'+
+   '<div class="st">'+esc(p.hobby)+'の話で盛り上がってる</div></div></div>'+affHTML(p)+
+   '<div class="bub them new" style="margin-bottom:12px">'+esc(ds.line||'「今日も楽しみにしてました」')+'</div>'+
+   '<div class="qhead">デート中、どうする？</div>'+
+   dateChoices(p).map(c=>'<button class="qbtn" onclick="act(\'dateChoice\',\''+c.id+'\')"><div class="q">'+c.q+'</div></button>').join('');
+ }
+ if(sc==='partnerProfile'){
+   const p=byId(G.profileId);
+   if(p){
+     h+='<button class="backbtn" onclick="act(\'profileBack\')">‹ 戻る</button>'+
+     profileCardHTML(p,true)+
+     '<div class="note">お会計設定：'+esc(p.prefs[0].v)+'／結婚観：'+esc(p.prefs[3].v)+'</div>'+
+     '<button class="btn" onclick="act(\'profileBack\')">戻る</button>';
+   }
+ }
+ if(sc==='confessScene'){
+   const p=byId(G.confessId);
+   if(p){
+     const place=G.confessPlace||'イルミネーションの下';
+     const memory=(p.mem&&p.mem.lastDate&&p.mem.lastDate.surprise)?'「この前のデートの'+p.mem.lastDate.surprise+'、覚えてます」'
+       :p.confessed?'「盛ってたこと、言ってくれたの覚えてます」'
+       :p.bareKnown?'「プロフィールのこと、少し気になってました」'
+       :p.ownMoriKnown?'「お互い様、でしたね」'
+       :'「'+p.hobby+'の話、最初に聞いてくれたの覚えてます」';
+     h+='<div class="sceneplace">🎄 '+place+'</div>'+
+     '<div class="chathead"><div class="avatar">'+p.face+'</div><div><div class="nm">'+esc(p.name)+'（'+p.age+'・'+esc(p.job)+'）</div>'+
+     '<div class="st">デート3回完了</div></div></div>'+affHTML(p)+
+     '<div class="bub them new" style="margin-bottom:10px">'+esc(memory)+'「今日は、どうしたんですか？」</div>'+
+     signalsHTML(confessSignals(p),'告白前に見えてること')+
+     '<div class="note" style="margin:0 0 10px">最後の言葉を選ぼう。言葉で、少しだけ空気が変わる。</div>'+
+     '<button class="qbtn" onclick="act(\'confess\',\''+p.id+'\',\'honest\')"><div class="q">「'+(moriTotal()>0&&!p.confessed&&!p.bareKnown?'実は、盛ってたところもあって…。それでも、付き合ってください':'飾らずに言います。付き合ってください')+'」</div><div class="aim">'+(p.bareKnown&&!p.ownMoriKnown?'バレたままより、謝ってから':moriTotal()>0&&!p.confessed?'盛りを打ち明けてから告白する':'飾らない言葉')+'</div></button>'+
+     '<button class="qbtn" onclick="act(\'confess\',\''+p.id+'\',\'push\')"><div class="q">「絶対に幸せにします。付き合ってください！」</div><div class="aim">勢いで押す。相手が慎重だと引かれるかも</div></button>'+
+     '<button class="qbtn" onclick="act(\'confess\',\''+p.id+'\',\'christmas\')"><div class="q">「クリスマスを、一緒に過ごしたいです」</div><div class="aim">結婚観設定は「'+esc(p.prefs[3].v)+'」</div></button>'+
+     '<button class="btn ghost small" onclick="act(\'toReach\')">やめておく（戻る）</button>';
    }
  }
  if(sc==='dateResult'){
    const d=G.dateInfo,p=byId(d.partnerId);
+   const factKey=d.partnerId+':'+d.n+':'+G.day;const freshFacts=seenFactKey!==factKey;seenFactKey=factKey;
    h+='<h1>'+esc(p.name)+'さんとデート'+d.n+'回目</h1><div class="sub">デート代 '+d.cost.toFixed(1)+'万円（👛'+Math.max(0,G.wallet).toFixed(1)+'万円）</div>'+
-   d.facts.map(f=>'<div class="fact"><div class="ic">'+f.ic+'</div><div><div class="t">'+esc(f.t)+'</div><div class="d">'+esc(f.d)+'</div></div></div>').join('');
+   d.facts.map((f,i)=>'<div class="fact'+(freshFacts?' reveal':'')+'"'+(freshFacts?' style="animation-delay:'+(i*0.09)+'s"':'')+'><div class="ic">'+f.ic+'</div><div><div class="t">'+esc(f.t)+'</div><div class="d">'+esc(f.d)+'</div></div></div>').join('');
    if(d.n===3&&!d.removed){
      h+='<div class="banner">🎄 リーチ！告白に失敗しても、他のリーチ相手には再告白できる（空気は冷める）。</div>'+
-     '<button class="btn" onclick="act(\'dateDoneReach\')">告白する相手を選ぶ</button><div style="height:9px"></div>';
+     '<button class="btn" onclick="act(\'dateDoneReach\')">🌙 明日へ進んで、告白する相手を選ぶ</button><div style="height:9px"></div>';
      if(moriTotal()>0&&!p.bareKnown&&!p.confessed)
        h+='<button class="btn ghost" onclick="act(\'confessOwnLie\',\''+p.id+'\')">盛りを白状してから告白へ</button><div style="height:9px"></div>';
-     h+='<button class="btn ghost" onclick="act(\'doneDay\')">温存する（他も見る）</button>';
+     h+='<button class="btn ghost" onclick="act(\'doneDay\')">🌙 明日へ（温存して他も見る）</button>';
    }else{
-     h+='<button class="btn" onclick="act(\'doneDay\')">メッセージ一覧へ（明日へ）</button>';
+     if((G.actionsToday||0)>0&&G.day<14)h+='<button class="btn" onclick="act(\'tab\',\'messages\')">💬 メッセージへ戻る（育成あと'+G.actionsToday+'回）</button><div style="height:9px"></div>';
+     h+='<div class="stickycta"><button class="btn'+((G.actionsToday||0)>0&&G.day<14?' ghost':'')+'" onclick="act(\'doneDay\')">'+(G.day>=14?'🎄 クリスマスの結果へ':'🌙 明日へ進む')+'</button></div>';
    }
  }
  if(sc==='reach'){
    const list=reachPartners();
    h+='<h1>🎄 リーチ！誰に告白する？</h1><div class="sub">失敗しても他のリーチ相手に再告白できる。ただし空気は冷める。'+(daysLeft()>0?'クリスマスまであと'+daysLeft()+'日、温存もできる。':'今日がクリスマス当日。決めなければ自然消滅。')+'</div>';
    h+=list.map(p=>'<div class="card" style="margin-bottom:11px"><div class="chathead"><div class="avatar">'+p.face+'</div>'+
-     '<div><div class="nm">'+esc(p.name)+'（'+p.age+'・'+esc(p.job)+'）</div><div class="st">デート3回完了・好感度'+p.affection+'</div></div></div>'+
+     '<div><div class="nm">'+esc(p.name)+'（'+p.age+'・'+esc(p.job)+'）</div><div class="st">デート3回完了・♥いいね'+p.likes+'件</div></div></div>'+
      (p.chips.length?'<div class="chips" style="margin-bottom:9px">'+p.chips.map(c=>'<span class="chip '+c.c+'">'+esc(c.t)+'</span>').join('')+'</div>':'')+
      (()=>{const last=[...p.msgs].reverse().find(m=>m.who==='them');return last?'<div class="bub them" style="margin-bottom:10px">'+esc(last.text)+'</div>':''})()+
-     '<div class="note" style="margin:0 0 10px">告白の手応え：<b>'+feelLabel(p)+'</b>'+(p.bareKnown?'（盛りはバレてる）':p.confessed?'（盛りは白状済み）':'')+'</div>'+
-     '<button class="btn" onclick="act(\'confess\',\''+p.id+'\')">💘 '+esc(p.name)+'さんに告白する</button>'+
+     signalsHTML(confessSignals(p),'告白前に見えてること')+
+     '<button class="btn" onclick="act(\'confessScene\',\''+p.id+'\')">💘 '+esc(p.name)+'さんに告白する</button>'+
      (moriTotal()>0&&!p.confessed&&!p.bareKnown?'<div style="height:8px"></div><button class="btn ghost small" onclick="act(\'confessOwnLie\',\''+p.id+'\')">🤫 先に自分の盛りを白状する</button>':'')+
      '</div>').join('');
    if(daysLeft()>0)h+='<button class="btn ghost" onclick="act(\'tab\',\'messages\')">温存する（メッセージへ戻る）</button>';
  }
  if(sc==='likes'){
    h+='<h1>いいね</h1><div class="banner">👣 足あと'+G.footprints+'人　♥ いいね'+G.likesReceived+'件届いてます</div>'+
-   '<div class="sub">これまで出会った人たち。正体はリザルトで開示される。</div>';
+   '<div class="row" style="margin-bottom:11px"><button class="btn small" onclick="act(\'tab\',\'search\')">🔍 さがすへ</button><button class="btn ghost small" onclick="act(\'tab\',\'messages\')">💬 メッセージへ</button></div>'+
+   '<div class="sub">これまで出会った人たち。タップでプロフィールが見られる。正体はリザルトで開示される。</div>';
    const met=G.partners.filter(p=>p.outcome!=='candidate');
    if(!met.length)h+='<div class="card center">まだ誰とも出会ってない。</div>';
-   h+=met.slice().reverse().map(p=>'<div class="revealrow"><div class="avatar">'+p.face+'</div>'+
+   h+=met.slice().reverse().map(p=>'<button class="msgrow" onclick="act(\'partnerProfile\',\''+p.id+'\')"><div class="avatar">'+p.face+'</div>'+
      '<div class="mid"><div class="nm">'+esc(p.name)+'（'+p.age+'・'+esc(p.job)+'）'+verifiedHTML(p)+'</div>'+
-     '<div class="d">'+outcomeLabel(p)+'</div></div></div>').join('');
+     '<div class="last">'+outcomeLabel(p)+'　プロフィールを見る ›</div></div></button>').join('');
+   h+=sleepBarHTML(false);
  }
  if(sc==='mypage'){
    const s=G.setup,coll=collection();
@@ -1518,12 +2642,12 @@ function render(){
  if(sc==='end'){
    const e=G.ending,win=e.kind==='win';
    const wp=e.partnerId?byId(e.partnerId):null;
-   h+='<div class="bigemoji">'+(win?'🎄💘':e.kind==='broke'?'👛💸':e.kind==='vanished'?'🥶':e.kind==='danger'?'💣':e.kind==='confessFail'?'💔':'🎄🧦')+'</div>'+
+   h+=(win?'<div class="confetti">'+['💘','🎄','✨','💖','⭐','💘','🎄','✨'].map((e,i)=>'<i style="left:'+(6+i*12)+'%;animation-delay:'+(i*0.22)+'s;font-size:'+(18+(i%3)*7)+'px">'+e+'</i>').join('')+'</div>':'')+'<div class="bigemoji">'+(win?'🎄💘':e.kind==='broke'?'👛💸':e.kind==='vanished'?'🥶':e.kind==='danger'?'💣':e.kind==='confessFail'?'💔':'🎄🧦')+'</div>'+
    '<h1 class="center">'+(win?esc(wp.name)+'さんと結ばれた！':e.kind==='broke'?'財布が尽きた…':e.kind==='confessFail'?'告白は実らなかった…':e.kind==='vanished'?'全員に冷められた…':e.kind==='danger'?'地雷ばかり踏んだ…':'クリスマスぼっち…')+'</h1>'+
    '<div class="sub center">'+(win?'優良度 '+'★'.repeat(wp.quality)+'（'+esc(wp.job)+'）。'+(wp.type==='hidden'?'掘り出し物を探し当てた。':'クリスマスは二人で過ごせる。')+
      '<br>「'+(wp.confessed&&wp.ownMoriKnown?'お互い様、でしたね。でも、もう盛らなくて大丈夫ですよ。':wp.bareKnown?'盛ってたのは、とっくに気づいてましたよ。':wp.type==='hidden'?'私みたいなのを見つけてくれて、ありがとうございます。':wp.caution>=3?'慎重な私を、待ってくれてありがとうございました。':'クリスマス、楽しみにしてますね。')+'」':
-     e.kind==='broke'?'デート代と被害で財布が空になった。':e.kind==='vanished'?'同時進行の全員が、静かに去っていった。':e.kind==='danger'?'見抜けなかった地雷が、時間を全部持っていった。':e.kind==='confessFail'?(G.confessFails>1?'保険のリーチでも実らなかった。':'告白は実らなかった。'):'14日で決めきれなかった。')+'</div>'+
-   '<div class="score">'+e.score+'<span style="font-size:16px"> 点</span></div>'+
+     e.kind==='confessFail'&&e.failReason?esc(e.failReason):e.kind==='broke'?'デート代と被害で財布が空になった。':e.kind==='vanished'?'同時進行の全員が、静かに去っていった。':e.kind==='danger'?'見抜けなかった地雷が、時間を全部持っていった。':e.kind==='confessFail'?(G.confessFails>1?'保険のリーチでも実らなかった。':'告白は実らなかった。'):'14日で決めきれなかった。')+'</div>'+
+   '<div class="score pop">'+e.score+'<span style="font-size:16px"> 点</span></div>'+
    '<div class="note">見抜き的中率 '+e.accuracy.rate+'%（的中'+e.accuracy.hit+'・外れ'+e.accuracy.miss+'）／ マッチ'+G.stats.matched+'人・デート'+G.stats.dated+'回・危険を見抜いて切った'+G.stats.dangerCut+'人</div>';
    if(e.titles.length)h+='<div class="titles">'+e.titles.map(id=>{const t=TITLES.find(x=>x[0]===id);return t?'<span class="titlechip got">🏆 '+esc(t[1])+'</span>':''}).join('')+'</div>';
    const cutGem=G.partners.find(x=>x.type==='hidden'&&['cut','skipped'].includes(x.outcome));
@@ -1540,18 +2664,32 @@ function render(){
    const order={win:0,confessFail:1,parallel:2,dangerHit:3,vanished:4,cut:5,nomatch:6,skipped:7};
    const met=G.partners.filter(p=>p.outcome!=='candidate'&&p.outcome!=='matched')
      .sort((a,b)=>(order[a.outcome]??9)-(order[b.outcome]??9));
-   h+=met.map(p=>'<div class="revealrow"><div class="avatar">'+p.face+'</div>'+
+   const freshEnd=seenFactKey!=='end:'+e.score+':'+met.length;if(freshEnd)seenFactKey='end:'+e.score+':'+met.length;
+   h+=met.map((p,i)=>'<div class="revealrow'+(freshEnd?' reveal':'')+'"'+(freshEnd?' style="animation-delay:'+(i*0.07)+'s"':'')+'><div class="avatar">'+p.face+'</div>'+
      '<div class="mid"><div class="nm">'+esc(p.name)+'（'+p.age+'・'+esc(p.job)+'）</div>'+
      '<div class="d">'+typeLabel(p)+'／'+outcomeLabel(p)+(p.lieKind?'／盛り：'+({photo:'写真',income:'年収',age:'年齢',hobby:'趣味',intent:'結婚願望',job:'仕事'}[p.lieKind])+' Lv'+p.lieLevel:'／盛りなし')+(p.landmine?'／地雷：'+LANDMINES[p.landmine].label:'')+'</div></div>'+
      '<div class="q">'+'★'.repeat(p.quality)+'<span style="color:#ecd9e1">'+'★'.repeat(5-p.quality)+'</span></div></div>').join('');
    const coll=collection();
-   h+='<div class="note">称号コレクション '+coll.length+' / '+TITLES.length+'</div><div class="spacer"></div>'+
-   '<button class="btn" onclick="act(\'new\')">もう一度、人生ルーレットから</button>';
+   h+='<div class="note">称号コレクション '+coll.length+' / '+TITLES.length+'</div>'+
+   '<div class="stickycta"><button class="btn" onclick="act(\'new\')">もう一度、人生ルーレットから</button></div>';
  }
  h+=tabbarHTML();
- app.className=TAB_SCREENS.includes(sc)?'':'notab';
+ app.className=(TAB_SCREENS.includes(sc)?'':'notab')+(sc!==prevScreen?' screenin':'');
  app.innerHTML=h;
+ const chatKey=sc+':'+(G.chatId||'')+':'+(candidate()?candidate().id:'');
+ if((sc!==prevScreen||chatKey!==prevChatKey)&&typeof window!=='undefined'&&window.scrollTo)window.scrollTo(0,0);
+ prevScreen=sc;prevChatKey=chatKey;
  const msgs=document.getElementById('msgs');if(msgs)msgs.scrollTop=msgs.scrollHeight;
+}
+function moriInput(el){
+ const k=el.dataset.mori;G.mori[k]=Number(el.value);
+ const v=document.getElementById('moriVal-'+k);if(v)v.textContent=el.value;
+ if(k==='income'){const sub=document.getElementById('moriSub-income');if(sub)sub.textContent='表示年収 '+fmtIncome(shownIncome())+'／高望みに効く'}
+ const mv=document.getElementById('matchVal'),mb=document.getElementById('matchBar');
+ const bv=document.getElementById('bareVal'),bb=document.getElementById('bareBar');
+ if(mv)mv.textContent=matchRate()+'%';if(mb)mb.style.width=matchRate()+'%';
+ if(bv)bv.textContent=bareCumulative()+'%';if(bb)bb.style.width=bareCumulative()+'%';
+ save();
 }
 function typeLabel(p){
  return p.type==='showy'?'見るからに優良物件':p.type==='hidden'?'掘り出し物（マチアプ下手な優良物件）':
@@ -1559,19 +2697,29 @@ function typeLabel(p){
 }
 function outcomeLabel(p){
  return{skipped:'スキップした',nomatch:'マッチしなかった',cut:'切った',parallel:'同時進行のまま終わった',
-  vanished:'自然消滅した',dangerHit:'デートで正体発覚',win:'結ばれた💘',confessFail:'告白して振られた',
+  vanished:'自然消滅した',taken:'ライバルに取られた',dangerHit:'デートで正体発覚',win:'結ばれた💘',confessFail:'告白して振られた',
   matched:'見抜き中',candidate:'候補'}[p.outcome]||p.outcome;
 }
 let lastActKey='',lastActAt=0;
 function act(kind,a,b){
+ if(typingFor){
+   if(['tab','openChat','profileBack','partnerProfile'].includes(kind)){clearTimeout(typingTimer);typingFor=null}
+   else return; /* 入力中表示の間は二重タップを受けない（画面移動は可） */
+ }
  const now=Date.now(),key=kind+'|'+a+'|'+b;
  if(key===lastActKey&&now-lastActAt<280)return;
  lastActKey=key;lastActAt=now;
  if(kind!=='mori')G.toast='';
+ G.dayBanner='';
+ if(kind!=='askCut'&&kind!=='cancelConfirm')confirmKey='';
  if(G&&G.pendingDay&&['tab','sleep'].includes(kind)){endDay(G.pendingInvolved);save();render();return}
- if(kind==='new'){const keep={gender:G?G.gender:'m',name:G?G.name:'津田圭介'};G=defaultState();G.gender=keep.gender;G.name=keep.name;G.screen='setup';try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+ /* タイピング表示用に、相手のメッセージ数を控える */
+ const talkTarget=(kind==='talkAsk'||kind==='probeAnswer'||kind==='replyEvent'||kind==='declineReply'||kind==='pointOut'||kind==='confessOwnLie')?byId(a)
+   :(kind==='greet'||kind==='screenAsk')?candidate():null;
+ const beforeMsgs=talkTarget?talkTarget.msgs.length:0;
+ if(kind==='new'){const keep={gender:G?G.gender:'m',name:G?G.name:'津田圭介'};G=defaultState();G.gender=keep.gender;G.name=keep.name;G.screen='setup';seenMsgCount={};seenCandidateId=null;try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
  if(kind==='resume'){const s=loadSave();if(s){G=s;G.skipsToday=G.skipsToday==null?6:G.skipsToday;G.actionsToday=G.actionsToday==null?2:G.actionsToday;G.confessFails=G.confessFails||0;
-   (G.partners||[]).forEach(p=>{p.trust=p.trust==null?30:p.trust;p.caution=p.caution==null?1:p.caution;p.criteria=p.criteria||['sincere','talk'];p.claims=p.claims||[];p.lieSuspect=p.lieSuspect||0;p.probe=p.probe||null;p.probeStage=p.probeStage==null?-1:p.probeStage;p.youSuspect=p.youSuspect||0;p.seenTexts=p.seenTexts||[]})}}
+   (G.partners||[]).forEach(p=>{p.trust=p.trust==null?30:p.trust;p.caution=p.caution==null?1:p.caution;p.criteria=p.criteria||['sincere','talk'];p.claims=p.claims||[];p.lieSuspect=p.lieSuspect||0;p.probe=p.probe||null;p.replyEvent=p.replyEvent||null;p.rivalDeadline=p.rivalDeadline||0;p.obsNoise=p.obsNoise||0;p.probeStage=p.probeStage==null?-1:p.probeStage;p.youSuspect=p.youSuspect||0;p.seenTexts=p.seenTexts||[];p.decline=p.decline||null;p.thawSeen=p.thawSeen||0;p.talkCount=p.talkCount||0})}}
  if(kind==='gender'){G.gender=a;const inp=document.getElementById('nameInput');const cur=inp?inp.value.trim():'';
    if(!cur||cur==='津田圭介'||cur==='佐藤美咲')G.name=a==='m'?'津田圭介':'佐藤美咲';else G.name=cur}
  if(kind==='toRoulette'){const inp=document.getElementById('nameInput');if(inp&&inp.value.trim())G.name=inp.value.trim();
@@ -1580,69 +2728,114 @@ function act(kind,a,b){
  if(kind==='reroll'&&G.rerolls>0){G.rerolls--;rollSetup(G.locks)}
  if(kind==='toMori')G.screen='mori';
  if(kind==='mori'){G.mori[a]=Number(b)}
+ if(kind==='moriPreset'){const v=a==='honest'?0:a==='max'?5:2;G.mori={income:v,photo:v,style:v,text:v}}
  if(kind==='start')startRun();
  if(kind==='tab'){G.screen=a;if(a==='search'&&(!candidate()||candidate().outcome!=='candidate'))newCandidate()}
- if(kind==='filter'){G.filter=a;G.toast='次の候補から「'+({recommend:'おすすめ',new:'新着',online:'オンライン',footprints:'足あと'}[a])+'」で表示する'}
+ if(kind==='filter'){const label={recommend:'おすすめ',new:'新着',online:'オンライン',footprints:'足あと'}[a];
+   if(a!==G.filter){G.filter=a;
+     if(candidate()&&candidate().outcome==='candidate'&&G.screen==='search'){
+       if(G.skipsToday>0){G.skipsToday--;candidate().outcome='skipped';newCandidate();G.toast='「'+label+'」で探し直した（スキップ残り'+G.skipsToday+'）'}
+       else G.toast='今日のスキップは使い切った。次の候補から「'+label+'」になる';
+     }else G.toast='次の候補から「'+label+'」で表示する';
+   }}
  if(kind==='profile')G.screen='profile';
+ if(kind==='partnerProfile'){G.profileId=a;G.profileReturn=G.screen;G.screen='partnerProfile'}
+ if(kind==='profileBack'){G.screen=G.profileReturn||'messages'}
  if(kind==='swipe')swipe(a===1);
  if(kind==='toGreet')G.screen='greet';
  if(kind==='greet')greet(a);
  if(kind==='screenAsk')screenAsk(a);
  if(kind==='enter')enterPartner(a||null);
+ if(kind==='askCut')confirmKey=a+':'+b;
+ if(kind==='cancelConfirm')confirmKey='';
  if(kind==='cutCandidate')cutCandidate();
  if(kind==='openChat'){G.chatId=a;G.screen='chat';const p=byId(a);if(p){if(!p.options.length)makeOptions(p);maybeProbe(p,0.3)}}
  if(kind==='talkAsk')talkAsk(a,b);
  if(kind==='probeAnswer')probeAnswer(a,b);
+ if(kind==='replyEvent')replyEventAnswer(a,b);
  if(kind==='invite')invite(a,b);
+ if(kind==='declineReply')declineReply(a,b);
+ if(kind==='dateChoice')dateChoice(a);
  if(kind==='pointOut')pointOutLie(a);
  if(kind==='cutParallel')cutParallel(a);
  if(kind==='doneDay')endDay(G.pendingInvolved);
  if(kind==='dateDoneReach'){endDay(G.pendingInvolved);if(G.screen!=='end')G.screen='reach'}
  if(kind==='toReach')G.screen='reach';
- if(kind==='confess')confess(a);
+ if(kind==='confessScene'){G.confessId=a;G.screen='confessScene';G.confessPlace=pick(['イルミネーションの下','クリスマスマーケットの帰り道','夜景の見える場所','いつものカフェの前']);
+   if(typeof navigator!=='undefined'&&navigator.vibrate)navigator.vibrate(30)}
+ if(kind==='confess'){if(typeof navigator!=='undefined'&&navigator.vibrate)navigator.vibrate([50,40,90]);confess(a,b)}
  if(kind==='confessOwnLie')confessOwnLie(a);
- if(kind==='sleep'){G.toast='今日はここまで。明日へ。';endDay(null)}
- save();render();
+ if(kind==='sleep'){endDay(G.pendingInvolved||null)}
+ save();
+ /* 相手の返信は「…」を一瞬見せてから出す（シミュレーションでは act を通らない） */
+ if(talkTarget&&['chat','screenChat'].includes(G.screen)){
+   const added=talkTarget.msgs.slice(beforeMsgs);
+   const themCount=added.filter(m=>m.who==='them').length;
+   if(themCount>0&&added.length>themCount){
+     typingFor={id:talkTarget.id,hide:themCount};
+     render();
+     const replyLen=added.filter(m=>m.who==='them').reduce((n,m)=>n+m.text.length,0);
+     const wait=clamp(420+replyLen*14,520,1250); /* 長文ほど少し待つ。短文はサクサク */
+     typingTimer=setTimeout(()=>{typingFor=null;render()},wait);
+     return;
+   }
+ }
+ render();
 }
-
 /* ================= シミュレーション ================= */
 function readingQuestion(p){
+ /* 観察できる情報だけ使う: プロフィールの信号と地雷ヒント。favTheme/type は見ない */
  const sig=profileSignals(p);const want=[];
  const lh=landmineHint(p);
- const safe=p.options.filter(o=>{const t=THEMES.find(x=>x.id===o);return !(t&&t.risky&&t.risky===lh)&&!(o==='money'&&lh==='money')});
- if(safe.includes(p.favTheme))return p.favTheme;
+ const safe=p.options.filter(o=>{const t=THEMES.find(x=>x.id===o);return !(t&&t.risky&&t.risky===lh)&&!(o==='money'&&lh==='money')&&!(o==='profPref'&&lh==='money'&&p.profQ&&p.profQ.profPref.kind==='お会計')});
+ const calm=safe.filter(o=>{const t=THEMES.find(x=>x.id===o);return t&&!t.risky});
  if(sig.includes('billAll')||sig.includes('meshiTell'))want.push('money');
  if(sig.includes('photoTell')||sig.includes('onePhoto'))want.push('photo');
  if(sig.includes('marriedTell')||sig.includes('yariTell'))want.push('marriage');
  if(sig.includes('multiTell'))want.push('work');
- want.push('holiday','values','marriage','contact','habit');
- return safe.find(o=>want.includes(o))||safe[0]||p.options[0];
+ want.push('holiday','values','profIntro','profTag','profPref','marriage','contact','habit','work');
+ return calm.find(o=>want.includes(o))||calm[0]||safe[0]||p.options[0];
+}
+function readingConfessMode(p){
+ if(p.bareKnown||moriTotal()>=6)return'honest';
+ if(/2年以内|1年以内/.test(p.prefs[3].v))return'christmas';
+ return'honest';
+}
+function observableReachScore(p){
+ const dg=demandGap(p);
+ return p.affection+p.trust-(p.bareKnown?18:0)+(p.confessed?6:0)
+  +(/2年以内|1年以内/.test(p.prefs[3].v)?6:p.prefs[3].v==='まだ考えてない'?-7:0)
+  -(p.likes>=180?4:0)-((dg&&dg.gap)?6:0);
 }
 function simulate(policy,n,seed,moriLevel){
  const maxPar=policy==='single'?1:3;
- const likeThresh=policy==='skipfarm'?4:0;
+ const likeThresh=policy==='skipfarm'?5:1;
  const isReading=policy!=='random';
  SIM=true;rng=mulberry(seed||12345);
  const endings={win:0,bocchi:0,broke:0,confessFail:0};
- let qSum=0,taps=0,reachRuns=0,doubleReachRuns=0,reachCount=0;
+ let qSum=0,taps=0,reachRuns=0,doubleReachRuns=0,reachCount=0,guardHits=0,refSum=0;const declineModes={grace:0,alt:0,push:0};
  for(let run=0;run<n;run++){
    G=defaultState();G.gender=run%2?'f':'m';G.name=G.gender==='m'?'津田圭介':'佐藤美咲';
    rollSetup([]);const ml=moriLevel==null?2:moriLevel;G.mori={income:ml,photo:ml,style:ml,text:ml};
    startRun();
    let guard=0,runTaps=0;
-   while(G.screen!=='end'&&guard++<600){
+   while(G.screen!=='end'&&guard++<400){
      const sc=G.screen;
      if(sc==='search'||sc==='profile'){
        const p=candidate();runTaps++;
-       /* 育成を優先すべき状況では探索しない */
-       const needGrow=parallelPartners().some(x=>canInvite(x)||x.neglect>=3);
-       if(isReading&&G.skipsToday<=0&&observableScore(p)<likeThresh&&G.parallel.length===0){endDay(null);continue}
-       if(isReading&&(G.parallel.length>=maxPar||G.likesToday<=0||G.day>=12||(G.skipsToday<=0&&observableScore(candidate())<likeThresh))){
-         G.screen='messages';continue;
+       if(isReading){
+         const score=observableScore(p);
+         const wantMore=G.parallel.length<maxPar&&G.likesToday>0&&G.day<13;
+         if(!wantMore||(G.skipsToday<=0&&score<likeThresh&&G.parallel.length>0)){G.screen='messages';continue}
+         if(score<likeThresh&&G.skipsToday>0){swipe(false);continue}
+         if(score<likeThresh&&G.parallel.length===0&&G.skipsToday<=0){
+           /* スキップ切れで誰もいない日は、仕方なく一番マシな相手にいいねする（無限ループ回避） */
+           swipe(true);continue;
+         }
+         swipe(true);continue;
        }
-       if(policy==='random'&&(G.parallel.length>=3||G.likesToday<=0)){G.screen='messages';continue}
-       const like=isReading?observableScore(p)>=likeThresh:R()<0.75;
-       swipe(like);
+       if(G.parallel.length>=3||G.likesToday<=0){G.screen='messages';continue}
+       swipe(R()<0.75);
      }
      else if(sc==='matching'){runTaps++;G.screen='greet'}
      else if(sc==='greet'){runTaps++;greet(isReading?'profile':pick(['profile','safe','pushy']))}
@@ -1671,61 +2864,84 @@ function simulate(policy,n,seed,moriLevel){
        const list=parallelPartners();runTaps++;
        if(G.pendingDay){endDay(G.pendingInvolved);continue}
        const reach=reachPartners();
-       if(reach.length&&(daysLeft()<=3||reach.length>=2||(policy==='random'&&R()<0.4))){
+       const secondClose=list.some(p=>p.dates===2);
+       if(reach.length&&((daysLeft()<=(secondClose?2:3))||reach.length>=2||(policy==='random'&&R()<0.4))){
          G.screen='reach';continue;
        }
        if(!list.length){
-         if(G.likesToday>0){G.screen='search';if(!candidate()||candidate().outcome!=='candidate')newCandidate()}
+         if(G.likesToday>0&&G.day<13){G.screen='search';if(!candidate()||candidate().outcome!=='candidate')newCandidate()}
          else endDay(null);
          continue;
        }
-       if(isReading&&G.parallel.length<Math.min(maxPar,2)&&G.likesToday>0&&G.day<=8&&!list.some(p=>canInvite(p))&&!list.some(p=>p.neglect>=2)){
+       /* 探索に戻るのはスキップが残っている時だけ（search<->messages ループ防止） */
+       if(isReading&&G.parallel.length<Math.min(maxPar,3)&&G.likesToday>0&&G.skipsToday>0&&G.day<=(G.parallel.length<2?8:6)&&!list.some(p=>p.neglect>=3||p.replyEvent||p.probe)){
          G.screen='search';if(!candidate()||candidate().outcome!=='candidate')newCandidate();continue;
        }
-       let target; const talkable=list.filter(p=>canInvite(p)||p.lastTalkDay!==G.day); if(!talkable.length){endDay(null);continue}
+       let target; const talkable=list.filter(p=>canInvite(p)||p.lastTalkDay!==G.day||p.replyEvent||p.probe); if(!talkable.length){endDay(G.pendingInvolved);continue}
        if(isReading){
-         const focus=talkable.filter(p=>!p.knownDanger).sort((a,b)=>(b.dates*40+b.affection+b.trust)-(a.dates*40+a.affection+a.trust)).slice(0,maxPar);
-         const pool=focus.length?focus:list;
-         target=pool.slice().sort((a,b)=>{
-           const sa=(canInvite(a)?100:0)-a.dates*30-a.affection+a.neglect*15;
-           const sb=(canInvite(b)?100:0)-b.dates*30-b.affection+b.neglect*15;
+         target=talkable.slice().sort((a,b)=>{
+           const sa=(canInvite(a)?100:0)+(a.replyEvent&&a.replyEvent.kind==='rival'?60:0)+(a.probe||a.replyEvent?25:0)+a.dates*25-a.affection*0.3+a.neglect*15;
+           const sb=(canInvite(b)?100:0)+(b.replyEvent&&b.replyEvent.kind==='rival'?60:0)+(b.probe||b.replyEvent?25:0)+b.dates*25-b.affection*0.3+b.neglect*15;
            return sb-sa})[0];
        }else target=pick(talkable);
        G.chatId=target.id;G.screen='chat';if(!target.options.length)makeOptions(target);
      }
      else if(sc==='chat'){
        const p=byId(G.chatId);runTaps++;
+       if(!p){G.screen='messages';continue}
+       if(p.decline){
+         const mode=policy==='pushy'?'push':policy==='altAlways'?'alt':policy==='graceAlways'?'grace'
+           :isReading?((p.decline.reason==='busy'||p.decline.reason==='venue')?'alt':'grace')
+           :pick(['grace','alt','push']);
+         declineReply(p.id,mode);continue}
        if(G.pendingDay){endDay(G.pendingInvolved);continue}
-       if(isReading&&G.parallel.length<Math.min(maxPar,2)&&G.likesToday>0&&G.day<=8&&G.actionsToday>=2&&!parallelPartners().some(x=>canInvite(x))&&!parallelPartners().some(x=>x.neglect>=2)){
-         G.screen='search';if(!candidate()||candidate().outcome!=='candidate')newCandidate();continue}
+       if(p.replyEvent){
+         replyEventAnswer(p.id,isReading?'honest':pick(['honest','mori','dodge']));continue}
        if(p.probe){
-         if(isReading)probeAnswer(p.id,p.probe.crit==='sincere'||moriTotal()>=10?'honest':p.probe.crit==='income'?'mori':'honest');
+         if(isReading)probeAnswer(p.id,p.probe.crit==='sincere'||moriTotal()>=8?'honest':p.probe.crit==='income'&&G.mori.income>=3?'mori':'honest');
          else probeAnswer(p.id,pick(['honest','mori','dodge']));
          continue}
        if(isReading&&p.knownDanger){cutParallel(p.id);continue}
        if(isReading&&p.lieSuspect>=2&&!p.ownMoriKnown&&p.dates>=1){pointOutLie(p.id);continue}
-       if(canInvite(p)&&(isReading||R()<0.8)){invite(p.id,isReading&&(p.type==='showy'||p.type==='takanozomi')&&G.wallet>14?'fancy':'normal');continue}
+       if(canInvite(p)&&(isReading||R()<0.8)){
+         const fancy=isReading&&G.wallet>14&&(p.likes>=180||/全て奢る/.test(p.prefs[0].v));
+         invite(p.id,fancy?'fancy':'normal');continue}
        if(p.lastTalkDay===G.day){G.screen='messages';continue}
        if(!p.options.length)makeOptions(p);
        talkAsk(p.id,isReading?readingQuestion(p):pick(p.options));
      }
+     else if(sc==='dateScene'){
+       runTaps++;
+       const ds=G.dateScene,p=byId(ds.partnerId);
+       let choice;
+       if(isReading){
+         const sig=profileSignals(p);
+         choice=sig.includes('billAll')||sig.includes('meshiTell')?'split'
+           :sig.includes('photoTell')||sig.includes('onePhoto')?'photo'
+           :p.prefs[0].v==='割り勘でOK'?'split':'treat';
+         if(moriTotal()>=8&&!p.confessed&&!p.bareKnown&&ds.n>=2)choice='confessLie';
+       }else choice=pick(dateChoices(p).map(c=>c.id));
+       dateChoice(choice);
+     }
      else if(sc==='dateResult'){
        runTaps++;
        const d=G.dateInfo,p=byId(d.partnerId);
-       if(d.n===3&&!d.removed&&isReading&&confessRate(p)>=72&&daysLeft()<=4){endDay(G.pendingInvolved);if(G.screen!=='end')G.screen='reach'}
+       if(d.n===3&&!d.removed&&isReading&&observableReachScore(p)>=150&&daysLeft()<=4){endDay(G.pendingInvolved);if(G.screen!=='end')G.screen='reach'}
+       else if(G.actionsToday>0&&parallelPartners().some(x=>canInvite(x)||x.lastTalkDay!==G.day||x.replyEvent||x.probe))G.screen='messages';
        else endDay(G.pendingInvolved);
      }
-     else if(sc==='reach'){
+     else if(sc==='reach'||sc==='confessScene'){
        runTaps++;
        const reach=reachPartners();
        if(!reach.length){if(daysLeft()<=0)finish('bocchi');else G.screen='messages';continue}
-       const target=isReading?reach.slice().sort((a,b)=>confessRate(b)-confessRate(a))[0]:pick(reach);
-       confess(target.id);
+       const target=isReading?reach.slice().sort((a,b)=>observableReachScore(b)-observableReachScore(a))[0]:pick(reach);
+       confess(target.id,isReading?readingConfessMode(target):pick(['honest','push','christmas']));
      }
-     else if(['likes','mypage'].includes(sc)){G.screen='messages'}
+     else if(['likes','mypage','partnerProfile'].includes(sc)){G.screen='messages'}
      else break;
    }
-   taps+=runTaps;
+   if(guard>=400)guardHits++;
+   taps+=runTaps;refSum+=G.stats.refusals||0;for(const m of['grace','alt','push'])declineModes[m]+=G.stats['decline_'+m]||0;
    const e=G.ending||{kind:'bocchi'};
    endings[e.kind]=(endings[e.kind]||0)+1;
    if(e.kind==='win'){const wp=byId(e.partnerId);if(wp)qSum+=wp.quality}
@@ -1737,9 +2953,9 @@ function simulate(policy,n,seed,moriLevel){
  return{policy,n,winRate:+(endings.win/n*100).toFixed(1),endings,
   avgQuality:endings.win?+(qSum/endings.win).toFixed(2):0,
   reachRate:+(reachRuns/n*100).toFixed(1),doubleReachRate:+(doubleReachRuns/n*100).toFixed(1),
-  avgReach:+(reachCount/n).toFixed(2),tapsPerRun:+(taps/n).toFixed(1)};
+  avgReach:+(reachCount/n).toFixed(2),tapsPerRun:+(taps/n).toFixed(1),guardHits,
+  refusalsPerRun:+(refSum/n).toFixed(2),declineModes};
 }
-
 /* ================= デモ状態（スクショ用） ================= */
 function demoState(kind){
  G=defaultState();G.setup={job:'会社員',income:520,looks:58,talk:62,savings:24,trait:'聞き上手',weak:'方向音痴'};
@@ -1756,12 +2972,21 @@ function demoState(kind){
  const a=mk('hidden','看護師',74,2,0),b=mk('normal','保育士',58,1,3),c=mk('showy','歯科衛生士',86,3,0);
  G.parallel=[a.id,b.id];
  if(kind==='search'||kind==='profile'){G.screen=kind;newCandidate()}
- if(kind==='messages'){G.screen='messages'}
- if(kind==='chat'){G.parallel=[a.id,b.id];G.chatId=a.id;G.screen='chat'}
+ if(kind==='messages'){G.screen='messages';a.affection=92;a.trust=72;a.asked=['holiday','profIntro']}
+ if(kind==='chat'){G.parallel=[a.id,b.id];G.chatId=a.id;G.screen='chat';
+   a.mem={topics:['holiday','profIntro'],greet:'profile',lastDate:{n:2,venue:'落ち着くカフェ',choice:'split',surprise:'急な雨で相合傘',day:5}};
+   a.msgs.push({who:'me',text:themeQ(a,THEMES.find(t=>t.id==='profIntro'))});
+   a.msgs.push({who:'them',text:'あ、その文章…下手ですけど本当です。読んでくれて嬉しいです。'});
+   a.msgs.push({who:'them',text:'そういえば、この前のデートの「急な雨で相合傘」、楽しかったですね。'});
+   a.chips=[{t:'🧠 前の話を覚えてた。距離が縮んだ',c:''}];a.affection=92;a.trust=72;a.asked=['holiday','profIntro'];makeOptions(a)}
+ if(kind==='topic'){G.parallel=[a.id,b.id];G.chatId=a.id;G.screen='chat';
+   const tp=partnerTopic(a);a.msgs.push({who:'them',text:tp.text});
+   a.replyEvent={kind:'topic',topic:tp.kind};
+   a.chips=[{t:'💬 相手から話題が来た。返事が採点される',c:'info'}]}
  if(kind==='probe'){G.parallel=[a.id,b.id];G.chatId=a.id;G.screen='chat';
    a.criteria=['sincere','talk'];a.probe={crit:'sincere',text:'プロフィールって、少し盛ったりしてます？笑'};
    a.msgs.push({who:'them',text:a.probe.text});a.chips=[{t:'👀 相手もこちらを採点してる',c:'info'}]}
- if(kind==='reach'){G.parallel=[a.id,c.id];c.dates=3;G.screen='reach'}
+ if(kind==='reach'||kind==='confess'){G.parallel=[a.id,c.id];c.dates=3;c.affection=95;c.trust=85;c.likes=240;c.prefs[3].v='いい人がいれば';c.msgs.push({who:'them',text:'クリスマス、予定は決まってますか？'});a.dates=3;a.affection=93;a.trust=80;a.confessed=true;a.prefs[3].v='2年以内にしたい';a.msgs.push({who:'them',text:'この前のデート、楽しかったです。また会いたいです。'});if(kind==='reach')G.screen='reach';else{G.confessId=c.id;G.confessPlace='イルミネーションの下';G.screen='confessScene'}}
  if(kind==='result'){
    G.parallel=[c.id];c.outcome='win';
    const d=mk('danger','会社員',40,1,0);d.danger='meshimoku';d.outcome='dangerHit';
@@ -1772,7 +2997,7 @@ function demoState(kind){
  }
  render();
 }
-window.__game={get G(){return G},act,simulate,genPartner,matchRate,bareRisk,confessRate,inviteRate,inviteFeel,probeAnswer,maybeProbe,rankOf,profileSignals,observableScore,canInvite,trustNeed,landmineHint,playerScoreFor,
+window.__game={get G(){return G},act,simulate,thawLevel,voice,declineChoices,declineReply,readingQuestion,readingConfessMode,partnerTopic,memoryLine,profOptionData,themeQ,makeOptions,applyAnswer,genPartner,matchRate,bareRisk,confessRate,confessModeMod,confessSignals,inviteSignals,toneOf,demandGap,inviteRate,probeAnswer,maybeProbe,rankOf,profileSignals,observableScore,canInvite,trustNeed,landmineHint,playerScoreFor,answer,judgeChips,dateChoices,replyEventAnswer,replyChoices,probeChoices,contextualQ,confessOwnLie,render,moriInput,
  setState(s){G=s;render()},demoState};
 G=defaultState();
 const demoParam=(typeof location!=='undefined'&&location.search.match(/demo=(\w+)/)||[])[1];
