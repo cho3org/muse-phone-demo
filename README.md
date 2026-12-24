@@ -14,12 +14,6 @@
 
 - 公開ページ: https://cho3org.github.io/muse-phone-demo/suika.html
 
-## Mathパズルクエスト
-
-キャラクターで遊ぶ、ドロップをドラッグしてそろえるパズルバトルです。MATLAB、Simulink、Stateflow、Simscape、Signal、回復ドロップをそろえて、バグや警告などの敵を倒します。ベストスコアはブラウザの `localStorage` に保存されます。
-
-- 公開ページ: https://cho3org.github.io/muse-phone-demo/math-puzzle.html
-
 ## 人生すごろく 隣の金欠フレネミー
 
 2〜4人対戦（人間/CPU切替可）の人生すごろくです。80マス先の老後を目指し、隣の金欠フレネミーの機嫌を取りながら進みます。ねだられた微妙な額を払うか無視するかで機嫌が変わり、機嫌が低いまま無視すると爆発して大金を失うことがあります。
@@ -49,7 +43,6 @@
 - `index.html` — アプリ一覧
 - `kimeru.html` — 決めるやつ
 - `suika.html` — すいかゲーム
-- `math-puzzle.html` — Mathパズルクエスト
 - `sugoroku.html` — 人生すごろく 隣の金欠フレネミー
 - `honto-uso.html` — Eins! 〜ミュンヘンカード祭り〜
 - `konkatsu.html` — 盛って、バレて、惚れられて
