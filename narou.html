@@ -76,8 +76,10 @@ h2{font-size:15px;margin:14px 2px 8px;color:#6a4a08}
 #minimap canvas{display:block;width:100%}
 #homebtn{position:absolute;right:8px;bottom:8px;width:42px;height:42px;border-radius:50%;
   border:2px solid #8a6a2f;background:rgba(255,250,230,.94);font-size:19px;color:#6a4a08;z-index:6;cursor:pointer}
-#log{font-size:12.5px;color:#6a5220;padding:6px 4px 2px;min-height:26px;line-height:1.5;
+#log{font-size:12.5px;color:#6a5220;padding:6px 4px 0;min-height:20px;line-height:1.5;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#news{font-size:12px;color:#8a5a1a;padding:1px 4px 2px;min-height:19px;line-height:1.5;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 #turnlabel{text-align:center;font-weight:800;font-size:15px;color:#6a4a08;min-height:22px}
 #actionbar{display:flex;gap:10px;align-items:center;padding-top:4px}
 #dice{font-size:38px;background:#fff;border:2px solid #b89b5e;border-radius:14px;width:60px;height:60px;
@@ -95,10 +97,12 @@ h2{font-size:15px;margin:14px 2px 8px;color:#6a4a08}
   max-width:420px;width:100%;max-height:88dvh;overflow-y:auto;text-align:center;
   box-shadow:0 16px 40px rgba(58,40,4,.45);animation:pop .22s ease-out}
 @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
-#modal.grand{border:4px solid #c9920e;background:linear-gradient(180deg,#fffdf4,#fff3cf);
-  box-shadow:0 0 0 4px rgba(255,211,77,.45),0 18px 44px rgba(58,40,4,.55)}
-#modal.grand #micon{font-size:60px}
-#modal.grand #mtitle{font-size:23px}
+#overlay.grand{background:rgba(38,24,2,.72)}
+#modal.grand{border:4px solid #c9920e;background:linear-gradient(180deg,#fffdf4,#ffe9a8);
+  box-shadow:0 0 0 5px rgba(255,211,77,.55),0 0 42px rgba(255,190,40,.75),0 18px 44px rgba(58,40,4,.55)}
+#modal.grand #micon{font-size:66px;animation:grandicon .7s ease-out}
+#modal.grand #mtitle{font-size:24px;letter-spacing:.04em}
+@keyframes grandicon{0%{transform:scale(.4) rotate(-8deg)}55%{transform:scale(1.18) rotate(3deg)}100%{transform:scale(1)}}
 #modal.shake{animation:pop .22s ease-out,shake .45s .1s ease-in-out}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}
   40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
@@ -148,7 +152,7 @@ h2{font-size:15px;margin:14px 2px 8px;color:#6a4a08}
     </div>
     <button class="bigbtn" id="startbtn">✨ 異世界へ行く</button>
     <div class="rules"><b>遊び方</b><br>
-      サイコロを振って魔王城（ゴール）を目指す、2〜4人対戦すごろく。止まったマスでお約束イベントが起き、<b>コテコテ度</b>が上がっていく。仲間と称号を集め、ランクを上げ、最後はコテコテ度・戦力・金貨・仲間・称号の総合スコアで順位が決まる。<br>
+      サイコロを振って魔王城（ゴール）を目指す、2〜4人対戦すごろく。あなたは転生者、CPUはライバル勇者たち。止まったマスでお約束イベントが起き、<b>土下座を許すか、目立つか隠すか</b>といった選択で物語と周囲の反応が変わっていく。<b>コテコテ度</b>・名声・仲間・称号を集め、最後は総合スコアで順位が決まる。<br>
       分岐では無双／スローライフ／商人／ハーレムの4ルートから選べる。ゴール直前は魔王城決戦ゾーン。リザルトでは、あなたの物語が診断され、超長いタイトルが生成される。</div>
   </section>
 
@@ -161,6 +165,7 @@ h2{font-size:15px;margin:14px 2px 8px;color:#6a4a08}
       <button id="homebtn" title="現在地へ戻る" aria-label="現在地へ戻る">◎</button>
     </div>
     <div id="log"></div>
+    <div id="news"></div>
     <div id="turnlabel"></div>
     <div id="actionbar">
       <div id="dice">🎲</div>
@@ -225,7 +230,7 @@ const ROUTES={
    pattern:["knowledge","guildhouse","zamaa","treasure","knowledge","expense","guildhouse","battle"]},
  harem:{icon:"💕",name:"ハーレムルート",offset:-82,delta:-1,
    desc:"仲間との出会いが多め。仲間が増えていく",
-   pattern:["companion","expense","zamaa","battle","companion","daily","pinch","battle"]},
+   pattern:["companion","daily","companion","zamaa","companion","daily","pinch","battle"]},
 };
 const ROUTE_KEYS=["musou","slow","merchant","harem"];
 const ROUTE_TITLE={musou:"魔王討伐の旅",slow:"辺境スローライフ",merchant:"商会経営",harem:"にぎやかな旅"};
@@ -257,7 +262,7 @@ const EVENTS={
   {icon:"⚔️",title:"容赦なし",text:"降伏勧告はした。応じなかった者には、容赦しなかった。戦場に静寂が戻り、仲間たちは何も言わなかった。",flag:"ruthless"},
  ],
  companion:[
-  {icon:"🧝",title:"奴隷エルフ",text:"奴隷市場でエルフを救い、首輪を外してあげた。彼女は涙ぐんで言った。「一生ついていきます」",who:"エルフのルナ",flag:"slave"},
+  {icon:"🧝",title:"奴隷エルフ",text:"奴隷市場で、エルフの少女が売られていた。君が買い取ると、彼女は首輪に触れて震えた。「ご主人様……？」",who:"エルフのルナ",flag:"slave"},
   {icon:"⛪",title:"聖女を救出",text:"盗賊に襲われていた聖女を助けた。彼女は微笑んで言った。「神のお導きですね。私も同行させてください」",who:"聖女セリア"},
   {icon:"👸",title:"王女の護衛",text:"王女の護衛を務め、信頼を得た。王女は言った。「あなたの側が、一番安心できます」",who:"王女アリシア"},
   {icon:"🐱",title:"獣人の少女",text:"傷ついた獣人の少女を治療したら、すっかり懐かれた。尻尾を振りながらついてくる。",who:"獣人ミミ"},
@@ -380,7 +385,7 @@ function buildBoard(){
       if(pos>0&&pos<GOAL-8&&!typeAt.has(pos)&&!inSpan(pos))return pos;
     return target;
   };
-  const miles=[[4,"guild"],[Math.round(GOAL*0.52),"exile"],[GOAL-12,"maou"]];
+  const miles=[[4,"guild"],[Math.round(GOAL*0.52),"exile"],[GOAL-10,"maou"]];
   for(const[target,key]of miles){
     const pos=placeNear(target);
     typeAt.set(pos,"milestone");mileAt.set(pos,key);stopAt.add(pos);
@@ -393,20 +398,31 @@ function buildBoard(){
              "finaleWin","finaleRoulette","finaleLose","finaleWin"];
   for(let i=0;i<8;i++){typeAt.set(GOAL-8+i,fin[i]);stopAt.delete(GOAL-8+i)}
   /* remaining main-road cells by quota, shuffled with a fixed pattern */
-  const quota={battle:9,companion:5,zamaa:4,knowledge:3,chance:3,pinch:3,
-               daily:3,expense:3,territory:3,treasure:3,guildhouse:3,blessing:2,awaken:2};
-  const scale=GOAL/60,bag=[];
-  for(const[t,n]of Object.entries(quota))
-    for(let i=0;i<Math.max(1,Math.round(n*scale));i++)bag.push(t);
-  for(let i=bag.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
-  let bi=0;
+  /* cell types are dealt by story phase: early = measurement & rescue,
+     mid = exile & new land, late = dogeza, apologies, regret */
+  const bandQuota=[
+    {battle:4,companion:4,chance:2,pinch:1,daily:1,expense:1,knowledge:1,territory:1,treasure:1,blessing:1,zamaa:1},
+    {battle:2,companion:4,knowledge:3,zamaa:2,daily:2,expense:1,chance:1,pinch:1,territory:1,guildhouse:1,awaken:1,treasure:1},
+    {zamaa:4,battle:2,daily:2,companion:3,knowledge:1,chance:1,pinch:1,expense:1,guildhouse:2,treasure:1,awaken:1,blessing:1}];
+  const scale=GOAL/60,bags=bandQuota.map(q=>{
+    const bag=[];
+    for(const[t,n]of Object.entries(q)){
+      /* short boards need denser companion cells or the harem never forms */
+      const boost=(GOAL<=40&&t==="companion")?2.2:1;
+      for(let i=0;i<Math.max(1,Math.round(n*scale*boost));i++)bag.push(t);
+    }
+    for(let i=bag.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+    return bag});
+  const bandIdx=[0,0,0];
   for(let pos=1;pos<GOAL;pos++){
     if(typeAt.has(pos))continue;
     /* inside a fork span the main road is the musou route */
     const fi=FORKS.findIndex((f,i)=>pos>f&&pos<JOINS[i]);
     if(fi>=0){const pat=ROUTES.musou.pattern;
       typeAt.set(pos,pat[(pos-FORKS[fi]-1)%pat.length]);continue}
-    typeAt.set(pos,bag[bi++%bag.length]);
+    const band=pos<GOAL*0.36?0:pos<GOAL*0.72?1:2;
+    const bag=bags[band];
+    typeAt.set(pos,bag[bandIdx[band]++%bag.length]);
   }
   BOARD=[];NODES={};ROUTE_CELLS={};
   for(let pos=0;pos<=GOAL;pos++){
@@ -464,10 +480,38 @@ function newPlayer(i){
     power:100,gold:2000,kote:0,rank:0,companions:[],titles:[],combos:[],
     flags:{breaker:0,reception:0,slave:0,exile:0,dogeza:0,mayo:0,onsen:0,agri:0,unaware:0,maou:0,modest:0,slowEvent:0,rice:0,miso:0,ruthless:0,statusOpen:0},
     territory:false,treasures:0,shares:0,shield:0,awakenLv:0,finished:false,finishOrder:0,
+    fame:0,trouble:0,story:0,stored:0,protagonist:!setupState[i].cpu,
+    mem:{reception:0,noble:0,fiancee:0,exparty:0,showoff:0,hide:0,cheatUse:0,cheatSave:0,
+         slaveChoice:null,dogezaChoice:null,regretChoice:null,arbitrate:0,escape:0,
+         knowledgeChoice:null,troubleCount:0,lastVariant:{}},
     evCount:{},turns:0,seenEv:{},routeHist:[],evLog:[]};
 }
+const RIVAL_ROLES=["ライバル勇者","婚約者令嬢","貴族の御曹司","エリート騎士"];
+const RIVAL_PARTY=[["近衛騎士ガレス","宮廷魔術師"],["侍女長","近衛騎士"],["執事","私兵隊長"],["従騎士","僧侶"]];
+/* result-text variants: rotate by fame/companions so repeat plays differ,
+   never the same line twice in a row for the same choice */
+function V(p,key,arr){
+  const st=fameStage(p);
+  let i=(p.mem.showoff+p.mem.hide+p.companions.length+st+Math.floor(rnd()*arr.length))%arr.length;
+  if(arr.length>1&&p.mem.lastVariant[key]===i)i=(i+1)%arr.length;
+  p.mem.lastVariant[key]=i;return arr[i];
+}
+/* rival head start scales with board length: on a short board the
+   protagonist's fixed story gains dominate, so rivals start stronger;
+   on a long board they fade. Target: protagonist wins ~55-62% in 2P. */
+function rivalStart(p){
+  const t=60/GOAL;
+  p.power=Math.round(6000*Math.pow(t,1.15));
+  p.gold=Math.round(7500*Math.pow(t,1.3));
+  p.rank=GOAL<=40?4:3;p.fame=GOAL<=40?20:14;
+  p.titles=["勇者","エリート"];
+  p.companions=[...RIVAL_PARTY[p.idx%4]];
+}
+const FAME_STAGES=["無名","噂の新人","有名人","英雄","規格外"];
+const fameStage=p=>p.fame>=64?4:p.fame>=42?3:p.fame>=24?2:p.fame>=10?1:0;
+function addFame(p,n,gains){p.fame+=n;if(gains&&n>0)gains.push(`名声+${n}（${FAME_STAGES[fameStage(p)]}）`)}
 function scoreOf(p){
-  const compScore=Math.min(p.companions.length,3)*6+Math.max(0,p.companions.length-3)*2;
+  const compScore=Math.min(p.companions.length,3)*8+Math.max(0,p.companions.length-3)*4;
   return Math.round(p.kote*6.5+compScore+p.titles.length*8+p.rank*10
     +Math.min(48,Math.log10(Math.max(10,p.power))*8)
     +Math.min(32,p.gold/900));
@@ -511,8 +555,8 @@ function renderPlayers(){
   $("#players").innerHTML=players.map(p=>`
    <div class="pcard ${!gameOver&&current===p.idx&&!p.finished?"cur":""} ${p.finished?"fin":""}"
         style="border-left-color:${COLORS[p.idx]}">
-    <b>${PAWNS[p.idx]} ${esc(p.name)}${p.cpu?"（CPU）":""}</b>
-    <span class="meta">Lv.${levelOf(p)} ${RANKS[p.rank]}ランク</span><br>
+    <b>${PAWNS[p.idx]} ${esc(p.name)}${p.cpu?`（${RIVAL_ROLES[p.idx%4]}）`:""}</b>
+    <span class="meta">Lv.${levelOf(p)} ${RANKS[p.rank]}ランク ${FAME_STAGES[fameStage(p)]}${p.trouble>0?" 🌪️面倒"+p.trouble:""}</span><br>
     <span class="meta">戦力${fmt(p.power)} 🪙${fmt(p.gold)}</span>
     <div class="meter"><i style="width:${clamp(p.kote,0,100)}%"></i></div>
     <span class="meta">コテコテ度${Math.round(p.kote)}% 💕${p.companions.length} 🏅${p.titles.length}</span><br>
@@ -590,34 +634,86 @@ function drawMinimap(){
     ctx.beginPath();ctx.arc(c.x*sx,c.y*sy,4.5,0,7);ctx.fill();
     ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke()});
 }
-function log(msg){if(!FAST)$("#log").textContent=msg}
+const RIVAL_NEWS_ICON=["📰","📉","💦","🙇","😱"];
+function log(msg){
+  if(FAST)return;
+  if(msg.startsWith("📰")||/^(ライバル勇者|婚約者令嬢|貴族の御曹司|エリート騎士)/.test(msg)){
+    $("#news").textContent=msg;return;
+  }
+  $("#log").textContent=msg;
+}
+function rivalNews(p,stage,msg){
+  p.evLog.push("ライバル速報"+stage);
+  if(!FAST)$("#news").textContent=`${RIVAL_NEWS_ICON[clamp(stage,0,4)]} ライバル速報：${msg}`;
+}
 function render(){renderPlayers();if(!FAST){players.forEach(movePawn);drawMinimap()}}
 
 /* ================= modal =================
    One modal at a time. Human taps a choice; CPU auto-picks after a
    readable pause. Buttons disable on first tap (double-tap guard). */
 let modalResolve=null;
-function showModal(p,{icon,title,text,gain="",choices,grand=false,shake=false}){
+const STATS={modals:0,choiceModals:0,humanModals:0,humanChoiceModals:0};
+let POLICY="balanced"; /* sim: balanced|first|last|random */
+function autoPick(choices){
+  const avail=choices.filter(c=>!c.disabled);
+  if(POLICY==="first")return avail[0];
+  if(POLICY==="last")return avail[avail.length-1];
+  if(POLICY==="random")return avail[Math.floor(rnd()*avail.length)];
+  return avail.reduce((a,b)=>((b.cpu??0)>(a.cpu??0)?b:a),avail[0]);
+}
+/* One modal at a time. Choices may carry onChoice(value)->{text,gain}:
+   the modal then flips to the result in place (decision + reaction in
+   one modal). CPU rivals do not open modals: their events are logged
+   as rival news so the story stays centred on the protagonist(s). */
+async function showModal(p,{icon,title,text,gain="",choices,grand=false,shake=false,onChoice=null}){
   choices=choices||[{label:"OK",value:"ok"}];
+  STATS.modals++;if(choices.length>1)STATS.choiceModals++;
+  if(p&&!p.cpu){STATS.humanModals++;if(choices.length>1)STATS.humanChoiceModals++}
   if(FAST){
-    choices=choices.filter(c=>!c.disabled);
-    const c=choices.reduce((a,b)=>((b.cpu??0)>(a.cpu??0)?b:a),choices[0]);
-    return Promise.resolve(c.value);
+    const c=autoPick(choices);
+    if(onChoice)onChoice(c.value);
+    return c.value;
+  }
+  if(p&&p.cpu){
+    const c=autoPick(choices);
+    let extra="";
+    if(onChoice){const r=onChoice(c.value);extra=r&&r.log?r.log:""}
+    log(`📰 ${RIVAL_ROLES[p.idx%4]}${p.name}：${title}${extra?"／"+extra:""}`);
+    await sleep(300);
+    return c.value;
   }
   return new Promise(resolve=>{
     modalResolve=resolve;
     $("#modal").className=(grand?"grand":"")+(shake?" shake":"");
+    $("#overlay").classList.toggle("grand",grand);
     $("#micon").textContent=icon;
     $("#mtitle").textContent=title;
     $("#mtext").textContent=text;
     $("#mgain").textContent=gain;
     const wrap=$("#mchoices");wrap.innerHTML="";
-    let skipFn=null;
-    const done=v=>{
+    let phase=0;
+    const finish=v=>{
       if(!modalResolve)return;modalResolve=null;
-      if(skipFn)$("#overlay").removeEventListener("click",skipFn);
       wrap.querySelectorAll("button").forEach(b=>b.disabled=true);
-      $("#overlay").classList.remove("on");resolve(v);
+      $("#overlay").classList.remove("on","grand");resolve(v);
+    };
+    const done=v=>{
+      if(phase===0&&onChoice){
+        phase=1;
+        const r=onChoice(v)||{};
+        if(r.text)$("#mtext").textContent=r.text;
+        if(r.gain!==undefined)$("#mgain").textContent=r.gain;
+        if(r.title)$("#mtitle").textContent=r.title;
+        if(r.icon)$("#micon").textContent=r.icon;
+        wrap.innerHTML="";
+        const ok=document.createElement("button");
+        ok.textContent="OK";ok.style.textAlign="center";
+        ok.addEventListener("click",()=>finish(v),{once:true});
+        wrap.appendChild(ok);
+        renderPlayers();
+        return;
+      }
+      finish(v);
     };
     choices.forEach(c=>{
       const b=document.createElement("button");
@@ -627,14 +723,6 @@ function showModal(p,{icon,title,text,gain="",choices,grand=false,shake=false}){
       wrap.appendChild(b);
     });
     $("#overlay").classList.add("on");
-    if(p&&p.cpu){
-      const avail=choices.filter(c=>!c.disabled);
-      const c=avail.reduce((a,b)=>((b.cpu??0)>(a.cpu??0)?b:a),avail[0]);
-      const timer=setTimeout(()=>done(c.value),(choices.length>1?600:720)/SPEED);
-      /* tap anywhere to skip a CPU modal (tempo) */
-      skipFn=()=>{clearTimeout(timer);done(c.value)};
-      $("#overlay").addEventListener("click",skipFn);
-    }
   });
 }
 function confetti(n=70){
@@ -656,8 +744,12 @@ function confetti(n=70){
 /* ================= gains & combos =================
    コテコテ度は盤面長でスケールする（60マス基準）。
    長い盤面で100%を常時超えたり、短い盤面で薄味になったりしないため。 */
-const koteScale=()=>Math.pow(60/GOAL,0.85)*0.92;
-function addKote(p,base){const k=base*koteScale();p.kote+=k;return k}
+const koteScale=()=>(GOAL<=60?Math.pow(60/GOAL,0.55):Math.pow(60/GOAL,0.85))*0.60;
+function addKote(p,base){
+  /* rivals accumulate kote faster on short boards, where the
+     protagonist's fixed story gains would otherwise run away */
+  const rivalMult=1.48*Math.pow(60/GOAL,0.32)*(players.length>=4?0.95:players.length===3?0.975:1);
+  const k=base*koteScale()*(p.protagonist?1:rivalMult);p.kote+=k;return k}
 function gainPower(p,pct,flat=0){
   let g=Math.round(p.power*pct+flat);
   if(p.cheat&&p.cheat.id==="exp")g*=2;
@@ -676,10 +768,10 @@ function checkCombos(p,gains){
 }
 function applyEvent(p,ev,cat){
   const gains=[];const prog=cellOf(p).prog/GOAL;
-  if(ev.flag)p.flags[ev.flag]=(p.flags[ev.flag]||0)+1;
+  if(ev.flag&&(p.protagonist||!["slave","exile","dogeza","maou","unaware","modest"].includes(ev.flag)))p.flags[ev.flag]=(p.flags[ev.flag]||0)+1;
   const kote=(base)=>{
     let k=base*(0.85+rnd()*0.4);
-    if(cat==="daily"&&p.cheat&&p.cheat.id==="blessing")k*=1.45;
+    if(cat==="daily"&&p.cheat&&p.cheat.id==="blessing")k*=1.3;
     k=addKote(p,k);gains.push(`コテコテ度+${k.toFixed(1)}%`);return k;
   };
   const gold=(lo,hi)=>{
@@ -688,9 +780,10 @@ function applyEvent(p,ev,cat){
   switch(cat){
     case "battle":gold(450,1000);if(p.cheat&&p.cheat.id==="exp")gains.push("レベルアップ！ レベルアップ！");gains.push(`戦力+${fmt(gainPower(p,0.07+prog*0.09,240))}`);kote(1.7+prog*2.8+(p.cheat&&p.cheat.id==="exp"?0.35:0));break;
     case "companion":{
-      const who=ev.who&&!p.companions.includes(ev.who)?ev.who
+      const who0=ev.who&&!p.protagonist&&/皇女|王女|聖女|奴隷|エルフ/.test(ev.who)?"近衛騎士ガレス":ev.who;
+      const who=who0&&!p.companions.includes(who0)?who0
         :pick(["メイド長リゼ","精霊使いルミ","占い師ミラ","双子の姉妹ユキとアメ"].filter(w=>!p.companions.includes(w)))||"謎の美少女";
-      p.companions.push(who);gains.push(`仲間加入：${who}（${p.companions.length}人目）`);kote(2.2);break}
+      p.companions.push(who);p.lastCompanion=who;gains.push(`仲間加入：${who}（${p.companions.length}人目）`);kote(2.2);break}
     case "zamaa":kote(4.6);addTitle(p,ev.titleGain,gains);
       gains.push(`戦力+${fmt(gainPower(p,0.08,200))}`);break;
     case "knowledge":gold(800,1600);kote(3.7);break;
@@ -705,8 +798,203 @@ function applyEvent(p,ev,cat){
   }
   if(["daily","knowledge","companion","expense"].includes(cat))
     gains.push(`戦力+${fmt(gainPower(p,0.035,120))}`);
+  addFame(p,{battle:2,zamaa:4,knowledge:3,companion:2,chance:2,pinch:2,daily:1,expense:1}[cat]||0,gains);
   checkCombos(p,gains);
   return gains;
+}
+
+
+/* ---- story phase, prerequisites, NPC memory, choices ---- */
+const EV_PHASE={
+ "Fランク風情":"early","初手で姫様を救出":"early","奴隷エルフ":"early","聖女を救出":"early",
+ "マヨネーズ再現":"early","味噌と醤油":"mid","米革命":"mid","内政改革":"late","治水工事":"late",
+ "道路整備":"mid","温泉掘削":"mid","農業改革":"mid","石鹸量産":"mid",
+ "決闘":"mid","学園の首席":"mid","貴族の謝罪":"late","王子":"late","婚約破棄":"late",
+ "ギルドマスター":"late","王女の護衛":"mid","騎士団長":"late","龍娘":"late",
+ "暗殺者の改心":"mid","錬金術師":"mid","吟遊詩人":"mid","獣人の少女":"early","幼馴染":"mid",
+ "ステータスオープン":"early","無自覚":"mid","大賢者":"mid","精霊王":"late","世界樹の種":"mid",
+};
+function evAllowed(p,ev,cat,prog){
+  /* chain events are delivered by the story spine, never randomly:
+     no dogeza before exile, no random exile duplicating the milestone */
+  if(ev.title==="土下座"||ev.title==="追放"||ev.title==="婚約破棄"||ev.title==="初手で姫様を救出")return false;
+  if(ev.title==="取り合い"&&p.companions.length<2)return false;
+  if(ev.title==="婚約破棄"&&!p.mem.fiancee)return false;
+  if((ev.title==="貴族の謝罪"||ev.title==="王子")&&!p.mem.noble)return false;
+  const ph=EV_PHASE[ev.title];
+  if(ph==="early"&&prog>0.55)return false;
+  if(ph==="mid"&&(prog<0.18||prog>0.88))return false;
+  if(ph==="late"&&prog<0.5)return false;
+  return true;
+}
+function reactionLine(p,cat){
+  const st=fameStage(p);
+  if(cat==="battle"||cat==="zamaa"){
+    if(p.mem.reception>=2&&st>=2)return "受付嬢は君の顔を見るなり、頬を赤らめて書類を用意した。「お帰りなさいませ。……今日も、すごかったですね」";
+    if(st>=3)return "ギルド中がざわめいている。「あれが噂の……」「Fランクの怪物だ」";
+    if(st>=1)return "周囲の冒険者たちが、ひそひそと君の噂をしている。";
+  }
+  if(cat==="daily"&&p.companions.length>=3)
+    return `仲間${p.companions.length}人が、君の周りに集まっている。誰が一番近くに座るかで、静かな攻防が続いている。`;
+  if(cat==="knowledge"&&st>=2)
+    return "商会の者たちが、君の名前を聞いて色めき立った。「あの革命の主が、直々に……」";
+  if(p.mem.noble>=2&&st>=2&&(cat==="zamaa"||cat==="expense"))
+    return "以前君を侮った貴族が、遠くで青ざめて頭を下げている。";
+  return "";
+}
+/* The narou decision attached to an event. Effects trade off against
+   each other (fame vs trouble, gold vs kote, now vs later) so no single
+   answer is always best; the choice is remembered for later reactions
+   and the result diagnosis. */
+function eventChoice(p,ev,cat){
+  const K=n=>`コテコテ度+${addKote(p,n).toFixed(1)}%`;
+  if(cat==="battle"||cat==="pinch"){
+    return{choices:[
+      {label:"派手に活躍する",desc:"名声とコテコテ度が伸びる。ただし面倒な相手が寄ってくる",value:"show",cpu:1.2},
+      {label:"目立たないようにする",desc:"報酬は控えめ。だが、隠しても大体バレる",value:"hide",cpu:1.0}],
+     onChoice:v=>{
+       if(v==="show"){p.mem.showoff++;p.trouble++;const g=[K(1.6)];addFame(p,3,g);
+         return{text:V(p,"show",[
+          "君の活躍は、瞬く間に街中に広まった。吟遊詩人が歌を作り、貴族からの招待状が届き始めた。目立つということは、面倒も増えるということだ。",
+          "観客が沸いた。子供たちが君の真似をして剣を振り、酒場では君の名前で乾杯が始まった。",
+          fameStage(p)>=3?"「あれが噂の英雄だ」街中がざわめいた。もはや、隠れる場所などなかった。"
+                         :"噂は一晩で広まった。ギルドの依頼ボードに、君宛ての指名依頼が貼られている。"]),
+          gain:g.join("\n")+"\n🌪️面倒+1",log:"派手に活躍"}}
+       p.mem.hide++;
+       if(rnd()<0.62){const g=[K(2.2)];addFame(p,2,g);
+         return{text:V(p,"hide",[
+          "フードを深く被り、静かに立ち去ろうとした。しかし受付嬢が叫んだ。「あの方です！」周囲がざわめいた。隠しても、バレるものはバレる。",
+          "裏路地から去ろうとしたが、助けた村人が大声で礼を言った。群衆が集まってきた。",
+          p.companions.length>=3?"仲間たちが目立ちすぎて、隠れるどころではなかった。全員が君を指して「この人が！」と言っている。"
+                                :"変装は完璧だった。ただし、溢れる魔力だけは隠せなかった。"]),
+          gain:g.join("\n"),log:"隠したがバレた"}}
+       const g=[`金貨+${fmt(300)}`];p.gold+=300;
+       return{text:"誰にも気づかれず、静かに街を出た。たまには、こういう日もいい。",gain:g.join("\n"),log:"目立たず去った"};
+     }};
+  }
+  if(cat==="companion"&&ev.flag==="slave"){
+    return{choices:[
+      {label:"首輪を外して、解放する",desc:"彼女は自由になる。……はずだった",value:"free",cpu:1.3},
+      {label:"解放しない",desc:"奴隷として側に置く",value:"keep",cpu:0.8}],
+     onChoice:v=>{
+       p.mem.slaveChoice=v;
+       if(v==="free"){const g=[K(3.2)];addFame(p,2,g);
+         return{text:V(p,"slaveFree",[
+          "首輪を外し、「もう自由だ」と告げた。彼女は涙ぐんで首を振った。「嫌です。一生、あなたの側にいます」解放したはずなのに、ついてくることになった。",
+          "首輪が外れた音がした。彼女は自由の身で、君の袖を掴んだ。「行く場所なんて、ありません。あなたの側が、私の場所です」"]),
+          gain:g.join("\n"),log:"奴隷を解放（ついてきた）"}}
+       const g=[K(1.2),`戦力+${fmt(gainPower(p,0.05,150))}`];
+       return{text:"「……分かりました」彼女は俯いたが、それでも君の側を離れようとはしなかった。",gain:g.join("\n"),log:"解放しなかった"};
+     }};
+  }
+  if(cat==="companion"){
+    return{choices:[
+      {label:"同行を許す",desc:"仲間が増える。にぎやかになる",value:"join",cpu:1.3},
+      {label:"一人で旅すると断る",desc:"仲間は増えないが、研鑽に集中できる",value:"refuse",cpu:0.7}],
+     onChoice:v=>{
+       if(v==="join"){const g=[K(1.4)];addFame(p,1,g);
+         return{text:V(p,"join",[
+          "「本当ですか！？」彼女は花のような笑顔を見せた。旅は、またにぎやかになった。",
+          p.companions.length>=4?"仲間たちが一瞬だけ牽制し合い、それから笑顔で迎え入れた。席順を巡る静かな攻防が始まった。"
+                                :"彼女は嬉しそうに君の隣に並んだ。旅の足取りが、少し軽くなった。"]),
+          gain:g.join("\n"),log:"同行を許した"}}
+       const who=p.lastCompanion;
+       p.companions=p.companions.filter(c=>c!==who);
+       const g=[`戦力+${fmt(gainPower(p,0.1,300))}`,K(0.8)];
+       return{text:"君は静かに首を振った。彼女は寂しそうに微笑み、「いつか、また」と言って去っていった。",gain:g.join("\n"),log:"同行を断った"};
+     }};
+  }
+  if(cat==="zamaa"){
+    return{choices:[
+      {label:"無言で去る",desc:"何も言わない。それが一番効く",value:"silent",cpu:1.1},
+      {label:"一言だけ返す",desc:"名声が跳ねる。面倒も増える",value:"speak",cpu:1.1},
+      {label:"許してやる",desc:"器の大きさを示す。金貨と好意が返ってくる",value:"forgive",cpu:1.0}],
+     onChoice:v=>{
+       if(v==="silent"){p.mem.hide++;const g=[K(2.4)];addFame(p,2,g);
+         return{text:V(p,"zamaaSilent",[
+          "君は何も言わず、背を向けた。残された相手は、その背中に向かって震える声で謝り続けた。",
+          "君は一瞥もせずに歩き去った。周囲の人々は、その背中に畏敬の念を抱いた。"]),
+          gain:g.join("\n"),log:"無言で去った"}}
+       if(v==="speak"){p.mem.showoff++;p.trouble++;const g=[K(1.8)];addFame(p,4,g);
+         return{text:V(p,"zamaaSpeak",[
+          "「……もう、遅い」その一言で、場の空気が凍った。噂は一晩で王都中に広まった。",
+          "「Fランク風情、でしたっけ」君の一言に、相手は真っ青になった。観客から歓声が上がった。"]),
+          gain:g.join("\n")+"\n🌪️面倒+1",log:"一言返した"}}
+       const gold=rand(600,1200);p.gold+=gold;const g=[K(1.2),`金貨+${fmt(gold)}`];addFame(p,1,g);
+       return{text:"君は静かに頷いた。相手は涙を流し、償いとして金貨を差し出した。周囲は君の器の大きさに感嘆している。",gain:g.join("\n"),log:"許した"};
+     }};
+  }
+  if(cat==="knowledge"){
+    return{choices:[
+      {label:"知識を公開する",desc:"名声とコテコテ度。住民全員に慕われる",value:"open",cpu:1.1},
+      {label:"商会と独占契約する",desc:"金貨が大きく伸びる。面倒な商談も増える",value:"mono",cpu:1.1}],
+     onChoice:v=>{
+       p.mem.knowledgeChoice=v;
+       if(v==="open"){const g=[K(2.2)];addFame(p,3,g);
+         return{text:V(p,"knowledgeOpen",[
+          "知識を公開すると、街中が沸いた。住民たちは君を讃え、子供たちが君の名前を歌っている。",
+          "公開された知識は瞬く間に広まった。君の名前は、教科書に載ることになった。"]),
+          gain:g.join("\n"),log:"知識を公開"}}
+       p.trouble++;const gold=rand(1200,2200);p.gold+=gold;const g=[`金貨+${fmt(gold)}`,K(0.8)];
+       return{text:"商会の会頭は、震える手で契約書にサインした。独占権は、大きな金貨を生んだ。ただし、商談の招待が止まらない。",gain:g.join("\n")+"\n🌪️面倒+1",log:"独占契約"};
+     }};
+  }
+  if(cat==="chance"){
+    return{choices:[
+      {label:"今すぐ使う",desc:"戦力が大きく伸びる",value:"use",cpu:1.1},
+      {label:"温存する",desc:"決戦の切り札になる",value:"save",cpu:1.0}],
+     onChoice:v=>{
+       if(v==="use"){p.mem.cheatUse++;const g=[`戦力+${fmt(gainPower(p,0.16,400))}`,K(1.2)];
+         return{text:"君は躊躇なく力を使った。光が溢れ、周囲が息を呑んだ。",gain:g.join("\n"),log:"切り札を使った"}}
+       p.mem.cheatSave++;p.stored++;const g=[K(1.6)];
+       return{text:"君は静かに、それを収納にしまった。切り札は、ここぞという時に切るものだ。",gain:g.join("\n")+`\n切り札ストック${p.stored}`,log:"切り札を温存"};
+     }};
+  }
+  if(cat==="daily"&&ev.title==="取り合い"){
+    return{choices:[
+      {label:"全員を褒める",desc:"全員が少しずつ不満。全員が少しずつ嬉しい",value:"all",cpu:1.2},
+      {label:"一人を選んで褒める",desc:"選ばれた者は大喜び。他は拗ねる",value:"one",cpu:0.9},
+      {label:"困ったように笑って逃げる",desc:"なろう主人公の正解。何も解決しない",value:"escape",cpu:1.1}],
+     onChoice:v=>{
+       p.mem.arbitrate++;
+       if(v==="all"){const g=[K(2.0)];addFame(p,1,g);
+         return{text:"「みんな、ありがとう」全員が少しだけ不満そうに、しかし嬉しそうに頷いた。平和は、かろうじて保たれた。",gain:g.join("\n"),log:"全員を褒めた"}}
+       if(v==="one"){const g=[K(2.8)];p.trouble++;
+         return{text:"選ばれた彼女は、顔を真っ赤にして喜んだ。他の仲間たちの視線が、背中に突き刺さる。今夜の夕食は、少し怖い。",gain:g.join("\n")+"\n🌪️面倒+1",log:"一人を選んだ"}}
+       p.mem.escape++;const g=[K(2.6)];
+       return{text:V(p,"escape",[
+          "君は困ったように笑い、そっとその場を離れた。背後では、取り合いが続いている。何も解決していない。",
+          "「はは……」君は笑って誤魔化した。仲間たちは不満そうだが、それ以上は追ってこなかった。いつものことだ。"]),
+          gain:g.join("\n"),log:"笑って逃げた"};
+     }};
+  }
+  if(cat==="daily"){
+    return{choices:[
+      {label:"ゆっくり休む",desc:"コテコテ度が伸びる",value:"rest",cpu:1.1},
+      {label:"鍛錬する",desc:"戦力が伸びる",value:"train",cpu:1.0}],
+     onChoice:v=>{
+       if(v==="rest"){const g=[K(1.8)];
+         return{text:V(p,"rest",[
+          "仲間たちと、のんびりした時間を過ごした。こういう日々のために、戦っているのかもしれない。",
+          p.companions.length>=3?"誰が君の隣に座るかで小競り合いがあったが、結局みんなで昼寝をした。平和な午後だった。"
+                                :"温泉に浸かり、美味い飯を食った。スローライフとは、こういうことだ。"]),
+          gain:g.join("\n"),log:"休んだ"}}
+       const g=[`戦力+${fmt(gainPower(p,0.09,260))}`,K(0.6)];
+       return{text:"君は一人、剣を振り続けた。その背中を、仲間たちが静かに見つめている。",gain:g.join("\n"),log:"鍛錬した"};
+     }};
+  }
+  if(cat==="expense"){
+    return{choices:[
+      {label:"奮発する",desc:"追加で金貨を使う。名声とコテコテ度",value:"splurge",cpu:1.0},
+      {label:"節約する",desc:"金貨を守る",value:"save",cpu:1.1}],
+     onChoice:v=>{
+       if(v==="splurge"&&p.gold>=400){p.gold-=400;p.mem.showoff++;const g=["金貨-400",K(2.0)];addFame(p,2,g);
+         return{text:"君はさらに奮発した。店中が沸き、君の名前が何度も呼ばれた。",gain:g.join("\n"),log:"奮発した"}}
+       const g=[K(0.7)];
+       return{text:"君は静かに財布を閉じた。無駄遣いは、しない主義だ。",gain:g.join("\n"),log:"節約した"};
+     }};
+  }
+  return null;
 }
 
 /* ================= cell resolution ================= */
@@ -717,35 +1005,65 @@ async function resolveCell(p){
   if(EVENTS[type]){
     const pool=EVENTS[type];
     seenEvGlobal[type]=seenEvGlobal[type]||[];
-    let unseen=pool.map((e,i)=>i).filter(i=>!seenEvGlobal[type].includes(i));
-    if(!unseen.length){seenEvGlobal[type]=[];unseen=pool.map((e,i)=>i)}
+    let unseen=pool.map((e,i)=>i).filter(i=>!seenEvGlobal[type].includes(i)&&evAllowed(p,pool[i],type,prog));
+    if(!unseen.length)unseen=pool.map((e,i)=>i).filter(i=>evAllowed(p,pool[i],type,prog));
+    if(!unseen.length)unseen=pool.map((e,i)=>i).filter(i=>pool[i].title!=="土下座"&&pool[i].title!=="追放");
     const ei=pick(unseen);seenEvGlobal[type].push(ei);
     const ev=pool[ei];p.evLog.push(ev.title);
     const gains=applyEvent(p,ev,type);
+    if(ev.flag==="reception")p.mem.reception++;
+    const react=reactionLine(p,type);
+    const ch=eventChoice(p,ev,type);
     log(`${p.name}：${ev.title}`);
-    await showModal(p,{icon:ev.icon,title:ev.title,text:ev.text,gain:gains.join("\n"),grand:type==="zamaa"||type==="companion"});
+    await showModal(p,{icon:ev.icon,title:ev.title,
+      text:ev.text+(react?"\n"+react:""),gain:gains.join("\n"),
+      grand:type==="zamaa"||type==="companion",
+      choices:ch?ch.choices:undefined,onChoice:ch?ch.onChoice:null});
+  }
+  else if(type==="milestone"&&!p.protagonist){
+    const gains=[];p.evLog.push("ライバルの節目");
+    if(cell.mile==="guild"){addFame(p,1,gains);rivalNews(p,0,`${RIVAL_ROLES[p.idx%4]}${p.name}は普通にギルド登録した（測定器は無事）`)}
+    if(cell.mile==="exile"){addKote(p,1);rivalNews(p,1,`${RIVAL_ROLES[p.idx%4]}${p.name}が君を追放した側だ`)}
+    if(cell.mile==="maou"){addKote(p,2);rivalNews(p,4,`${RIVAL_ROLES[p.idx%4]}${p.name}は魔王に門前払いされた`)}
+    if(!FAST)await sleep(300);
   }
   else if(type==="milestone"){
     const m=MILESTONES[cell.mile],gains=[];p.evLog.push(m.title);
     if(m.flag)p.flags[m.flag]=(p.flags[m.flag]||0)+1;
-    if(cell.mile==="guild"){gains.push(`コテコテ度+${addKote(p,5).toFixed(1)}%`);addTitle(p,"測定器破壊者",gains)}
+    if(cell.mile==="guild"){gains.push(`コテコテ度+${addKote(p,5).toFixed(1)}%`);addFame(p,3,gains);p.mem.reception++;addTitle(p,"測定器破壊者",gains)}
     if(cell.mile==="exile"){gains.push(`コテコテ度+${addKote(p,4).toFixed(1)}%`);addTitle(p,"追放された最強",gains);
-      if(p.companions.length===0){p.companions.push("幼馴染ユイ");
+      if(p.companions.length<3&&!p.companions.includes("幼馴染ユイ")){p.companions.push("幼馴染ユイ");
         gains.push("幼馴染ユイが駆けつけた（仲間加入）")}}
-    if(cell.mile==="maou"){gains.push(`コテコテ度+${addKote(p,5).toFixed(1)}%`);
+    if(cell.mile==="maou"){gains.push(`コテコテ度+${addKote(p,5).toFixed(1)}%`);addFame(p,5,gains);
+      if(p.rank<RANKS.length-1&&p.fame>=52*Math.pow(GOAL/60,0.7)){p.rank++;gains.push(`${RANKS[p.rank]}ランクに昇格`)}
       if(!p.companions.includes("魔王リリス")){p.companions.push("魔王リリス");
         gains.push(`仲間加入：魔王リリス（${p.companions.length}人目）`)}}
     checkCombos(p,gains);
     log(`${p.name}：${m.title}`);
     if(!FAST)confetti(36);
-    await showModal(p,{icon:m.icon,title:m.title,text:m.text,gain:gains.join("\n"),grand:true,shake:cell.mile==="guild"});
+    if(cell.mile==="maou"&&p.protagonist){
+      await showModal(p,{icon:m.icon,title:m.title,text:m.text,gain:gains.join("\n"),grand:true,
+        choices:[
+          {label:"和解を受け入れる",desc:"魔王と友達になる",value:"peace",cpu:1.2},
+          {label:"決闘を申し込む",desc:"魔王討伐の本懐を遂げる……はずだった",value:"duel",cpu:1.0}],
+        onChoice:v=>{
+          if(v==="peace"){const g=[`コテコテ度+${addKote(p,2.4).toFixed(1)}%`];addFame(p,3,g);
+            return{text:"君は剣を収め、手を差し出した。魔王リリスは涙ぐんで、その手を取った。「人間と友達になれるなんて、思わなかった」",gain:g.join("\n"),log:"魔王と和解"}}
+          const g=[`コテコテ度+${addKote(p,3.2).toFixed(1)}%`];addFame(p,2,g);
+          return{text:"君が剣を構えると、リリスは泣き出した。「やだ、戦いたくない」……結局、和解することになった。魔王討伐は、友達作りで終わった。",gain:g.join("\n"),log:"決闘を申し込んだ（和解した）"};
+        }});
+    }else{
+      await showModal(p,{icon:m.icon,title:m.title,text:m.text,gain:gains.join("\n"),grand:true,shake:cell.mile==="guild"});
+    }
   }
   else if(type==="rankup"){
     const before=p.rank;
     let up=0;
     if(p.rank<RANKS.length-1){
-      if(p.cheat&&p.cheat.id==="break")up=rnd()<0.55?2:1;
-      else up=rnd()<0.32?2:1;
+      const twoChance=(p.cheat&&p.cheat.id==="break"?0.5:0.1)+fameStage(p)*0.05
+        +(GOAL<=40?0.10:GOAL>=80?0.05:0);
+      /* rivals are elites, not protagonists: their rank creeps, not leaps */
+      up=!p.protagonist?(rnd()<0.55?1:0):(rnd()<twoChance?2:1);
       p.rank=clamp(p.rank+up,0,RANKS.length-1);
     }
     const gains=[];
@@ -757,9 +1075,24 @@ async function resolveCell(p){
     checkCombos(p,gains);
     log(`${p.name}：ランク審査 ${RANKS[before]}→${RANKS[p.rank]}`);
     await showModal(p,{icon:"⬆️",title:"ランク審査",
-      text:up>=2?"審査官は君の戦績を見て、言葉を失った。「こ、これは……規格外だ。二階級特進だ！」"
-              :"審査官は君の戦績を見て、言葉を失った。「こ、これは……規格外だ」",
-      gain:gains.join("\n")});
+      text:(p.mem.reception>=1?"受付嬢が、君の戦績を誇らしげに審査官へ差し出した。":"")
+        +(up>=2?"審査官は君の戦績を見て、言葉を失った。「こ、これは……規格外だ。二階級特進だ！」"
+              :"審査官は君の戦績を見て、言葉を失った。「こ、これは……規格外だ」")
+        +(fameStage(p)>=3?"「貴殿の噂は、王都でも聞いています」":""),
+      gain:gains.join("\n"),
+      choices:[
+        {label:"実力を見せる",desc:"審査官を震え上がらせる。面倒も増える",value:"show",cpu:1.1},
+        {label:"謙遜する",desc:"「大したことはしていません」",value:"humble",cpu:1.1}],
+      onChoice:v=>{
+        if(v==="show"){p.mem.showoff++;p.trouble++;const g=[`コテコテ度+${addKote(p,1.2).toFixed(1)}%`];addFame(p,2,g);
+          return{text:V(p,"rankShow",["君が魔力を解放すると、審査場の窓が震えた。審査官は椅子から転げ落ちた。",
+            "君の戦績を読み上げる声が、次第に震えていった。会場が静まり返っている。"]),
+            gain:g.join("\n")+"\n🌪️面倒+1",log:"審査で実力を見せた"}}
+        p.mem.hide++;const g=[`コテコテ度+${addKote(p,1.8).toFixed(1)}%`];
+        return{text:V(p,"rankHumble",["「大したことはしていません」君の謙遜に、審査官は深く頭を下げた。「その器こそ、英雄の証です」",
+          "君は首を傾げた。「え、俺何かやっちゃいました？」審査官は言葉を失った。"]),
+          gain:g.join("\n"),log:"審査で謙遜した"};
+      }});
   }
   else if(type==="awaken"){
     const steps=p.cheat&&p.cheat.id==="create"?2:1,gains=[];
@@ -787,8 +1120,14 @@ async function resolveCell(p){
         text:`荒れた辺境の領地が売りに出ている。価格は金貨${fmt(price)}。君なら、ここを豊かな土地に変えられるはずだ。（所持金貨 ${fmt(p.gold)}）`,
         choices:[
           {label:`領地を買う（金貨${fmt(price)}）`,desc:p.gold>=price?"清算時にコテコテ度アップ。領主になれる":"金貨が足りない",value:"buy",cpu:p.gold>=price?2:0,disabled:p.gold<price},
-          {label:"見送る",value:"skip",cpu:1}]});
-      if(v==="buy"&&p.gold>=price){p.gold-=price;p.territory=true;const kk=addKote(p,2.5);
+          {label:"領地は買わず、村だけ救う",desc:"金貨1000で村を立て直す。名声とコテコテ度",value:"save",cpu:1.0,disabled:p.gold<1000},
+          {label:"見送る",value:"skip",cpu:0.8}]});
+      if(v==="save"&&p.gold>=1000){p.gold-=1000;const g=[`コテコテ度+${addKote(p,3).toFixed(1)}%`];addFame(p,3,g);
+        log(`${p.name}：村を救った`);renderPlayers();
+        await showModal(p,{icon:"🌾",title:"村を救った",
+          text:"君は領地を買わず、村の立て直しだけを手伝った。村人たちは涙を流し、君の名前を村の石碑に刻んだ。",
+          gain:g.join("\n")});}
+      else if(v==="buy"&&p.gold>=price){p.gold-=price;p.territory=true;const kk=addKote(p,2.5);
         log(`${p.name}：領地を購入`);renderPlayers();
         await showModal(p,{icon:"🏰",title:"領主になった",
           text:"君は辺境の領主になった。住民たちは不安そうに、しかし期待を込めて君を見ている。",
@@ -801,8 +1140,14 @@ async function resolveCell(p){
       text:`店の奥に、曰くありげな秘宝が眠っている。価格は金貨${fmt(price)}。（所持金貨 ${fmt(p.gold)}）`,
       choices:[
         {label:`秘宝を買う（金貨${fmt(price)}）`,desc:p.gold>=price?"清算時にコテコテ度アップ":"金貨が足りない",value:"buy",cpu:p.gold>=price?1.5:0,disabled:p.gold<price},
-        {label:"見送る",value:"skip",cpu:1}]});
-    if(v==="buy"&&p.gold>=price){p.gold-=price;p.treasures++;const kk=addKote(p,2);
+        {label:"鑑定して転売する",desc:"買わずに正体を暴き、紹介料を貰う",value:"flip",cpu:1.0},
+        {label:"見送る",value:"skip",cpu:0.8}]});
+    if(v==="flip"){const g=rand(700,1400);p.gold+=g;const gains=[`金貨+${fmt(g)}`,`コテコテ度+${addKote(p,1.8).toFixed(1)}%`];addFame(p,2,gains);
+      log(`${p.name}：秘宝を鑑定して転売`);renderPlayers();
+      await showModal(p,{icon:"🔍",title:"鑑定眼",
+        text:"君は秘宝の正体を言い当てた。店主は震え、王宮の鑑定士が駆けつけてきた。「この目利きは、本物だ」",
+        gain:gains.join("\n")});}
+    else if(v==="buy"&&p.gold>=price){p.gold-=price;p.treasures++;const kk=addKote(p,2);
       log(`${p.name}：秘宝を購入`);renderPlayers();
       await showModal(p,{icon:"💎",title:"秘宝を手に入れた",
         text:"秘宝は君の手の中で、静かに光を放っている。鑑定士は息を呑んだ。",
@@ -817,8 +1162,14 @@ async function resolveCell(p){
       text:`商会の価値が${mult}倍に変動した。${p.shares>0?`君の持ち分は金貨${fmt(p.shares)}相当になった。`:""}追加で金貨${fmt(price)}を投資できる。（所持金貨 ${fmt(p.gold)}）`,
       choices:[
         {label:`投資する（金貨${fmt(price)}）`,desc:p.gold>=price?"清算時に金貨として戻る。価値は変動する":"金貨が足りない",value:"buy",cpu:p.gold>=price+1500?1.2:0,disabled:p.gold<price},
-        {label:"見送る",value:"skip",cpu:1}]});
-    if(v==="buy"&&p.gold>=price){p.gold-=price;p.shares+=price;const kk=addKote(p,0.6);log(`${p.name}：商会に投資（コテコテ度+${kk.toFixed(1)}%）`);renderPlayers()}
+        {label:"現代知識を売る",desc:"金貨と名声。面倒な商談が増える",value:"sell",cpu:1.1},
+        {label:"見送る",value:"skip",cpu:0.8}]});
+    if(v==="sell"){p.trouble++;const g=rand(1000,1800);p.gold+=g;const gains=[`金貨+${fmt(g)}`,`コテコテ度+${addKote(p,2).toFixed(1)}%`];addFame(p,2,gains);
+      log(`${p.name}：商会に知識を売った`);renderPlayers();
+      await showModal(p,{icon:"💡",title:"知識の対価",
+        text:"商会の会頭は、君の知識に目を輝かせた。「これがあれば、商会は王都一になれる」契約書が次々に届く。",
+        gain:gains.join("\n")+"\n🌪️面倒+1"});}
+    else if(v==="buy"&&p.gold>=price){p.gold-=price;p.shares+=price;const kk=addKote(p,0.6);log(`${p.name}：商会に投資（コテコテ度+${kk.toFixed(1)}%）`);renderPlayers()}
   }
   else if(type==="blessing"){
     p.shield=Math.min(2,p.shield+1);const kk=addKote(p,2);
@@ -836,16 +1187,37 @@ async function finaleEvent(p,type){
   const gains=[];
   if(type==="finaleWin"){
     gains.push(`戦力+${fmt(gainPower(p,0.55,500))}`);gains.push(`コテコテ度+${addKote(p,5).toFixed(1)}%`);
+    addFame(p,4,gains);
     addTitle(p,"魔王城の英雄",gains);
     if(!FAST)confetti(40);
     await showModal(p,{icon:"🏆",title:"魔王城・大勝利",grand:true,
-      text:"魔王軍残党の幹部を、君は一撃で退けた。魔王城に歓声が響き渡る。仲間たちは君の背中を見つめている。",
-      gain:gains.join("\n")});
+      text:"魔王軍残党の幹部が立ちはだかる。決戦の時だ。",
+      gain:gains.join("\n"),
+      choices:[
+        {label:"派手に一撃で決める",desc:"名声が跳ねる",value:"show",cpu:1.1},
+        {label:"仲間と連携する",desc:"絆の力を見せる",value:"team",cpu:p.companions.length>=3?1.2:0.9}],
+      onChoice:v=>{
+        if(v==="show"){p.mem.showoff++;const g=[`コテコテ度+${addKote(p,2.0).toFixed(1)}%`];addFame(p,3,g);
+          return{text:"君の一撃が、魔王城を揺らした。幹部は吹き飛び、歓声が響き渡る。仲間たちは君の背中を見つめている。",gain:g.join("\n"),log:"決戦で派手に決めた"}}
+        const g=[`コテコテ度+${addKote(p,1.4+p.companions.length*0.35).toFixed(1)}%`];addFame(p,2,g);
+        return{text:`仲間${p.companions.length}人との連携が、幹部を圧倒した。「これが、私たちの力です」誰かが誇らしげに言った。`,gain:g.join("\n"),log:"仲間と連携した"};
+      }});
   }else if(type==="finaleLose"){
-    gains.push(`戦力+${fmt(gainPower(p,0.28,250))}`);gains.push(`コテコテ度+${addKote(p,3.6).toFixed(1)}%`);
-    await showModal(p,{icon:"🛡️",title:"魔王城・大敗北",
+    if(p.stored>0){p.stored--;gains.push("温存していた切り札を切った！");
+      gains.push(`戦力+${fmt(gainPower(p,0.7,600))}`);gains.push(`コテコテ度+${addKote(p,5.5).toFixed(1)}%`)}
+    else{gains.push(`戦力+${fmt(gainPower(p,0.28,250))}`);gains.push(`コテコテ度+${addKote(p,3.6).toFixed(1)}%`)}
+    await showModal(p,{icon:"🛡️",title:"魔王城・大敗北",grand:true,shake:true,
       text:"魔王軍残党の猛攻に、君たちは敗北した……はずだった。しかし君は無傷で立っている。敵の方が、震えていた。",
-      gain:gains.join("\n")});
+      gain:gains.join("\n"),
+      choices:[
+        {label:"立ち上がって反撃する",desc:"ここからが本番だ",value:"counter",cpu:1.1},
+        {label:"仲間を守って耐える",desc:"守るべきものがある",value:"guard",cpu:1.1}],
+      onChoice:v=>{
+        if(v==="counter"){const g=[`戦力+${fmt(gainPower(p,0.3,300))}`,`コテコテ度+${addKote(p,2.0).toFixed(1)}%`];
+          return{text:"君は静かに立ち上がった。「……今の、効いたと思った？」敵の顔から血の気が引いた。",gain:g.join("\n"),log:"反撃した"}}
+        const g=[`コテコテ度+${addKote(p,2.4).toFixed(1)}%`];addFame(p,2,g);
+        return{text:"君は仲間たちの前に立った。「下がってて」その背中を見て、誰かが呟いた。「……やっぱり、英雄だ」",gain:g.join("\n"),log:"仲間を守った"};
+      }});
   }else{
     const r=rnd();
     if(r<0.45){gains.push(`戦力+${fmt(gainPower(p,0.8,800))}`);gains.push(`コテコテ度+${addKote(p,6).toFixed(1)}%`);
@@ -865,6 +1237,151 @@ async function finaleEvent(p,type){
     }
   }
   checkCombos(p,gains);log(`${p.name}：魔王城決戦`);
+}
+
+
+/* ---- story spine: guaranteed causal chain, in order ----
+   rescue -> insult -> (exile milestone) -> party collapse rumour ->
+   dogeza -> fiancee/noble regret -> (maou milestone).
+   Rivals live the other side of the same story: they decline. */
+const STORY=[0.15,0.30,0.60,0.70,0.78];
+async function maybeStory(p){
+  const prog=cellOf(p).prog/GOAL;
+  while(p.story<STORY.length&&prog>=STORY[p.story]){
+    const idx=p.story++;
+    await storyEvent(p,idx);
+  }
+  if(p.trouble>=3)await troubleEvent(p);
+}
+async function troubleEvent(p){
+  p.trouble=Math.max(0,p.trouble-3);p.mem.troubleCount++;p.evLog.push("面倒ごと");
+  const K=n=>`コテコテ度+${addKote(p,n).toFixed(1)}%`;
+  await showModal(p,{icon:"🌪️",title:"面倒ごと",
+    text:"目立ちすぎた君のもとに、貴族の招待状、商会の商談、勇者パーティからの挑戦状が山のように届いた。無敵なのに、面倒ごとは増える一方だ。",
+    choices:[
+      {label:"招待に応じる",desc:"金貨がかかるが、名声が伸びる",value:"go",cpu:1.0},
+      {label:"全部断る",desc:"「目立ちたくないので」",value:"refuse",cpu:1.1},
+      {label:"仲間に任せる",desc:"仲間がいるほど上手くいく",value:"delegate",cpu:p.companions.length>=2?1.2:0.6}],
+    onChoice:v=>{
+      if(v==="go"){const c=Math.min(p.gold,600);p.gold-=c;const g=[`金貨-${fmt(c)}`,K(1.6)];addFame(p,3,g);
+        return{text:"晩餐会で、君は貴族たちに囲まれた。誰もが君の話を聞きたがっている。疲れたが、名声は確実に広まった。",gain:g.join("\n"),log:"招待に応じた"}}
+      if(v==="refuse"){p.mem.hide++;const g=[K(2.2)];addFame(p,1,g);
+        return{text:V(p,"troubleRefuse",[
+          "招待状を全て断った。すると噂が広まった。「あの英雄は、権力に媚びない」断るほど、名声が上がっていく。",
+          "全て断ったら、逆に招待状が増えた。「あの英雄に会えるのは、選ばれた者だけだ」という噂が広まっている。"]),
+          gain:g.join("\n"),log:"全部断った"}}
+      const g=[K(1.4+p.companions.length*0.3)];addFame(p,2,g);
+      return{text:"仲間たちが手際よく対応してくれた。君は窓辺でお茶を飲んでいる。持つべきものは、頼れる仲間だ。",gain:g.join("\n"),log:"仲間に任せた"};
+    }});
+}
+async function storyEvent(p,idx){
+  const K=n=>`コテコテ度+${addKote(p,n).toFixed(1)}%`;
+  if(!p.protagonist){
+    /* rival side of the story */
+    const role=RIVAL_ROLES[p.idx%4];
+    if(idx===0){addFame(p,1);rivalNews(p,0,`${role}${p.name}は姫様救出に失敗。皇女は君に救われた`)}
+    if(idx===1){p.trouble++;rivalNews(p,1,`${role}${p.name}が「Fランク風情」と君を侮った`)}
+    if(idx===2){p.power=Math.round(p.power*0.92);p.gold=Math.max(0,p.gold-500);
+      if(p.companions.length>1)p.companions.pop();
+      rivalNews(p,2,`${role}${p.name}のパーティが崩壊し始めた（仲間が離脱）`)}
+    if(idx===3){p.gold=Math.max(0,p.gold-800);addKote(p,1);
+      if(p.companions.length>1)p.companions.pop();
+      rivalNews(p,3,`${role}${p.name}が君の宿の前で土下座している`)}
+    if(idx===4){p.gold=Math.max(0,p.gold-500);
+      rivalNews(p,4,`${role}${p.name}が後悔して謝罪に来たが、君はもう遠い存在だ`)}
+    p.evLog.push("ライバルの物語"+idx);
+    if(!FAST)await sleep(300);
+    return;
+  }
+  if(idx===0){ /* princess rescue */
+    p.evLog.push("皇女救出");
+    await showModal(p,{icon:"👑",title:"皇女を救出",grand:true,
+      text:"街道で、魔物に襲われる馬車を見つけた。乗っていたのは皇女セリーヌ。護衛たちは倒れ、魔物が迫っている。",
+      choices:[
+        {label:"派手に助ける",desc:"名声が跳ねる。面倒も増える",value:"show",cpu:1.1},
+        {label:"目立たず助ける",desc:"静かに去る。……つもりだった",value:"hide",cpu:1.1}],
+      onChoice:v=>{
+        const g=[];
+        if(!p.companions.includes("皇女セリーヌ")){p.companions.push("皇女セリーヌ");
+          g.push(`仲間加入：皇女セリーヌ（${p.companions.length}人目）`)}
+        if(v==="show"){p.mem.showoff++;p.trouble++;g.push(K(3.0));addFame(p,4,g);
+          return{text:"君は魔物を一掃した。皇女は君の手を取って言った。「私の命の恩人です。ずっと側にいてください」この出会いが、王宮中に知れ渡った。",gain:g.join("\n")+"\n🌪️面倒+1",log:"皇女を派手に救出"}}
+        p.mem.hide++;g.push(K(3.4));addFame(p,2,g);
+        return{text:"静かに魔物を倒し、立ち去ろうとした。しかし皇女が君の袖を掴んだ。「待ってください。お名前を……」目立たないつもりが、皇女に目をつけられた。",gain:g.join("\n"),log:"皇女を目立たず救出"};
+      }});
+  }
+  else if(idx===1){ /* insult / broken engagement */
+    p.mem.noble=1;p.mem.fiancee=1;p.evLog.push("婚約破棄を言い渡される");
+    await showModal(p,{icon:"💔",title:"婚約破棄",grand:true,
+      text:"貴族の屋敷に呼ばれた君は、婚約者令嬢から冷たく言い放たれた。「Fランクのあなたとは、もう終わりです」周囲の貴族たちは、嘲笑を浮かべている。",
+      choices:[
+        {label:"言い返す",desc:"名声は上がる。面倒も増える",value:"talk",cpu:1.0},
+        {label:"黙って去る",desc:"何も言わない。覚えていろ、という顔で",value:"silent",cpu:1.2},
+        {label:"実力を見せる",desc:"その場で証明する",value:"show",cpu:1.0}],
+      onChoice:v=>{
+        if(v==="talk"){p.mem.showoff++;p.trouble++;const g=[K(2.6)];addFame(p,3,g);
+          return{text:"「後悔しても、知りませんよ」君の言葉に、令嬢は鼻で笑った。この言葉を、彼女は後で思い出すことになる。",gain:g.join("\n")+"\n🌪️面倒+1",log:"婚約破棄に言い返した"}}
+        if(v==="silent"){p.mem.hide++;const g=[K(3.2)];addFame(p,1,g);
+          return{text:"君は何も言わず、静かに屋敷を出た。その背中を、令嬢は一瞬だけ見つめていた。",gain:g.join("\n"),log:"黙って去った"}}
+        p.mem.showoff++;p.trouble++;const g=[K(2.2),`戦力+${fmt(gainPower(p,0.08,250))}`];addFame(p,4,g);
+        return{text:"君が魔力を解放すると、屋敷の窓ガラスが震えた。貴族たちは青ざめたが、令嬢だけは目を逸らした。「……化け物」",gain:g.join("\n")+"\n🌪️面倒+1",log:"実力を見せた"};
+      }});
+  }
+  else if(idx===2){ /* ex-party collapse rumour */
+    p.mem.exparty=1;p.flags.exile=Math.max(p.flags.exile,1);p.evLog.push("元パーティ崩壊の噂");
+    await showModal(p,{icon:"🍺",title:"元パーティ崩壊の噂",
+      text:"酒場で噂を聞いた。君を追放した勇者パーティは、バフも鑑定も兵站も失い、依頼に失敗し続けているという。「あのパーティ、もう終わりだな」",
+      choices:[
+        {label:"助けに行く",desc:"器の大きさを示す",value:"help",cpu:0.9},
+        {label:"放っておく",desc:"自業自得だ",value:"leave",cpu:1.2}],
+      onChoice:v=>{
+        if(v==="help"){const g=[K(2.0)];addFame(p,3,g);
+          return{text:"君が現れると、元仲間たちは目を丸くした。君は魔物を退け、何も言わずに去った。噂はさらに広まった。「追放した側が、助けられたらしい」",gain:g.join("\n"),log:"元パーティを助けた"}}
+        const g=[K(3.0)];addFame(p,2,g);
+        return{text:"君は静かに酒を飲み続けた。噂は日増しに大きくなり、元パーティの評判は地に落ちていった。",gain:g.join("\n"),log:"放っておいた"};
+      }});
+  }
+  else if(idx===3){ /* dogeza */
+    p.mem.exparty=2;p.flags.dogeza++;p.evLog.push("土下座");
+    await showModal(p,{icon:"🙇",title:"土下座",grand:true,shake:true,
+      text:"宿の前に、元仲間たちが土下座していた。「頼む、戻ってきてくれ！ お前がいないと、パーティが回らないんだ！」周囲の人々が、君を見ている。",
+      choices:[
+        {label:"許してやる",desc:"元仲間が下僕としてついてくる",value:"forgive",cpu:1.0},
+        {label:"「もう遅い」と拒む",desc:"ざまぁの完成形",value:"refuse",cpu:1.2},
+        {label:"無言で去る",desc:"何も言わない。それが一番効く",value:"silent",cpu:1.1}],
+      onChoice:v=>{
+        p.mem.dogezaChoice=v;const g=[];
+        if(p.rank<RANKS.length-1&&p.fame>=46*Math.pow(GOAL/60,0.7)){p.rank++;g.push(`公的な証明により ${RANKS[p.rank]}ランクに昇格`)}
+        if(v==="forgive"){
+          if(!p.companions.includes("元勇者パーティ")){p.companions.push("元勇者パーティ");
+            g.push(`仲間加入：元勇者パーティ（${p.companions.length}人目）`)}
+          g.push(K(2.4));addFame(p,3,g);
+          return{text:"君は静かに頷いた。元仲間たちは涙を流し、「一生ついていきます」と誓った。追放した側が、下僕になった。",gain:g.join("\n"),log:"土下座を許した"}}
+        if(v==="refuse"){g.push(K(4.2));addFame(p,4,g);addTitle(p,"土下座を拒んだ男",g);
+          return{text:"「……もう遅い」君は静かに首を振った。元仲間たちは、その場に崩れ落ちた。周囲から、どよめきが上がった。",gain:g.join("\n"),log:"土下座を拒んだ"}}
+        p.mem.hide++;g.push(K(3.6));addFame(p,3,g);addTitle(p,"無言の英雄",g);
+        return{text:"君は何も言わず、彼らの横を通り過ぎた。土下座したままの背中に、夕日が落ちていく。",gain:g.join("\n"),log:"無言で去った"};
+      }});
+  }
+  else if(idx===4){ /* regret */
+    p.mem.noble=2;p.mem.fiancee=2;p.evLog.push("婚約者の後悔");
+    await showModal(p,{icon:"💔",title:"婚約者の後悔",grand:true,shake:true,
+      text:"王宮の舞踏会で、元婚約者の令嬢が君の前に立った。彼女は震える声で言った。「あの時、私が間違っていました。もう一度、私と……」周囲の貴族たちが、息を呑んで見ている。",
+      choices:[
+        {label:"許す",desc:"器の大きさを示す。貴族社会が味方になる",value:"forgive",cpu:1.0},
+        {label:"「もう遅い」と拒む",desc:"ざまぁの完成形",value:"refuse",cpu:1.2},
+        {label:"仲間たちを紹介する",desc:"「今は、この人たちがいるので」",value:"introduce",cpu:p.companions.length>=3?1.3:0.8}],
+      onChoice:v=>{
+        p.mem.regretChoice=v;const g=[];
+        if(v==="forgive"){const gold=rand(1000,1800);p.gold+=gold;g.push(`金貨+${fmt(gold)}`,K(2.2));addFame(p,3,g);
+          return{text:"君は静かに微笑んだ。令嬢は涙を流し、貴族たちは君の器の大きさに感嘆した。償いの金貨が届けられた。",gain:g.join("\n"),log:"婚約者を許した"}}
+        if(v==="refuse"){g.push(K(4.0));addFame(p,4,g);addTitle(p,"婚約破棄された英雄",g);
+          return{text:"「……もう遅い」令嬢はその場に座り込んだ。舞踏会の音楽が止み、全員の視線が君に集まった。",gain:g.join("\n"),log:"婚約者を拒んだ"}}
+        g.push(K(2.6+p.companions.length*0.4));addFame(p,2,g);
+        return{text:`君は仲間たちを振り返った。「今は、この${p.companions.length}人がいるので」令嬢は、君を取り囲む仲間たちを見て、静かに頷いた。`,gain:g.join("\n"),log:"仲間を紹介した"};
+      }});
+  }
+  renderPlayers();
 }
 
 /* ================= movement & turns ================= */
@@ -947,6 +1464,7 @@ async function takeTurn(p){
     await sleep(240);
   }
   await moveSteps(p,dice);
+  await maybeStory(p);
   const c=cellOf(p);
   if(c.type==="goal"){await finishPlayer(p);return}
   if(c.type!=="start"&&c.type!=="fork")await resolveCell(p);
@@ -982,6 +1500,7 @@ async function startGame(){
   $("#setup").classList.remove("on");
   $("#result").classList.remove("on");
   $("#game").classList.add("on");
+  players.forEach(p=>{if(!p.protagonist)rivalStart(p)});
   renderBoard();renderPlayers();
   /* cheat selection: humans pick, CPU random */
   for(const p of players){
@@ -1013,6 +1532,13 @@ $("#homebtn").addEventListener("click",()=>focusBoard(players[current]));
 
 /* ================= result ================= */
 function generatedTitle(p){
+  if(!p.protagonist){
+    const role=RIVAL_ROLES[p.idx%4],me=role==="婚約者令嬢"?"私":"俺";
+    if(p.mem.dogezaChoice||p.story>=4)
+      return `『${role}の${me}、追放したはずのFランクに土下座する羽目になった件』`;
+    if(p.rank>=5)return `『${RANKS[p.rank]}ランク${role}の${me}、それでも主人公にはなれなかった件』`;
+    return `『エリート${role}の${me}、測定器を壊す男に全て持っていかれた件』`;
+  }
   const f=p.flags;
   const title=p.titles.length?p.titles[p.titles.length-1]:"無自覚な最強";
   const who=p.companions.length?p.companions[0]:"仲間たち";
@@ -1025,9 +1551,39 @@ function generatedTitle(p){
     return `『目立ちたくない俺が、${who}たちに囲まれて${route}を送る件』`;
   if(p.companions.length>=5)
     return `『${RANKS[p.rank]}ランク冒険者の俺、実は${title}だった件〜ハーレムと始める${route}〜』`;
+  if(p.mem.dogezaChoice==="forgive")
+    return `『土下座した元仲間を許して下僕にした俺の${route}〜${who}と始める異世界生活〜』`;
+  if(p.mem.hide>=5)
+    return `『目立たないようにしたはずが、5回目立って英雄になった件〜${route}〜』`;
+  if(p.mem.showoff>=5)
+    return `『派手に無双したら貴族の招待状が止まらなくなった件〜${who}と始める${route}〜』`;
+  if(p.mem.knowledgeChoice==="mono")
+    return `『現代知識を独占契約で売ったら王都一の商会になった件〜${route}〜』`;
   return `『${RANKS[p.rank]}ランク冒険者の俺、実は${title}だった件〜${who}と始める${route}〜』`;
 }
+function rivalDiagnosis(p){
+  const role=RIVAL_ROLES[p.idx%4];
+  const roleLine={"ライバル勇者":"勇者として期待されていましたが、魔王は主人公と和解してしまいました。",
+    "婚約者令嬢":"婚約破棄を言い渡した相手が、実は規格外でした。舞踏会での後悔は、一生残ります。",
+    "貴族の御曹司":"家柄と財力で勝っていたはずが、主人公の前では何の意味もありませんでした。",
+    "エリート騎士":"剣の腕には自信がありました。主人公の一撃を見て、その自信は静かに崩れました。"}[role];
+  const lines=[
+    `エリートとして先行スタートしましたが、姫様救出は主人公に取られ、測定器は最後まで無事でした。`,
+    roleLine,
+  ];
+  if(p.story>=3)lines.push("追放した側なのに、パーティは崩壊し、仲間は離れていきました。");
+  if(p.story>=4)lines.push("宿の前で土下座しました。あの時「Fランク風情」と言ったことが、悔やまれます。");
+  if(p.story>=5)lines.push("後悔して謝罪に行きましたが、主人公はもう、雲の上の存在でした。");
+  if(p.companions.length<=1)lines.push(`残った仲間は${p.companions.length}人です。対等な関係を築く前に、格付けが終わっていました。`);
+  if(p.gold>=15000)lines.push(`金貨${fmt(p.gold)}は残りました。金では、主人公の座は買えませんでした。`);
+  if(p.rank>=5)lines.push(`${RANKS[p.rank]}ランクまで上がりました。それでも物語の中心は、別の男でした。`);
+  const verdict=p.kote>=70?"ざまぁ対象としては、完成度が高いです。"
+    :p.kote>=50?"立派な引き立て役でした。次回作では主人公になれるかもしれません。"
+    :"まだ格が残っています。土下座の角度が、少し浅かったようです。";
+  return `${role}として旅を終えました。${lines.slice(0,3).join("")}コテコテ度${Math.round(p.kote)}%。${verdict}`;
+}
 function diagnosis(p){
+  if(!p.protagonist)return rivalDiagnosis(p);
   const f=p.flags,parts=[];
   if(f.breaker)parts.push(`測定器を${f.breaker}回壊し`);
   if(f.statusOpen)parts.push("ステータスオープンでギルド職員を固まらせ");
@@ -1056,6 +1612,13 @@ function diagnosis(p){
     analysis.push("敵への容赦のなさは、強さとして周囲に受け取られています。");
   if(f.unaware>=2||f.modest>=1)
     analysis.push("本人の自覚と周囲の評価が、最後まで一致しませんでした。");
+  if(p.mem.dogezaChoice==="refuse")analysis.push("土下座する元仲間を「もう遅い」と拒みました。ざまぁの完成形です。");
+  if(p.mem.dogezaChoice==="forgive")analysis.push("土下座した元仲間を許し、下僕として連れ歩いています。");
+  if(p.mem.slaveChoice==="free")analysis.push("奴隷を「解放」したのに、結局ついてこさせました。");
+  if(p.mem.showoff>=4)analysis.push(`派手な活躍を${p.mem.showoff}回重ね、面倒ごとも比例して増えました。`);
+  if(p.mem.hide>=4)analysis.push(`目立たないようにしたはずが${p.mem.hide}回も目立ちました。本人の意思は、物語に反映されません。`);
+  if(p.mem.escape>=1)analysis.push("ヒロインの取り合いからは、困ったように笑って逃げました。何も解決していません。");
+  if(p.mem.cheatSave>=2)analysis.push("切り札を温存し続ける癖があります。使う頃には、大抵もう勝っています。");
   if(p.kote>=82)
     analysis.push("異世界では、全員が自分を中心に回っています。");
   if(p.territory)
@@ -1063,6 +1626,16 @@ function diagnosis(p){
   if((p.evCount.battle||0)>=6)analysis.push(`討伐依頼を${p.evCount.battle}件こなし、ギルドの依頼ボードは君の名前で埋まっています。`);
   if(p.rank>=5)analysis.push(`${RANKS[p.rank]}ランクまで駆け上がりました。審査官はもう、驚くことをやめました。`);
   if(p.gold>=15000)analysis.push(`金貨${fmt(p.gold)}を抱えています。使い道は、特に決まっていません。`);
+  if(p.mem.knowledgeChoice==="mono")analysis.push("現代知識は独占契約で売りました。住民の笑顔より、商会の金貨を選びました。");
+  if(p.mem.knowledgeChoice==="open")analysis.push("現代知識を公開し、住民全員に慕われました。反対意見は、なぜか出てきません。");
+  if(p.mem.troubleCount>=2)analysis.push(`目立ちすぎて面倒ごとが${p.mem.troubleCount}回押し寄せました。無敵なのに、休めません。`);
+  if(p.mem.arbitrate>=2&&p.mem.escape===0)analysis.push("ヒロインの取り合いを仲裁し続けました。誰の味方にもなれないのが、主人公の宿命です。");
+  if(p.stored>=1)analysis.push("切り札を温存したまま魔王城に着きました。結局、使わずに勝ちました。");
+  if(p.companions.length===1)analysis.push("仲間は1人だけでした。ハーレムを避けたのか、避けられたのかは不明です。");
+  if(p.rank<=2)analysis.push(`${RANKS[p.rank]}ランクのまま終わりました。実力と格付けが、最後まで一致しませんでした。`);
+  if(p.lastRoute==="slow")analysis.push("スローライフのつもりが、結局は辺境最強の領主になっていました。");
+  if(p.lastRoute==="merchant")analysis.push("商人として成功しましたが、なぜか魔王討伐までやらされました。");
+  if(p.cheat&&p.cheat.id==="appraise")analysis.push("鑑定で全ての正体を見抜きました。人の好意だけは、鑑定できませんでした。");
   let seed=p.companions.length*7+p.titles.length*13+Math.round(p.kote);
   for(const ch of p.name)seed+=ch.codePointAt(0);
   const picked=[];
@@ -1100,16 +1673,21 @@ function showResult(){
 async function runSim(){
   const q=new URLSearchParams(location.search);
   const n=+q.get("sim")||100;
-  FAST=true;SPEED=99;
+  FAST=true;SPEED=99;POLICY=q.get("policy")||"balanced";
   const wins={},routeWins={},routeGames={},evTotal={},kotes=[];
-  const cheatWins={},cheatGames={},samples=[];let zeroComp=0,over100=0,compTotal=0,titleTotal=0,evLogTotal=0,evDupTotal=0;const seat0={kote:0,power:0,gold:0,comp:0,titles:0,rank:0,score:0};
+  const cheatWins={},cheatGames={},samples=[];let zeroComp=0,over100=0,compTotal=0,titleTotal=0,evLogTotal=0,evDupTotal=0;
+  let sRank=0,harem=0,fameTotal=0,storyDone=0,modalTotal=0,choiceModalTotal=0,seat0S=0,seat0Harem=0;const seat0={kote:0,power:0,gold:0,comp:0,titles:0,rank:0,score:0};
   let turnsTotal=0,finished=0;
   for(let g=0;g<n;g++){
     rngState=(+q.get("seed")||1)+g*7919;
     GOAL=+q.get("goal")||60;
     setupCount=+q.get("players")||4;
     buildBoard();
-    players=Array.from({length:setupCount},(_,i)=>{const p=newPlayer(i);p.cpu=true;return p});
+    players=Array.from({length:setupCount},(_,i)=>{const p=newPlayer(i);p.cpu=true;
+      p.protagonist=q.has("human")?i===0:true;
+      if(!p.protagonist)rivalStart(p)
+      return p});
+    STATS.modals=0;STATS.choiceModals=0;STATS.humanModals=0;STATS.humanChoiceModals=0;
     if(q.get("route"))players[0].forceRoute=q.get("route");
     players.forEach(p=>p.cheat=pick(CHEATS));
     if(q.get("cheat"))players[0].cheat=CHEATS.find(c=>c.id===q.get("cheat"))||players[0].cheat;
@@ -1122,10 +1700,12 @@ async function runSim(){
       do{current=(current+1)%players.length}while(players[current].finished&&!players.every(x=>x.finished));
     }
     if(players.every(p=>p.finished))finished++;
+    modalTotal+=STATS.modals;choiceModalTotal+=STATS.choiceModals;
     turnsTotal+=turnCount/players.length;
     {const p=players[0];seat0.kote+=p.kote;seat0.power+=Math.log10(Math.max(10,p.power));
      seat0.gold+=p.gold;seat0.comp+=p.companions.length;seat0.titles+=p.titles.length;
-     seat0.rank+=p.rank;seat0.score+=scoreOf(p)}
+     seat0.rank+=p.rank;seat0.score+=scoreOf(p);
+     if(p.rank>=6)seat0S++;if(p.companions.length>=5)seat0Harem++}
     const ranked=[...players].sort((a,b)=>scoreOf(b)-scoreOf(a));
     wins[ranked[0].idx]=(wins[ranked[0].idx]||0)+1;
     if(samples.length<3){
@@ -1138,6 +1718,9 @@ async function runSim(){
       cheatGames[p.cheat.id]=(cheatGames[p.cheat.id]||0)+1;
       if(ranked[0]===p)cheatWins[p.cheat.id]=(cheatWins[p.cheat.id]||0)+1;
       if(p.companions.length===0)zeroComp++;
+      if(p.rank>=6)sRank++;
+      if(p.companions.length>=5)harem++;
+      fameTotal+=p.fame;if(p.story>=STORY.length)storyDone++;
       if(p.kote>100)over100++;
       compTotal+=p.companions.length;titleTotal+=p.titles.length;
       evLogTotal+=p.evLog.length;
@@ -1167,7 +1750,15 @@ async function runSim(){
     avgCompanions:+(compTotal/(n*setupCount)).toFixed(2),
     avgTitles:+(titleTotal/(n*setupCount)).toFixed(2),
     eventRepeatRate:+(100*evDupTotal/Math.max(1,evLogTotal)).toFixed(2),
-    seat0Avg:Object.fromEntries(Object.entries(seat0).map(([k,v])=>[k,+(v/n).toFixed(2)])),samples};
+    seat0Avg:Object.fromEntries(Object.entries(seat0).map(([k,v])=>[k,+(v/n).toFixed(2)])),
+    choiceModalRatio:+(100*choiceModalTotal/Math.max(1,modalTotal)).toFixed(1),
+    modalsPerGame:+(modalTotal/n).toFixed(1),
+    sRankRate:+(100*sRank/(n*setupCount)).toFixed(1),
+    seat0SRate:+(100*seat0S/n).toFixed(1),seat0HaremRate:+(100*seat0Harem/n).toFixed(1),
+    haremRate:+(100*harem/(n*setupCount)).toFixed(1),
+    avgFame:+(fameTotal/(n*setupCount)).toFixed(1),
+    storyCompleteRate:+(100*storyDone/(n*setupCount)).toFixed(1),
+    policy:POLICY,samples};
   document.body.innerHTML="<pre id=simout>"+JSON.stringify(out,null,1)+"</pre>";
 }
 if(new URLSearchParams(location.search).has("sim"))runSim();
